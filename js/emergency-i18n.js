@@ -688,6 +688,117 @@ function emergencyValidateTranslations() {
         continue;
       }
 
+// Step 42B: Static emergency interface controller
+
+function emergencyApplyInterfaceLanguage(language) {
+
+  const selected =
+    emergencyValidLanguage(language)
+      ? language
+      : "en";
+
+  document.documentElement.lang = selected;
+
+  document.title =
+    emergencyTranslate("pageTitle", selected) +
+    " — Scam Shield";
+
+  const elements = document.querySelectorAll(
+    "[data-emergency-i18n]"
+  );
+
+  for (const element of elements) {
+
+    const key =
+      element.dataset.emergencyI18n;
+
+    element.textContent =
+      emergencyTranslate(key, selected);
+  }
+
+  const selector = document.getElementById(
+    "emergencyLanguage"
+  );
+
+  if (selector) {
+    selector.value = selected;
+  }
+
+  const notice = document.getElementById(
+    "languageNotice"
+  );
+
+  if (notice) {
+
+    if (selected === "en") {
+
+      notice.textContent =
+        "Development preview: English instructions.";
+
+    } else {
+
+      notice.textContent =
+        emergencyTranslate(
+          "languageUnavailable",
+          selected
+        );
+    }
+  }
+
+  return selected;
+}
+
+function emergencyInitialiseLanguageSelector() {
+
+  const selector = document.getElementById(
+    "emergencyLanguage"
+  );
+
+  if (!selector) return;
+
+  const validation =
+    emergencyValidateTranslations();
+
+  if (!validation.valid) {
+
+    console.error(
+      "Emergency translation validation failed:",
+      validation.errors
+    );
+
+    selector.disabled = true;
+
+    // Retain the built-in English interface.
+    return;
+  }
+
+  const savedLanguage =
+    emergencyGetLanguage();
+
+  emergencyApplyInterfaceLanguage(
+    savedLanguage
+  );
+
+  selector.disabled = false;
+
+  selector.addEventListener("change", () => {
+
+    const selected =
+      emergencyApplyInterfaceLanguage(
+        selector.value
+      );
+
+    emergencySaveLanguage(selected);
+
+  });
+
+}
+
+document.addEventListener(
+  "DOMContentLoaded",
+  emergencyInitialiseLanguageSelector
+);
+
       const expectedVariables =
         (
           emergencyTranslations.en[key]
