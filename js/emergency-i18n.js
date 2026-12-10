@@ -1,6 +1,12 @@
 
 "use strict";
 
+/* ==========================================
+   SCAM SHIELD
+   Emergency Assistance Translation System
+   Sprint 3 — Step 42B
+   ========================================== */
+
 const emergencyTranslations = {
 
   en: {
@@ -135,6 +141,9 @@ const emergencyTranslations = {
 
     languageUnavailable:
       "The selected language is not available for this dataset. English instructions are displayed.",
+
+    englishNotice:
+      "Development preview: English instructions.",
 
     footer:
       "Emergency Assistance Development Preview"
@@ -273,6 +282,9 @@ const emergencyTranslations = {
     languageUnavailable:
       "此資料集尚未提供所選語言，目前顯示英文指引。",
 
+    englishNotice:
+      "開發預覽版：英文指引。",
+
     footer:
       "緊急求助開發預覽版"
   },
@@ -409,6 +421,9 @@ const emergencyTranslations = {
 
     languageUnavailable:
       "此数据集尚未提供所选语言，目前显示英文指引。",
+
+    englishNotice:
+      "开发预览版：英文指引。",
 
     footer:
       "紧急求助开发预览版"
@@ -547,10 +562,18 @@ const emergencyTranslations = {
     languageUnavailable:
       "Bahasa yang dipilih belum tersedia untuk set data ini. Panduan dalam bahasa Inggeris dipaparkan.",
 
+    englishNotice:
+      "Pratonton pembangunan: panduan bahasa Inggeris.",
+
     footer:
       "Pratonton Pembangunan Bantuan Kecemasan"
   }
 };
+
+
+/* ==========================================
+   Supported languages
+   ========================================== */
 
 const emergencySupportedLanguages = [
   "en",
@@ -559,12 +582,18 @@ const emergencySupportedLanguages = [
   "ms"
 ];
 
+
 function emergencyValidLanguage(language) {
 
   return emergencySupportedLanguages.includes(
     language
   );
 }
+
+
+/* ==========================================
+   Shared language preference
+   ========================================== */
 
 function emergencyGetLanguage() {
 
@@ -584,6 +613,7 @@ function emergencyGetLanguage() {
   }
 }
 
+
 function emergencySaveLanguage(language) {
 
   if (!emergencyValidLanguage(language)) {
@@ -600,8 +630,14 @@ function emergencySaveLanguage(language) {
   } catch {
 
     // Continue without persistent storage.
+
   }
 }
+
+
+/* ==========================================
+   Translation lookup
+   ========================================== */
 
 function emergencyTranslate(
   key,
@@ -638,6 +674,7 @@ function emergencyTranslate(
   } else {
 
     return key;
+
   }
 
   return text.replace(
@@ -648,6 +685,11 @@ function emergencyTranslate(
         : match
   );
 }
+
+
+/* ==========================================
+   Translation validation
+   ========================================== */
 
 function emergencyValidateTranslations() {
 
@@ -682,13 +724,65 @@ function emergencyValidateTranslations() {
       ) {
 
         errors.push(
-          language + ": missing or invalid " + key
+          language +
+          ": missing or invalid " +
+          key
         );
 
         continue;
       }
 
-// Step 42B: Static emergency interface controller
+      const expectedVariables =
+        (
+          emergencyTranslations.en[key]
+            .match(/\{[a-zA-Z0-9_]+\}/g) || []
+        ).sort();
+
+      const actualVariables =
+        (
+          value.match(/\{[a-zA-Z0-9_]+\}/g) || []
+        ).sort();
+
+      if (
+        JSON.stringify(expectedVariables) !==
+        JSON.stringify(actualVariables)
+      ) {
+
+        errors.push(
+          language +
+          ": placeholder mismatch in " +
+          key
+        );
+
+      }
+    }
+
+    for (const key of Object.keys(dictionary)) {
+
+      if (!expectedKeys.includes(key)) {
+
+        errors.push(
+          language +
+          ": unexpected key " +
+          key
+        );
+
+      }
+    }
+  }
+
+  return {
+    valid: errors.length === 0,
+    languages: emergencySupportedLanguages.length,
+    keysPerLanguage: expectedKeys.length,
+    errors: errors
+  };
+}
+
+
+/* ==========================================
+   Apply static interface translations
+   ========================================== */
 
 function emergencyApplyInterfaceLanguage(language) {
 
@@ -714,6 +808,7 @@ function emergencyApplyInterfaceLanguage(language) {
 
     element.textContent =
       emergencyTranslate(key, selected);
+
   }
 
   const selector = document.getElementById(
@@ -721,7 +816,9 @@ function emergencyApplyInterfaceLanguage(language) {
   );
 
   if (selector) {
+
     selector.value = selected;
+
   }
 
   const notice = document.getElementById(
@@ -730,23 +827,26 @@ function emergencyApplyInterfaceLanguage(language) {
 
   if (notice) {
 
-    if (selected === "en") {
+    const noticeKey =
+      selected === "en"
+        ? "englishNotice"
+        : "languageUnavailable";
 
-      notice.textContent =
-        "Development preview: English instructions.";
+    notice.textContent =
+      emergencyTranslate(
+        noticeKey,
+        selected
+      );
 
-    } else {
-
-      notice.textContent =
-        emergencyTranslate(
-          "languageUnavailable",
-          selected
-        );
-    }
   }
 
   return selected;
 }
+
+
+/* ==========================================
+   Initialise language selector
+   ========================================== */
 
 function emergencyInitialiseLanguageSelector() {
 
@@ -754,10 +854,28 @@ function emergencyInitialiseLanguageSelector() {
     "emergencyLanguage"
   );
 
-  if (!selector) return;
+  if (!selector) {
+
+    console.warn(
+      "Emergency language selector not found."
+    );
+
+    return;
+  }
+
+  // Prevent duplicate event listeners.
+
+  if (selector.dataset.initialised === "true") {
+    return;
+  }
 
   const validation =
     emergencyValidateTranslations();
+
+  console.log(
+    "Emergency translation validation:",
+    validation
+  );
 
   if (!validation.valid) {
 
@@ -768,76 +886,75 @@ function emergencyInitialiseLanguageSelector() {
 
     selector.disabled = true;
 
-    // Retain the built-in English interface.
     return;
   }
 
-  const savedLanguage =
-    emergencyGetLanguage();
+  try {
 
-  emergencyApplyInterfaceLanguage(
-    savedLanguage
-  );
+    const savedLanguage =
+      emergencyGetLanguage();
 
-  selector.disabled = false;
+    emergencyApplyInterfaceLanguage(
+      savedLanguage
+    );
 
-  selector.addEventListener("change", () => {
+    selector.addEventListener(
+      "change",
+      () => {
 
-    const selected =
-      emergencyApplyInterfaceLanguage(
-        selector.value
-      );
+        const selected =
+          emergencyApplyInterfaceLanguage(
+            selector.value
+          );
 
-    emergencySaveLanguage(selected);
+        emergencySaveLanguage(selected);
 
-  });
+        console.log(
+          "Emergency language changed:",
+          selected
+        );
 
+      }
+    );
+
+    selector.dataset.initialised = "true";
+
+    selector.disabled = false;
+
+    console.log(
+      "Emergency language selector initialised."
+    );
+
+  } catch (error) {
+
+    selector.disabled = true;
+
+    console.error(
+      "Emergency language initialisation failed:",
+      error
+    );
+
+  }
 }
 
-document.addEventListener(
-  "DOMContentLoaded",
-  emergencyInitialiseLanguageSelector
-);
 
-      const expectedVariables =
-        (
-          emergencyTranslations.en[key]
-            .match(/\{[a-zA-Z0-9_]+\}/g) || []
-        ).sort();
+/* ==========================================
+   Start translation controller
 
-      const actualVariables =
-        (
-          value.match(/\{[a-zA-Z0-9_]+\}/g) || []
-        ).sort();
+   Supports both normal page loading and
+   loading after DOMContentLoaded.
+   ========================================== */
 
-      if (
-        JSON.stringify(expectedVariables) !==
-        JSON.stringify(actualVariables)
-      ) {
+if (document.readyState === "loading") {
 
-        errors.push(
-          language +
-          ": placeholder mismatch in " +
-          key
-        );
-      }
-    }
+  document.addEventListener(
+    "DOMContentLoaded",
+    emergencyInitialiseLanguageSelector,
+    { once: true }
+  );
 
-    for (const key of Object.keys(dictionary)) {
+} else {
 
-      if (!expectedKeys.includes(key)) {
+  emergencyInitialiseLanguageSelector();
 
-        errors.push(
-          language + ": unexpected key " + key
-        );
-      }
-    }
-  }
-
-  return {
-    valid: errors.length === 0,
-    languages: emergencySupportedLanguages.length,
-    keysPerLanguage: expectedKeys.length,
-    errors: errors
-  };
 }
