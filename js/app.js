@@ -28,3 +28,17 @@ document.addEventListener("DOMContentLoaded", () => {
       alert("Emergency guidance is under development.");
     });
 });
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register("./service-worker.js")
+      .then(registration => {
+        console.log("Scam Shield service worker registered:",
+          registration.scope);
+      })
+      .catch(error => {
+        console.error("Service worker registration failed:",
+          error);
+      });
+  });
+}
