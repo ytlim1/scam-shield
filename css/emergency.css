@@ -1,0 +1,226 @@
+
+[hidden] {
+  display: none !important;
+}
+
+.emergency-back {
+  display: inline-block;
+  color: #176b87;
+  font-weight: bold;
+  text-decoration: none;
+  padding: 12px 0;
+}
+
+.emergency-country {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 20px 0 10px;
+}
+
+.emergency-country label {
+  font-weight: bold;
+  color: #102a43;
+}
+
+.emergency-country select {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px;
+  font-size: 16px;
+  color: #102a43;
+  background: #ffffff;
+  border: 1px solid #b8c9d0;
+  border-radius: 8px;
+}
+
+.emergency-urgent,
+.emergency-danger,
+.emergency-fallback {
+  padding: 20px;
+  margin: 20px 0;
+  border-radius: 10px;
+  line-height: 1.6;
+}
+
+.emergency-urgent {
+  background: #fff0ee;
+  border: 1px solid #e7b5af;
+  border-left: 5px solid #b42318;
+  color: #742018;
+}
+
+.emergency-danger {
+  background: #ffffff;
+  border: 1px solid #dce6e9;
+  border-left: 5px solid #b42318;
+  color: #102a43;
+}
+
+.emergency-fallback {
+  background: #fff7e6;
+  border: 1px solid #e6cf9e;
+  color: #634600;
+}
+
+.emergency-urgent h3,
+.emergency-danger h3,
+.emergency-fallback h3 {
+  margin-top: 0;
+}
+
+.emergency-fallback li {
+  margin-bottom: 10px;
+}
+
+.emergency-status {
+  color: #526674;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.scenario-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.scenario-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 84px;
+  padding: 18px;
+  background: #ffffff;
+  border: 1px solid #dce6e9;
+  border-left: 5px solid #176b87;
+  border-radius: 10px;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.scenario-card:hover {
+  background: #f0f6f8;
+}
+
+.scenario-card.priority-1 {
+  border-left-color: #b42318;
+}
+
+.scenario-card.priority-2 {
+  border-left-color: #a05a00;
+}
+
+.scenario-card.priority-3 {
+  border-left-color: #176b87;
+}
+
+.scenario-icon {
+  flex-shrink: 0;
+  font-size: 27px;
+}
+
+.scenario-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 6px;
+  min-width: 0;
+}
+
+.scenario-title {
+  font-size: 17px;
+  font-weight: bold;
+  line-height: 1.4;
+  color: #102a43;
+  overflow-wrap: anywhere;
+}
+
+.scenario-priority {
+  font-size: 14px;
+  font-weight: bold;
+  color: #176b87;
+}
+
+.priority-1 .scenario-priority {
+  color: #b42318;
+}
+
+.priority-2 .scenario-priority {
+  color: #8a4d00;
+}
+
+.scenario-arrow {
+  font-size: 24px;
+  color: #526674;
+}
+
+.emergency-back-button {
+  display: inline-block;
+  min-height: 44px;
+  padding: 12px 16px;
+  margin: 15px 0;
+  background: #ffffff;
+  border: 1px solid #b8c9d0;
+  border-radius: 8px;
+  color: #176b87;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.emergency-back-button:focus-visible,
+.scenario-card:focus-visible,
+.emergency-country select:focus-visible {
+  outline: 3px solid #176b87;
+  outline-offset: 3px;
+}
+
+#detailPanel {
+  background: #ffffff;
+  border: 1px solid #dce6e9;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px 0;
+}
+
+#detailPriority {
+  font-weight: bold;
+}
+
+#detailPriority.priority-1 {
+  color: #b42318;
+}
+
+#detailPriority.priority-2 {
+  color: #8a4d00;
+}
+
+#detailPriority.priority-3 {
+  color: #176b87;
+}
+
+#detailSummary {
+  line-height: 1.6;
+}
+
+@media (max-width: 650px) {
+  .scenario-card {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .scenario-title {
+    font-size: 16px;
+  }
+
+  .emergency-urgent,
+  .emergency-danger,
+  .emergency-fallback,
+  #detailPanel {
+    padding: 16px;
+  }
+}
