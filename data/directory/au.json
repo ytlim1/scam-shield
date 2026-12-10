@@ -1,0 +1,84 @@
+
+{
+  "schema_version": 1,
+  "country": "AU",
+  "updated_at": "2026-12-10",
+  "organisations": [
+    {
+      "id": "au-anz",
+      "category": "banking",
+      "name": "ANZ",
+      "aliases": ["Australia and New Zealand Banking Group"],
+      "website": "https://www.anz.com.au/",
+      "contacts": [
+        {
+          "type": "personal_banking_fraud",
+          "number": "13 33 50",
+          "dial": "133350",
+          "international_number": "+61396838833"
+        },
+        {
+          "type": "card_fraud",
+          "number": "13 22 73",
+          "dial": "132273",
+          "international_number": "+61396839999"
+        }
+      ],
+      "source": "https://www.anz.com.au/security/report-scams-fraud/",
+      "verified_at": "2026-12-10",
+      "review_due_at": "2027-03-10"
+    },
+    {
+      "id": "au-nab",
+      "category": "banking",
+      "name": "NAB",
+      "aliases": ["National Australia Bank"],
+      "website": "https://www.nab.com.au/",
+      "contacts": [
+        {
+          "type": "personal_banking_fraud",
+          "number": "13 22 65",
+          "dial": "132265",
+          "international_number": "+61386419083"
+        }
+      ],
+      "source": "https://www.nab.com.au/about-us/security/report-fraud-scams",
+      "verified_at": "2026-12-10",
+      "review_due_at": "2027-03-10"
+    },
+    {
+      "id": "au-ing",
+      "category": "banking",
+      "name": "ING",
+      "aliases": ["ING Bank", "ING Australia"],
+      "website": "https://www.ing.com.au/",
+      "contacts": [
+        {
+          "type": "fraud",
+          "number": "1800 052 743",
+          "dial": "1800052743"
+        }
+      ],
+      "source": "https://www.ing.com.au/security.html",
+      "verified_at": "2026-12-10",
+      "review_due_at": "2027-03-10"
+    },
+    {
+      "id": "au-bendigo",
+      "category": "banking",
+      "name": "Bendigo Bank",
+      "aliases": ["Bendigo"],
+      "website": "https://www.bendigobank.com.au/",
+      "contacts": [
+        {
+          "type": "fraud",
+          "number": "1300 236 344",
+          "dial": "1300236344"
+        }
+      ],
+      "source": "https://www.bendigobank.com.au/security/report-suspicious-activity/",
+      "verified_at": "2026-12-10",
+      "review_due_at": "2027-03-10"
+    }
+  ]
+}
