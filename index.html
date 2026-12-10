@@ -59,20 +59,22 @@
         <button class="tool-card" data-tool="url">
           <span>🔗</span>
           <strong id="urlLabel">Check a URL</strong>
-          <small>Suspicious website or link</small>
+          <small id="urlDescription">Suspicious website or link</small>
         </button>
         <button class="tool-card" data-tool="phone">
           <span>📞</span>
           <strong id="phoneLabel">Check a Phone Number</strong>
-          <small>Unknown or suspicious caller</small>
+          <small id="phoneDescription">Unknown or suspicious caller</small>
         </button>
         <button class="tool-card" data-tool="message">
           <span>💬</span>
           <strong id="messageLabel">Analyse a Message</strong>
-          <small>SMS, email or WhatsApp</small>
+          <small id="messageDescription">SMS, email or WhatsApp</small>
         </button>
       </div>
-      <p class="coming-soon">Investigation tools are coming soon.</p>
+      <p class="coming-soon" id="comingSoon">
+         Investigation tools are coming soon.
+      </p>
     </section>
 
     <section class="emergency">
@@ -86,18 +88,31 @@
     </section>
   </main>
 
-  <nav class="bottom-nav" aria-label="Main navigation">
-    <a href="#" class="active">🏠 <span>Home</span></a>
-    <a href="#">🔍 <span>Investigate</span></a>
-    <a href="#">🆘 <span>Emergency</span></a>
-    <a href="#">🔔 <span>Alerts</span></a>
-    <a href="#">📚 <span>Learn</span></a>
-  </nav>
+<nav class="bottom-nav" aria-label="Main navigation">
+  <a href="#" class="active" aria-current="page">
+    🏠 <span id="navHome">Home</span>
+  </a>
+  <a href="#" data-placeholder>
+    🔍 <span id="navInvestigate">Investigate</span>
+  </a>
+  <a href="#" data-placeholder>
+    🆘 <span id="navEmergency">Emergency</span>
+  </a>
+  <a href="#" data-placeholder>
+    🔔 <span id="navAlerts">Alerts</span>
+  </a>
+  <a href="#" data-placeholder>
+    📚 <span id="navLearn">Learn</span>
+  </a>
+</nav>
 
-  <footer>
-    <p>SCAM SHIELD · STOP · THINK · VERIFY</p>
-    <p>Knowledge is your first line of defence.</p>
-  </footer>
+<footer>
+  <p>SCAM SHIELD · STOP · THINK · VERIFY</p>
+  <p id="footerText">
+    Knowledge is your first line of defence.
+  </p>
+  <p>v0.1.0</p>
+</footer>
 
   <script src="js/i18n.js"></script>
   <script src="js/app.js"></script>
