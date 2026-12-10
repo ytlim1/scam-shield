@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102a43">
+
 <title>Trusted Directory — Scam Shield</title>
 
 <link rel="stylesheet" href="css/styles.css">
@@ -71,7 +72,14 @@
   color: #526674;
   font-size: 14px;
 }
+
+.review-warning {
+  color: #a05a00;
+  font-weight: bold;
+  font-size: 14px;
+}
 </style>
+
 </head>
 
 <body>
@@ -102,8 +110,11 @@
   </div>
 
   <section class="welcome">
-    <h2>🇦🇺 Australia</h2>
-    <p>Find official banking websites and contact numbers.</p>
+    <h2 id="directoryCountry">Australia</h2>
+    <p>
+      Find official banking websites
+      and contact numbers.
+    </p>
   </section>
 
   <input
@@ -112,6 +123,7 @@
     type="search"
     placeholder="Search banks..."
     aria-label="Search banks"
+    disabled
   >
 
   <p id="resultCount" role="status">
@@ -128,6 +140,38 @@
 </footer>
 
 <script>
+
+const countries = {
+  AU: {
+    name: "🇦🇺 Australia",
+    file: "./data/directory/au.json"
+  },
+  MY: {
+    name: "🇲🇾 Malaysia",
+    file: "./data/directory/my.json"
+  }
+};
+
+function getSelectedCountry() {
+  try {
+    const saved = localStorage.getItem(
+      "scamShieldCountry"
+    );
+
+    return saved === "MY" ? "MY" : "AU";
+
+  } catch {
+    return "AU";
+  }
+}
+
+const selectedCountry = getSelectedCountry();
+const country = countries[selectedCountry];
+
+document.getElementById(
+  "directoryCountry"
+).textContent = country.name;
+
 let organisations = [];
 
 const searchInput =
@@ -161,11 +205,13 @@ function createElement(tag, text, className) {
 }
 
 function renderDirectory() {
+
   const query = searchInput.value
     .trim()
     .toLowerCase();
 
   const filtered = organisations.filter(org => {
+
     const searchable = [
       org.name,
       ...(org.aliases || [])
@@ -180,13 +226,19 @@ function renderDirectory() {
     filtered.length + " organisation(s) found";
 
   if (filtered.length === 0) {
+
     results.appendChild(
-      createElement("p", "No matching organisations.")
+      createElement(
+        "p",
+        "No matching organisations."
+      )
     );
+
     return;
   }
 
   filtered.forEach(org => {
+
     const card = createElement(
       "article", undefined, "bank-card"
     );
@@ -196,18 +248,27 @@ function renderDirectory() {
     );
 
     card.appendChild(
-      createElement("div", "Official website", "contact-label")
+      createElement(
+        "div",
+        "Official website",
+        "contact-label"
+      )
     );
 
     try {
+
       const website = new URL(org.website);
 
-      if (website.protocol === "https:") {
-        card.appendChild(
-          createElement("p", website.hostname)
-        );
+      if (website.protocol !== "https:") {
+        throw new Error("Invalid website");
       }
+
+      card.appendChild(
+        createElement("p", website.hostname)
+      );
+
     } catch {
+
       card.appendChild(
         createElement("p", "Website unavailable")
       );
@@ -216,6 +277,7 @@ function renderDirectory() {
     card.appendChild(createElement("hr"));
 
     (org.contacts || []).forEach(contact => {
+
       card.appendChild(
         createElement(
           "div",
@@ -231,14 +293,35 @@ function renderDirectory() {
           "contact-number"
         )
       );
+
     });
 
     card.appendChild(createElement("hr"));
 
+    const today = new Date()
+      .toISOString()
+      .slice(0, 10);
+
+    if (
+      !org.review_due_at ||
+      org.review_due_at <= today
+    ) {
+      card.appendChild(
+        createElement(
+          "p",
+          "⚠️ Contact details require reverification.",
+          "review-warning"
+        )
+      );
+    }
+
     const details = createElement("details");
 
     details.appendChild(
-      createElement("summary", "Verification details")
+      createElement(
+        "summary",
+        "Verification details"
+      )
     );
 
     details.appendChild(
@@ -260,20 +343,22 @@ function renderDirectory() {
     details.appendChild(
       createElement(
         "p",
-        "Source: " + (org.source || "Not available")
+        "Source: " +
+        (org.source || "Not available")
       )
     );
 
     card.appendChild(details);
     results.appendChild(card);
+
   });
 }
 
 async function loadDirectory() {
+
   try {
-    const response = await fetch(
-      "./data/directory/au.json"
-    );
+
+    const response = await fetch(country.file);
 
     if (!response.ok) {
       throw new Error("Directory unavailable");
@@ -281,29 +366,45 @@ async function loadDirectory() {
 
     const data = await response.json();
 
-    if (!Array.isArray(data.organisations)) {
-      throw new Error("Invalid directory format");
+    if (
+      data.schema_version !== 1 ||
+      data.country !== selectedCountry ||
+      !Array.isArray(data.organisations)
+    ) {
+      throw new Error("Invalid directory data");
     }
 
     organisations = data.organisations.sort(
       (a, b) => a.name.localeCompare(b.name)
     );
 
+    searchInput.disabled = false;
+
     renderDirectory();
 
   } catch (error) {
+
+    organisations = [];
+    results.replaceChildren();
+    searchInput.disabled = true;
+
     resultCount.textContent =
-      "Unable to load directory. Please try again online.";
+      "Unable to load the " +
+      country.name +
+      " directory. Please try again online.";
 
     console.error(error);
+
   }
 }
 
 searchInput.addEventListener(
-  "input", renderDirectory
+  "input",
+  renderDirectory
 );
 
 loadDirectory();
+
 </script>
 
 </body>
