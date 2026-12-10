@@ -3,7 +3,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102a43">
 
   <title>Emergency Help — Scam Shield</title>
@@ -26,63 +27,126 @@
 
   <main>
 
-    <a class="emergency-back" href="./">← Home</a>
+    <a class="emergency-back"
+       href="./"
+       data-emergency-i18n="home">
+      ← Home
+    </a>
 
-    <h2>🆘 Emergency Help</h2>
+    <h2>
+      🆘 <span data-emergency-i18n="pageTitle">
+        Emergency Help
+      </span>
+    </h2>
 
     <div class="development-notice" role="note">
-      <strong>⚠️ Development Preview</strong>
-      <p>
+
+      <strong data-emergency-i18n="previewTitle">
+        ⚠️ Development Preview
+      </strong>
+
+      <p data-emergency-i18n="previewText">
         Emergency instructions are undergoing verification.
         Do not rely on this preview as your sole source
         of emergency assistance.
       </p>
+
     </div>
 
-    <div class="emergency-country">
-      <label for="emergencyCountry">Country</label>
+    <div class="emergency-settings">
 
-      <select id="emergencyCountry">
-        <option value="">Select country</option>
-        <option value="AU">Australia 🇦🇺</option>
-        <option value="MY">Malaysia 🇲🇾</option>
-      </select>
+      <div class="emergency-country">
+
+        <label for="emergencyCountry"
+               data-emergency-i18n="country">
+          Country
+        </label>
+
+        <select id="emergencyCountry">
+
+          <option value=""
+                  data-emergency-i18n="selectCountry">
+            Select country
+          </option>
+
+          <option value="AU"
+                  data-emergency-i18n="australia">
+            Australia 🇦🇺
+          </option>
+
+          <option value="MY"
+                  data-emergency-i18n="malaysia">
+            Malaysia 🇲🇾
+          </option>
+
+        </select>
+
+      </div>
+
+      <div class="emergency-country">
+
+        <label for="emergencyLanguage"
+               data-emergency-i18n="language">
+          Language
+        </label>
+
+        <select id="emergencyLanguage" disabled>
+          <option value="en">English</option>
+          <option value="zh-Hant">繁體中文</option>
+          <option value="zh-Hans">简体中文</option>
+          <option value="ms">Bahasa Melayu</option>
+        </select>
+
+      </div>
+
     </div>
 
-    <p id="languageNotice" class="emergency-status">
+    <p id="languageNotice"
+       class="emergency-language-notice"
+       role="status">
       Development preview: English only.
     </p>
 
     <section class="emergency-urgent">
-      <h3>Money or banking information at risk?</h3>
 
-      <p>
+      <h3 data-emergency-i18n="urgentTitle">
+        Money or banking information at risk?
+      </h3>
+
+      <p data-emergency-i18n="urgentText">
         Contact your bank immediately using your official
         banking app, the number on your bank card or an
         independently verified official contact.
       </p>
 
-      <p>
+      <p data-emergency-i18n="trustedDevice">
         If your device may be compromised,
         use another trusted device.
       </p>
+
     </section>
 
     <section class="emergency-danger">
-      <h3>Immediate physical danger?</h3>
 
-      <p>
+      <h3 data-emergency-i18n="dangerTitle">
+        Immediate physical danger?
+      </h3>
+
+      <p data-emergency-i18n="dangerText">
         Contact local emergency services immediately.
         Do not wait for Scam Shield.
       </p>
+
     </section>
 
     <p id="connectionStatus"
        class="emergency-status"
+       lang="en"
        role="status"></p>
 
     <p id="datasetStatus"
        class="emergency-status"
+       lang="en"
        role="status">
       Loading emergency instructions...
     </p>
@@ -90,39 +154,47 @@
     <section id="fallbackPanel"
              class="emergency-fallback">
 
-      <h3>Basic protective actions</h3>
+      <h3 data-emergency-i18n="fallbackTitle">
+        Basic protective actions
+      </h3>
 
       <ul>
-        <li>Stop communicating with the suspected scammer.</li>
 
-        <li>
+        <li data-emergency-i18n="fallback1">
+          Stop communicating with the suspected scammer.
+        </li>
+
+        <li data-emergency-i18n="fallback2">
           Contact your bank immediately if money
           or financial information is at risk.
         </li>
 
-        <li>
+        <li data-emergency-i18n="fallback3">
           Disconnect a compromised device from the internet
           and use another trusted device.
         </li>
 
-        <li>
+        <li data-emergency-i18n="fallback4">
           Do not disclose additional passwords,
           PINs or verification codes.
         </li>
 
-        <li>Preserve evidence when safe to do so.</li>
+        <li data-emergency-i18n="fallback5">
+          Preserve evidence when safe to do so.
+        </li>
+
       </ul>
 
     </section>
 
     <noscript>
-      <p>
+      <p lang="en">
         JavaScript is unavailable.
         Use the basic protective actions shown above.
       </p>
     </noscript>
 
-    <section id="scenarioPanel" hidden>
+    <section id="scenarioPanel" lang="en" hidden>
 
       <h3>What has happened?</h3>
 
@@ -136,7 +208,7 @@
 
     </section>
 
-    <section id="detailPanel" hidden>
+    <section id="detailPanel" lang="en" hidden>
 
       <button id="backToScenarios"
               class="emergency-back-button"
@@ -149,24 +221,28 @@
       <p id="detailPriority"></p>
 
       <p id="detailSummary"></p>
-    
-     <div id="detailContent"></div>
 
-     <div id="detailReview"
-       class="emergency-review"
-       role="note">
-     </div>
+      <div id="detailContent"></div>
 
+      <div id="detailReview"
+           class="emergency-review"
+           role="note"></div>
 
     </section>
 
   </main>
 
   <footer>
+
     <p>SCAM SHIELD · STOP · THINK · VERIFY</p>
-    <p>Emergency Assistance Development Preview</p>
+
+    <p data-emergency-i18n="footer">
+      Emergency Assistance Development Preview
+    </p>
+
   </footer>
 
+  <script src="js/emergency-i18n.js"></script>
   <script src="js/emergency.js"></script>
 
 </body>
