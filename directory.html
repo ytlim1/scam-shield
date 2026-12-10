@@ -36,18 +36,43 @@
 
 .bank-card a {
   color: #176b87;
+  text-decoration: underline;
 }
 
 .contact-number {
   font-size: 21px;
   font-weight: bold;
   color: #102a43;
-  margin: 5px 0 15px;
 }
 
 .contact-label {
   font-size: 14px;
   color: #526674;
+}
+
+.contact-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 5px 0 15px;
+}
+
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.copy-button {
+  padding: 8px 14px;
+  min-height: 44px;
+  background: #edf6f5;
+  color: #176b57;
+  border: 1px solid #c6ded8;
+  border-radius: 7px;
+  font-size: 14px;
+  cursor: pointer;
 }
 
 .bank-card hr {
@@ -68,7 +93,9 @@
   font-weight: bold;
 }
 
-#resultCount {
+#resultCount,
+#actionStatus,
+#connectionStatus {
   color: #526674;
   font-size: 14px;
 }
@@ -117,6 +144,8 @@
     </p>
   </section>
 
+  <p id="connectionStatus" role="status"></p>
+
   <input
     id="searchInput"
     class="directory-search"
@@ -129,6 +158,8 @@
   <p id="resultCount" role="status">
     Loading directory...
   </p>
+
+  <p id="actionStatus" role="status"></p>
 
   <section id="directoryResults"></section>
 
@@ -183,6 +214,12 @@ const results =
 const resultCount =
   document.getElementById("resultCount");
 
+const actionStatus =
+  document.getElementById("actionStatus");
+
+const connectionStatus =
+  document.getElementById("connectionStatus");
+
 const contactLabels = {
   fraud: "Fraud reporting",
   personal_banking_fraud: "Personal banking fraud",
@@ -204,6 +241,111 @@ function createElement(tag, text, className) {
   return element;
 }
 
+function updateConnectionStatus() {
+
+  connectionStatus.textContent =
+    navigator.onLine
+      ? ""
+      : "Offline — showing saved directory information. Contact details may have changed.";
+
+}
+
+window.addEventListener(
+  "online", updateConnectionStatus
+);
+
+window.addEventListener(
+  "offline", updateConnectionStatus
+);
+
+updateConnectionStatus();
+
+function validDate(value) {
+
+  if (
+    typeof value !== "string" ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(value)
+  ) {
+    return false;
+  }
+
+  const date = new Date(value);
+
+  return !Number.isNaN(date.getTime()) &&
+    date.toISOString().slice(0, 10) === value;
+
+}
+
+function requiresReview(org) {
+
+  const today = new Date()
+    .toISOString()
+    .slice(0, 10);
+
+  return (
+    !validDate(org.verified_at) ||
+    !validDate(org.review_due_at) ||
+    org.verified_at > today ||
+    org.review_due_at <= org.verified_at ||
+    org.review_due_at <= today
+  );
+
+}
+
+function validWebsite(value) {
+
+  try {
+
+    const url = new URL(value);
+
+    if (
+      url.protocol !== "https:" ||
+      url.username ||
+      url.password ||
+      url.port
+    ) {
+      return null;
+    }
+
+    return url;
+
+  } catch {
+    return null;
+  }
+
+}
+
+function validDial(contact) {
+
+  const dial = String(contact.dial || "");
+
+  const displayed = String(
+    contact.number || ""
+  ).replace(/[\s()-]/g, "");
+
+  return /^\d{6,12}$/.test(dial) &&
+    displayed === dial;
+
+}
+
+async function copyNumber(number) {
+
+  try {
+
+    await navigator.clipboard.writeText(number);
+
+    actionStatus.textContent =
+      "Copied: " + number;
+
+  } catch {
+
+    actionStatus.textContent =
+      "Unable to copy automatically. Please select the number manually.";
+
+  }
+
+}
+
 function renderDirectory() {
 
   const query = searchInput.value
@@ -218,6 +360,7 @@ function renderDirectory() {
     ].join(" ").toLowerCase();
 
     return searchable.includes(query);
+
   });
 
   results.replaceChildren();
@@ -235,9 +378,12 @@ function renderDirectory() {
     );
 
     return;
+
   }
 
   filtered.forEach(org => {
+
+    const overdue = requiresReview(org);
 
     const card = createElement(
       "article", undefined, "bank-card"
@@ -247,6 +393,18 @@ function renderDirectory() {
       createElement("h3", "🏦 " + org.name)
     );
 
+    if (overdue) {
+
+      card.appendChild(
+        createElement(
+          "p",
+          "⚠️ Contact details require reverification. Direct links are disabled.",
+          "review-warning"
+        )
+      );
+
+    }
+
     card.appendChild(
       createElement(
         "div",
@@ -255,23 +413,33 @@ function renderDirectory() {
       )
     );
 
-    try {
+    const website = validWebsite(org.website);
 
-      const website = new URL(org.website);
+    if (website && !overdue) {
 
-      if (website.protocol !== "https:") {
-        throw new Error("Invalid website");
-      }
-
-      card.appendChild(
-        createElement("p", website.hostname)
+      const link = createElement(
+        "a",
+        website.hostname + " ↗",
+        "contact-link"
       );
 
-    } catch {
+      link.href = website.href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+
+      card.appendChild(link);
+
+    } else {
 
       card.appendChild(
-        createElement("p", "Website unavailable")
+        createElement(
+          "p",
+          website
+            ? website.hostname
+            : "Website unavailable"
+        )
       );
+
     }
 
     card.appendChild(createElement("hr"));
@@ -286,34 +454,64 @@ function renderDirectory() {
         )
       );
 
-      card.appendChild(
-        createElement(
-          "div",
-          contact.number,
-          "contact-number"
-        )
+      const row = createElement(
+        "div", undefined, "contact-row"
       );
+
+      if (!overdue && validDial(contact)) {
+
+        const phone = createElement(
+          "a",
+          contact.number,
+          "contact-number contact-link"
+        );
+
+        phone.href = "tel:" + contact.dial;
+
+        phone.setAttribute(
+          "aria-label",
+          "Call " + org.name + " " + contact.number
+        );
+
+        row.appendChild(phone);
+
+        const copy = createElement(
+          "button",
+          "Copy",
+          "copy-button"
+        );
+
+        copy.type = "button";
+
+        copy.setAttribute(
+          "aria-label",
+          "Copy " + contact.number
+        );
+
+        copy.addEventListener(
+          "click",
+          () => copyNumber(contact.number)
+        );
+
+        row.appendChild(copy);
+
+      } else {
+
+        row.appendChild(
+          createElement(
+            "span",
+            contact.number,
+            "contact-number"
+          )
+        );
+
+      }
+
+      card.appendChild(row);
 
     });
 
     card.appendChild(createElement("hr"));
-
-    const today = new Date()
-      .toISOString()
-      .slice(0, 10);
-
-    if (
-      !org.review_due_at ||
-      org.review_due_at <= today
-    ) {
-      card.appendChild(
-        createElement(
-          "p",
-          "⚠️ Contact details require reverification.",
-          "review-warning"
-        )
-      );
-    }
 
     const details = createElement("details");
 
@@ -340,18 +538,38 @@ function renderDirectory() {
       )
     );
 
-    details.appendChild(
-      createElement(
-        "p",
-        "Source: " +
-        (org.source || "Not available")
-      )
-    );
+    const source = validWebsite(org.source);
+
+    if (source) {
+
+      const sourceLink = createElement(
+        "a",
+        "View verification source ↗",
+        "contact-link"
+      );
+
+      sourceLink.href = source.href;
+      sourceLink.target = "_blank";
+      sourceLink.rel = "noopener noreferrer";
+
+      details.appendChild(sourceLink);
+
+    } else {
+
+      details.appendChild(
+        createElement(
+          "p",
+          "Verification source unavailable"
+        )
+      );
+
+    }
 
     card.appendChild(details);
     results.appendChild(card);
 
   });
+
 }
 
 async function loadDirectory() {
@@ -396,11 +614,11 @@ async function loadDirectory() {
     console.error(error);
 
   }
+
 }
 
 searchInput.addEventListener(
-  "input",
-  renderDirectory
+  "input", renderDirectory
 );
 
 loadDirectory();
