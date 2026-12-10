@@ -224,3 +224,194 @@
     padding: 16px;
   }
 }
+
+/* Step 41: Detailed emergency instructions */
+
+.emergency-detail-section {
+  margin: 20px 0;
+  padding: 18px;
+  background: #ffffff;
+  border: 1px solid #dce6e9;
+  border-radius: 10px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.emergency-detail-section h4 {
+  margin: 0 0 14px;
+  font-size: 18px;
+  color: #102a43;
+}
+
+.emergency-actions {
+  background: #fff7f5;
+  border-left: 5px solid #b42318;
+}
+
+.emergency-actions h4 {
+  color: #b42318;
+}
+
+.emergency-avoid {
+  background: #fff7e6;
+  border-left: 5px solid #a05a00;
+}
+
+.emergency-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.emergency-checklist li {
+  border-bottom: 1px solid #e8d9d5;
+}
+
+.emergency-checklist li:last-child {
+  border-bottom: none;
+}
+
+.emergency-checklist label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 44px;
+  padding: 12px 0;
+  cursor: pointer;
+}
+
+.emergency-checklist input {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin-top: 3px;
+  accent-color: #176b57;
+}
+
+.emergency-checklist span {
+  flex: 1;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.emergency-progress {
+  margin: 15px 0 0;
+  color: #526674;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.emergency-progress-note {
+  color: #526674;
+  font-size: 13px;
+}
+
+.emergency-detail-section ul:not(.emergency-checklist) {
+  padding-left: 22px;
+}
+
+.emergency-detail-section li {
+  margin-bottom: 10px;
+}
+
+.emergency-contact-card {
+  padding: 15px;
+  margin: 12px 0;
+  background: #f3f7f8;
+  border: 1px solid #dce6e9;
+  border-radius: 8px;
+}
+
+.emergency-contact-card h5 {
+  margin: 0 0 8px;
+  color: #102a43;
+  font-size: 17px;
+}
+
+.emergency-contact-card p {
+  margin: 8px 0;
+}
+
+.emergency-contact-pending {
+  color: #8a4d00;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.emergency-payment-select {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px;
+  margin: 12px 0;
+  background: #ffffff;
+  color: #102a43;
+  border: 1px solid #b8c9d0;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.emergency-payment-result {
+  padding: 12px;
+  background: #edf6f5;
+  border-radius: 8px;
+}
+
+.emergency-expandable summary {
+  min-height: 44px;
+  padding: 8px 0;
+  color: #102a43;
+  font-weight: bold;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.emergency-related-button {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px;
+  margin: 10px 0;
+  background: #edf6f5;
+  color: #176b57;
+  border: 1px solid #c6ded8;
+  border-radius: 8px;
+  text-align: left;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.emergency-related-button:hover {
+  background: #dceee9;
+}
+
+.emergency-review {
+  margin: 20px 0 0;
+  padding: 15px;
+  background: #fff7e6;
+  border: 1px solid #e6cf9e;
+  border-radius: 8px;
+  color: #634600;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.emergency-related-button:focus-visible,
+.emergency-payment-select:focus-visible,
+.emergency-checklist input:focus-visible,
+.emergency-expandable summary:focus-visible {
+  outline: 3px solid #176b87;
+  outline-offset: 3px;
+}
+
+@media (max-width: 650px) {
+  .emergency-detail-section {
+    padding: 14px;
+  }
+
+  .emergency-contact-card {
+    padding: 12px;
+  }
+}
