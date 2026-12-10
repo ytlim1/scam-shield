@@ -1,23 +1,24 @@
 
 "use strict";
 
+/* ==========================================
+   SCAM SHIELD
+   Multilingual Emergency Assistance
+   Sprint 3 — Step 42E.2
+   ========================================== */
+
 document.addEventListener("DOMContentLoaded", () => {
 
   const countries = {
     AU: {
-      name: "Australia",
+      key: "australia",
       file: "./data/emergency/au.json"
     },
     MY: {
-      name: "Malaysia",
+      key: "malaysia",
       file: "./data/emergency/my.json"
     }
   };
-
-  const expectedScenarioIds = [
-    "E01", "E02", "E03", "E04",
-    "E05", "E06", "E07"
-  ];
 
   const expectedPriorities = {
     E01: 3,
@@ -29,23 +30,26 @@ document.addEventListener("DOMContentLoaded", () => {
     E07: 1
   };
 
-  const priorityLabels = {
-    1: "Act immediately",
-    2: "Secure and assess",
-    3: "Prevent further exposure"
-  };
+  const expectedScenarioIds =
+    Object.keys(expectedPriorities);
 
-  const paymentLabels = {
-    bank_transfer: "Bank transfer",
-    card: "Credit or debit card",
-    gift_card: "Gift card",
-    cryptocurrency: "Cryptocurrency",
-    payment_app: "Payment app",
-    cash_by_post: "Cash by post"
-  };
+  const paymentKeys = [
+    "bank_transfer",
+    "card",
+    "gift_card",
+    "cryptocurrency",
+    "payment_app",
+    "cash_by_post"
+  ];
 
   const countrySelect =
     document.getElementById("emergencyCountry");
+
+  const languageSelect =
+    document.getElementById("emergencyLanguage");
+
+  const languageNotice =
+    document.getElementById("languageNotice");
 
   const datasetStatus =
     document.getElementById("datasetStatus");
@@ -84,48 +88,224 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("backToScenarios");
 
   let currentDataset = null;
+  let currentScenarioId = null;
+  let currentCountry = "";
+  let contentLanguage = "en";
   let requestSequence = 0;
   let lastSelectedButton = null;
+  let loadState = "idle";
+  let usingFallback = false;
 
-  // Temporary checklist state.
-  // Never written to localStorage or a server.
+  // Temporary session state.
+  // Never stored locally or transmitted.
   const checklistState = new Map();
+  const paymentState = new Map();
+
+  const supportedLanguages = [
+    "en", "zh-Hant", "zh-Hans", "ms"
+  ];
+
+  const requiredElements = [
+    countrySelect,
+    languageSelect,
+    languageNotice,
+    datasetStatus,
+    connectionStatus,
+    fallbackPanel,
+    scenarioPanel,
+    scenarioList,
+    detailPanel,
+    detailTitle,
+    detailPriority,
+    detailSummary,
+    detailContent,
+    detailReview,
+    backButton
+  ];
+
+  if (requiredElements.some(element => !element)) {
+    console.error("Emergency interface is incomplete.");
+    return;
+  }
+
+  /* ==========================================
+     LANGUAGE HELPERS
+     ========================================== */
+
+  function interfaceLanguage() {
+
+    const selected = languageSelect.value;
+
+    return supportedLanguages.includes(selected)
+      ? selected
+      : "en";
+  }
+
+  function ui(key, variables = {}) {
+
+    if (typeof emergencyTranslate !== "function") {
+      return key;
+    }
+
+    return emergencyTranslate(
+      key,
+      interfaceLanguage(),
+      variables
+    );
+  }
+
+  function tr(key, variables = {}) {
+
+    if (typeof emergencyTranslate !== "function") {
+      return key;
+    }
+
+    return emergencyTranslate(
+      key,
+      contentLanguage,
+      variables
+    );
+  }
+
+  function countryName(country) {
+
+    return validCountry(country)
+      ? ui(countries[country].key)
+      : "";
+  }
+
+  function getContent(entry) {
+
+    if (
+      typeof emergencyContent === "undefined"
+    ) {
+      return null;
+    }
+
+    return emergencyContent.getContent(
+      entry,
+      contentLanguage
+    );
+  }
+
+  function updateLanguageNotice() {
+
+    languageNotice.lang = interfaceLanguage();
+
+    if (currentDataset && usingFallback) {
+
+      languageNotice.textContent =
+        ui("languageUnavailable");
+
+      languageNotice.hidden = false;
+
+    } else {
+
+      // The existing development preview banner
+      // remains visible above the country selector.
+      languageNotice.textContent = "";
+      languageNotice.hidden = true;
+    }
+  }
+
+  function resolveContentLanguage() {
+
+    if (!currentDataset) return false;
+
+    if (
+      typeof emergencyContent === "undefined" ||
+      typeof emergencyContent.resolveLanguage
+        !== "function"
+    ) {
+      return false;
+    }
+
+    const result =
+      emergencyContent.resolveLanguage(
+        currentDataset,
+        interfaceLanguage()
+      );
+
+    if (!result.valid) {
+
+      console.error(
+        "Emergency content validation failed",
+        result.errors
+      );
+
+      return false;
+    }
+
+    contentLanguage = result.language;
+    usingFallback = result.fallback;
+
+    scenarioPanel.lang = contentLanguage;
+    detailPanel.lang = contentLanguage;
+
+    if (usingFallback) {
+      console.warn(
+        "Emergency language fallback",
+        result.errors
+      );
+    }
+
+    updateLanguageNotice();
+
+    return true;
+  }
+
+  /* ==========================================
+     COUNTRY PREFERENCE
+     ========================================== */
 
   function validCountry(value) {
     return value === "AU" || value === "MY";
   }
 
   function getSavedCountry() {
+
     try {
-      const saved =
-        localStorage.getItem("scamShieldCountry");
+
+      const saved = localStorage.getItem(
+        "scamShieldCountry"
+      );
 
       return validCountry(saved) ? saved : "";
+
     } catch {
       return "";
     }
   }
 
   function saveCountry(country) {
+
     if (!validCountry(country)) return;
 
     try {
+
       localStorage.setItem(
         "scamShieldCountry",
         country
       );
+
     } catch {
       // Continue without persistent storage.
     }
   }
 
+  /* ==========================================
+     BASE DATASET VALIDATION
+     ========================================== */
+
   function isObject(value) {
+
     return value !== null &&
       typeof value === "object" &&
       !Array.isArray(value);
   }
 
   function hasOwn(object, key) {
+
     return Object.prototype.hasOwnProperty.call(
       object,
       key
@@ -133,17 +313,20 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function validText(value) {
+
     return typeof value === "string" &&
       value.trim().length > 0;
   }
 
   function validTextArray(value) {
+
     return Array.isArray(value) &&
       value.length > 0 &&
       value.every(validText);
   }
 
   function validReferences(value, registry) {
+
     return validTextArray(value) &&
       new Set(value).size === value.length &&
       value.every(id => hasOwn(registry, id));
@@ -151,8 +334,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function validDate(value) {
 
-    if (typeof value !== "string" ||
-        !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    if (
+      typeof value !== "string" ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(value)
+    ) {
       return false;
     }
 
@@ -167,6 +352,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!validText(value)) return false;
 
     try {
+
       const url = new URL(value);
 
       return url.protocol === "https:" &&
@@ -181,8 +367,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function validateSources(sources) {
 
-    if (!isObject(sources) ||
-        Object.keys(sources).length === 0) {
+    if (
+      !isObject(sources) ||
+      Object.keys(sources).length === 0
+    ) {
       return false;
     }
 
@@ -195,17 +383,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function validateContacts(contacts, sources) {
 
-    if (!isObject(contacts) ||
-        !hasOwn(contacts, "bank") ||
-        !hasOwn(contacts, "emergency")) {
+    if (
+      !isObject(contacts) ||
+      !hasOwn(contacts, "bank") ||
+      !hasOwn(contacts, "emergency")
+    ) {
       return false;
     }
 
     for (const [id, contact] of
          Object.entries(contacts)) {
 
-      if (!isObject(contact) ||
-          !validText(contact.name)) {
+      if (
+        !isObject(contact) ||
+        !validText(contact.name)
+      ) {
         return false;
       }
 
@@ -216,8 +408,10 @@ document.addEventListener("DOMContentLoaded", () => {
         return false;
       }
 
-      if (!isObject(contact.translations) ||
-          !isObject(contact.translations.en)) {
+      if (
+        !isObject(contact.translations) ||
+        !isObject(contact.translations.en)
+      ) {
         return false;
       }
 
@@ -227,15 +421,19 @@ document.addEventListener("DOMContentLoaded", () => {
         return false;
       }
 
-      if (hasOwn(content, "instruction") &&
-          !validText(content.instruction)) {
+      if (
+        hasOwn(content, "instruction") &&
+        !validText(content.instruction)
+      ) {
         return false;
       }
 
       if (id === "bank") {
 
-        if (contact.type !== "directory" ||
-            !validText(content.instruction)) {
+        if (
+          contact.type !== "directory" ||
+          !validText(content.instruction)
+        ) {
           return false;
         }
 
@@ -248,8 +446,10 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       }
 
-      if (hasOwn(contact, "website") &&
-          !validHttps(contact.website)) {
+      if (
+        hasOwn(contact, "website") &&
+        !validHttps(contact.website)
+      ) {
         return false;
       }
 
@@ -260,9 +460,13 @@ document.addEventListener("DOMContentLoaded", () => {
         return false;
       }
 
-      if (hasNumber &&
-          (!validText(contact.number) ||
-           !validText(contact.dial))) {
+      if (
+        hasNumber &&
+        (
+          !validText(contact.number) ||
+          !validText(contact.dial)
+        )
+      ) {
         return false;
       }
     }
@@ -276,15 +480,11 @@ document.addEventListener("DOMContentLoaded", () => {
       return false;
     }
 
-    const expectedKeys =
-      Object.keys(paymentLabels);
+    return Object.keys(
+      content.payment_methods
+    ).length === paymentKeys.length &&
 
-    const actualKeys =
-      Object.keys(content.payment_methods);
-
-    return actualKeys.length ===
-      expectedKeys.length &&
-      expectedKeys.every(key =>
+      paymentKeys.every(key =>
         hasOwn(content.payment_methods, key) &&
         validText(content.payment_methods[key])
       );
@@ -306,20 +506,28 @@ document.addEventListener("DOMContentLoaded", () => {
       return false;
     }
 
-    if (data.verified_at !== null &&
-        !validDate(data.verified_at)) {
+    if (
+      data.verified_at !== null &&
+      !validDate(data.verified_at)
+    ) {
       return false;
     }
 
-    if (data.review_due_at !== null &&
-        !validDate(data.review_due_at)) {
+    if (
+      data.review_due_at !== null &&
+      !validDate(data.review_due_at)
+    ) {
       return false;
     }
 
-    if (data.content_status === "approved" &&
-        (!validDate(data.verified_at) ||
-         !validDate(data.review_due_at) ||
-         data.review_due_at <= data.verified_at)) {
+    if (
+      data.content_status === "approved" &&
+      (
+        !validDate(data.verified_at) ||
+        !validDate(data.review_due_at) ||
+        data.review_due_at <= data.verified_at
+      )
+    ) {
       return false;
     }
 
@@ -327,8 +535,10 @@ document.addEventListener("DOMContentLoaded", () => {
       return false;
     }
 
-    if (!Array.isArray(data.available_languages) ||
-        !data.available_languages.includes("en")) {
+    if (
+      !Array.isArray(data.available_languages) ||
+      !data.available_languages.includes("en")
+    ) {
       return false;
     }
 
@@ -343,8 +553,10 @@ document.addEventListener("DOMContentLoaded", () => {
       return false;
     }
 
-    if (!Array.isArray(data.scenarios) ||
-        data.scenarios.length !== 7) {
+    if (
+      !Array.isArray(data.scenarios) ||
+      data.scenarios.length !== 7
+    ) {
       return false;
     }
 
@@ -362,8 +574,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
       ids.add(scenario.id);
 
-      if (scenario.priority !==
-          expectedPriorities[scenario.id]) {
+      if (
+        scenario.priority !==
+        expectedPriorities[scenario.id]
+      ) {
         return false;
       }
 
@@ -385,37 +599,47 @@ document.addEventListener("DOMContentLoaded", () => {
         scenario.related_scenarios
       )) return false;
 
-      if (new Set(scenario.related_scenarios).size !==
-          scenario.related_scenarios.length) {
+      if (
+        new Set(scenario.related_scenarios).size !==
+        scenario.related_scenarios.length
+      ) {
         return false;
       }
 
       if (!scenario.related_scenarios.every(
         id => expectedScenarioIds.includes(id) &&
-              id !== scenario.id
+          id !== scenario.id
       )) return false;
 
-      if (!isObject(scenario.translations) ||
-          !isObject(scenario.translations.en)) {
+      if (
+        !isObject(scenario.translations) ||
+        !isObject(scenario.translations.en)
+      ) {
         return false;
       }
 
       const content = scenario.translations.en;
 
-      if (!validText(content.title) ||
-          !validText(content.summary)) {
+      if (
+        !validText(content.title) ||
+        !validText(content.summary)
+      ) {
         return false;
       }
 
-      if (!validTextArray(content.actions) ||
-          !validTextArray(content.avoid) ||
-          !validTextArray(content.evidence) ||
-          !validTextArray(content.follow_up)) {
+      if (
+        !validTextArray(content.actions) ||
+        !validTextArray(content.avoid) ||
+        !validTextArray(content.evidence) ||
+        !validTextArray(content.follow_up)
+      ) {
         return false;
       }
 
-      if (scenario.id === "E05" &&
-          !validatePaymentMethods(content)) {
+      if (
+        scenario.id === "E05" &&
+        !validatePaymentMethods(content)
+      ) {
         return false;
       }
     }
@@ -425,12 +649,47 @@ document.addEventListener("DOMContentLoaded", () => {
     );
   }
 
+  /* ==========================================
+     STATUS AND PANEL MANAGEMENT
+     ========================================== */
+
   function updateConnectionStatus() {
 
+    connectionStatus.lang = interfaceLanguage();
+
     connectionStatus.textContent =
-      navigator.onLine
-        ? ""
-        : "Offline — detailed emergency data may be unavailable. Use the basic protective actions if needed.";
+      navigator.onLine ? "" : ui("offline");
+  }
+
+  function updateDatasetStatus() {
+
+    datasetStatus.lang = interfaceLanguage();
+
+    const variables = {
+      country: countryName(currentCountry)
+    };
+
+    switch (loadState) {
+
+      case "loading":
+        datasetStatus.textContent =
+          ui("loading", variables);
+        break;
+
+      case "loaded":
+        datasetStatus.textContent =
+          ui("loaded", variables);
+        break;
+
+      case "error":
+        datasetStatus.textContent =
+          ui("loadError", variables);
+        break;
+
+      default:
+        datasetStatus.textContent =
+          ui("chooseCountry");
+    }
   }
 
   function createElement(tag, text, className) {
@@ -448,34 +707,65 @@ document.addEventListener("DOMContentLoaded", () => {
     return element;
   }
 
-  function resetPanels() {
+  function resetPanels(clearState = true) {
 
     currentDataset = null;
+    currentScenarioId = null;
     lastSelectedButton = null;
 
-    checklistState.clear();
+    contentLanguage = "en";
+    usingFallback = false;
+
+    if (clearState) {
+      checklistState.clear();
+      paymentState.clear();
+    }
 
     scenarioList.replaceChildren();
     detailContent.replaceChildren();
+    detailReview.replaceChildren();
 
     detailTitle.textContent = "";
     detailPriority.textContent = "";
     detailSummary.textContent = "";
-    detailReview.textContent = "";
 
     scenarioPanel.hidden = true;
     detailPanel.hidden = true;
     fallbackPanel.hidden = false;
+
+    updateLanguageNotice();
   }
 
-  function createSection(title, extraClass) {
+  function showLoadFailure(error) {
+
+    console.error(
+      "Emergency Assistance load failure",
+      error
+    );
+
+    resetPanels();
+
+    loadState = "error";
+
+    updateDatasetStatus();
+    updateConnectionStatus();
+  }
+
+  /* ==========================================
+     REUSABLE CONTENT SECTIONS
+     ========================================== */
+
+  function createSection(title, extraClass = "") {
 
     const section = createElement(
       "section",
       undefined,
-      "emergency-detail-section" +
-      (extraClass ? " " + extraClass : "")
+      "emergency-detail-section"
     );
+
+    if (extraClass) {
+      section.classList.add(extraClass);
+    }
 
     section.appendChild(
       createElement("h4", title)
@@ -517,31 +807,34 @@ document.addEventListener("DOMContentLoaded", () => {
     return details;
   }
 
-  function createActionChecklist(scenario, content) {
+  /* ==========================================
+     ACTION CHECKLIST
+     ========================================== */
+
+  function createActionChecklist(
+    scenario,
+    content
+  ) {
 
     const section = createSection(
-      "Do this now",
+      tr("doNow"),
       "emergency-actions"
     );
 
-    const key =
+    const stateKey =
       currentDataset.country + ":" + scenario.id;
 
-    if (!checklistState.has(key)) {
+    let checked = checklistState.get(stateKey);
 
-      checklistState.set(
-        key,
-        content.actions.map(() => false)
-      );
+    if (
+      !Array.isArray(checked) ||
+      checked.length !== content.actions.length
+    ) {
+
+      checked = content.actions.map(() => false);
+
+      checklistState.set(stateKey, checked);
     }
-
-    const checked = checklistState.get(key);
-
-    const list = createElement(
-      "ol",
-      undefined,
-      "emergency-checklist"
-    );
 
     const progress = createElement(
       "p",
@@ -553,21 +846,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function updateProgress() {
 
-      const completed =
-        checked.filter(Boolean).length;
-
-      progress.textContent =
-        completed + " of " + checked.length +
-        " actions marked complete.";
+      progress.textContent = tr("progress", {
+        done: checked.filter(Boolean).length,
+        total: checked.length
+      });
     }
+
+    const list = createElement(
+      "ol",
+      undefined,
+      "emergency-checklist"
+    );
 
     content.actions.forEach((action, index) => {
 
       const item = createElement("li");
-
       const label = createElement("label");
 
-      const checkbox = createElement("input");
+      const checkbox =
+        document.createElement("input");
 
       checkbox.type = "checkbox";
       checkbox.checked = checked[index];
@@ -579,12 +876,12 @@ document.addEventListener("DOMContentLoaded", () => {
         updateProgress();
       });
 
-      const text = createElement(
+      const actionText = createElement(
         "span",
         (index + 1) + ". " + action
       );
 
-      label.append(checkbox, text);
+      label.append(checkbox, actionText);
       item.appendChild(label);
       list.appendChild(item);
     });
@@ -595,7 +892,7 @@ document.addEventListener("DOMContentLoaded", () => {
     section.appendChild(
       createElement(
         "p",
-        "Tick an action only if completed. Some actions may not apply. Checklist progress does not confirm that your accounts or devices are safe.",
+        tr("checklistNote"),
         "emergency-progress-note"
       )
     );
@@ -605,15 +902,22 @@ document.addEventListener("DOMContentLoaded", () => {
     return section;
   }
 
+  /* ==========================================
+     PAYMENT METHOD INSTRUCTIONS
+     ========================================== */
+
   function createPaymentSection(content) {
 
     const section = createSection(
-      "How did you pay?"
+      tr("paymentTitle")
     );
+
+    const stateKey =
+      currentDataset.country + ":E05";
 
     const label = createElement(
       "label",
-      "Select your payment method:"
+      tr("paymentInstruction")
     );
 
     label.htmlFor = "emergencyPaymentMethod";
@@ -628,19 +932,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const placeholder = createElement(
       "option",
-      "Select payment method"
+      tr("selectPayment")
     );
 
     placeholder.value = "";
 
     select.appendChild(placeholder);
 
-    for (const [key, name] of
-         Object.entries(paymentLabels)) {
+    for (const key of paymentKeys) {
 
       const option = createElement(
         "option",
-        name
+        tr(key)
       );
 
       option.value = key;
@@ -658,63 +961,92 @@ document.addEventListener("DOMContentLoaded", () => {
 
     result.setAttribute("role", "status");
 
-    select.addEventListener("change", () => {
+    function updatePaymentResult() {
 
-      const method = select.value;
+      const key = select.value;
 
-      if (!hasOwn(paymentLabels, method)) {
+      if (
+        paymentKeys.includes(key) &&
+        hasOwn(content.payment_methods, key)
+      ) {
+
+        result.textContent =
+          content.payment_methods[key];
+
+        result.hidden = false;
+
+        paymentState.set(stateKey, key);
+
+      } else {
 
         result.textContent = "";
         result.hidden = true;
 
-        return;
+        paymentState.delete(stateKey);
       }
+    }
 
-      result.textContent =
-        content.payment_methods[method];
+    select.addEventListener(
+      "change",
+      updatePaymentResult
+    );
 
-      result.hidden = false;
-    });
+    const savedPayment =
+      paymentState.get(stateKey);
+
+    select.value =
+      paymentKeys.includes(savedPayment)
+        ? savedPayment
+        : "";
 
     section.append(label, select, result);
+
+    updatePaymentResult();
 
     return section;
   }
 
+  /* ==========================================
+     ASSISTANCE CONTACTS
+     ========================================== */
+
   function createContactSection(scenario) {
 
     const section = createSection(
-      "Who to contact"
+      tr("contacts")
     );
 
     for (const id of scenario.contact_ids) {
 
-      const contact =
-        currentDataset.contacts[id];
+      const contact = currentDataset.contacts[id];
 
-      const content = contact.translations.en;
+      const content = getContent(contact);
+
+      if (!content) {
+        throw new Error(
+          "Missing contact content: " + id
+        );
+      }
 
       const card = createElement(
-        "article",
+        "div",
         undefined,
         "emergency-contact-card"
       );
 
+      // Retain official organisation names.
       card.appendChild(
-        createElement("h5", contact.name)
+        createElement("strong", contact.name)
       );
 
       card.appendChild(
         createElement("p", content.purpose)
       );
 
-      if (content.instruction) {
+      if (validText(content.instruction)) {
 
         card.appendChild(
-          createElement(
-            "p",
-            content.instruction
-          )
+          createElement("p", content.instruction)
         );
       }
 
@@ -723,15 +1055,14 @@ document.addEventListener("DOMContentLoaded", () => {
         card.appendChild(
           createElement(
             "p",
-            "Contact details are not enabled in this development preview. Obtain official contact information independently.",
+            tr("contactPending"),
             "emergency-contact-pending"
           )
         );
       }
 
-      // No telephone numbers, email links or
-      // external website links are enabled
-      // at this development stage.
+      // Contact numbers, dial links and website
+      // links remain disabled in this preview.
 
       section.appendChild(card);
     }
@@ -739,16 +1070,20 @@ document.addEventListener("DOMContentLoaded", () => {
     return section;
   }
 
+  /* ==========================================
+     RELATED SCENARIOS AND SOURCES
+     ========================================== */
+
   function createRelatedSection(scenario) {
 
     const section = createSection(
-      "Related emergency scenarios"
+      tr("related")
     );
 
     section.appendChild(
       createElement(
         "p",
-        "If more than one incident occurred, select another relevant scenario."
+        tr("relatedInstruction")
       )
     );
 
@@ -761,10 +1096,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (!related) continue;
 
+      const content = getContent(related);
+
       const button = createElement(
         "button",
-        related.icon + " " +
-          related.translations.en.title,
+        related.icon + " " + content.title,
         "emergency-related-button"
       );
 
@@ -772,12 +1108,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
       button.addEventListener("click", () => {
 
-        const listButton =
+        const originalButton =
           scenarioList.querySelector(
             '[data-scenario-id="' + id + '"]'
           );
 
-        showScenario(id, listButton);
+        showScenario(id, originalButton);
       });
 
       section.appendChild(button);
@@ -788,15 +1124,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function createSourceSection(scenario) {
 
-    const names = scenario.source_ids.map(
-      id => currentDataset.sources[id].name
+    const names = scenario.source_ids.map(id =>
+      currentDataset.sources[id].name
     );
 
     return createExpandable(
-      "Source organisations — verification pending",
+      tr("sources"),
       names
     );
   }
+
+  /* ==========================================
+     DATASET REVIEW NOTICE
+     ========================================== */
 
   function renderReviewStatus() {
 
@@ -805,14 +1145,14 @@ document.addEventListener("DOMContentLoaded", () => {
     detailReview.appendChild(
       createElement(
         "strong",
-        "Development preview — not approved for public reliance"
+        tr("reviewTitle")
       )
     );
 
     detailReview.appendChild(
       createElement(
         "p",
-        "Dataset updated: " +
+        tr("updated") + ": " +
         currentDataset.updated_at
       )
     );
@@ -820,30 +1160,42 @@ document.addEventListener("DOMContentLoaded", () => {
     detailReview.appendChild(
       createElement(
         "p",
-        "Recorded verification date: " +
-        (currentDataset.verified_at ||
-         "Not yet verified")
+        tr("verified") + ": " +
+        (
+          currentDataset.verified_at ||
+          tr("notVerified")
+        )
       )
     );
 
     detailReview.appendChild(
       createElement(
         "p",
-        "Next review: " +
-        (currentDataset.review_due_at ||
-         "Not yet scheduled")
+        tr("nextReview") + ": " +
+        (
+          currentDataset.review_due_at ||
+          tr("notScheduled")
+        )
       )
     );
 
     detailReview.appendChild(
       createElement(
         "p",
-        "Do not rely on this preview as your sole source of emergency assistance."
+        tr("previewText")
       )
     );
   }
 
-  function showScenario(id, button) {
+  /* ==========================================
+     SCENARIO DETAIL RENDERING
+     ========================================== */
+
+  function showScenario(
+    id,
+    button = null,
+    moveFocus = true
+  ) {
 
     if (!currentDataset) return;
 
@@ -854,100 +1206,162 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!scenario) return;
 
-    const content = scenario.translations.en;
+    try {
 
-    lastSelectedButton = button || null;
+      const content = getContent(scenario);
 
-    detailTitle.textContent =
-      scenario.icon + " " + content.title;
+      if (!content) {
+        throw new Error(
+          "Missing scenario content: " + id
+        );
+      }
 
-    detailPriority.textContent =
-      priorityLabels[scenario.priority];
+      currentScenarioId = id;
 
-    detailPriority.className =
-      "priority-" + scenario.priority;
+      lastSelectedButton =
+        button ||
+        scenarioList.querySelector(
+          '[data-scenario-id="' + id + '"]'
+        );
 
-    detailSummary.textContent =
-      content.summary;
+      detailPanel.lang = contentLanguage;
 
-    detailContent.replaceChildren();
+      backButton.textContent =
+        tr("allScenarios");
 
-    detailContent.appendChild(
-      createActionChecklist(scenario, content)
-    );
+      detailTitle.textContent =
+        scenario.icon + " " + content.title;
 
-    if (scenario.id === "E05") {
+      detailPriority.textContent =
+        tr("priority" + scenario.priority);
+
+      detailPriority.className =
+        "priority-" + scenario.priority;
+
+      detailSummary.textContent =
+        content.summary;
+
+      detailContent.replaceChildren();
 
       detailContent.appendChild(
-        createPaymentSection(content)
+        createActionChecklist(
+          scenario,
+          content
+        )
       );
+
+      if (scenario.id === "E05") {
+
+        detailContent.appendChild(
+          createPaymentSection(content)
+        );
+      }
+
+      const avoidSection = createSection(
+        tr("avoid"),
+        "emergency-avoid"
+      );
+
+      avoidSection.appendChild(
+        createTextList(content.avoid)
+      );
+
+      detailContent.appendChild(avoidSection);
+
+      detailContent.appendChild(
+        createContactSection(scenario)
+      );
+
+      detailContent.appendChild(
+        createExpandable(
+          tr("evidence"),
+          [
+            tr("evidenceSafety"),
+            tr("evidencePrivacy"),
+            ...content.evidence
+          ]
+        )
+      );
+
+      detailContent.appendChild(
+        createExpandable(
+          tr("followUp"),
+          content.follow_up
+        )
+      );
+
+      detailContent.appendChild(
+        createRelatedSection(scenario)
+      );
+
+      detailContent.appendChild(
+        createSourceSection(scenario)
+      );
+
+      renderReviewStatus();
+
+      scenarioPanel.hidden = true;
+      detailPanel.hidden = false;
+      fallbackPanel.hidden = true;
+
+      if (moveFocus) {
+
+        detailTitle.focus();
+
+        detailPanel.scrollIntoView({
+          block: "start"
+        });
+      }
+
+    } catch (error) {
+
+      showLoadFailure(error);
     }
-
-    const avoidSection = createSection(
-      "Do not do this",
-      "emergency-avoid"
-    );
-
-    avoidSection.appendChild(
-      createTextList(content.avoid)
-    );
-
-    detailContent.appendChild(avoidSection);
-
-    detailContent.appendChild(
-      createContactSection(scenario)
-    );
-
-    detailContent.appendChild(
-      createExpandable(
-        "Preserve evidence",
-        [
-          "Collect evidence only when safe. Do not delay urgent protective action.",
-          "Do not enter or upload sensitive information into Scam Shield.",
-          ...content.evidence
-        ]
-      )
-    );
-
-    detailContent.appendChild(
-      createExpandable(
-        "What to do next",
-        content.follow_up
-      )
-    );
-
-    detailContent.appendChild(
-      createRelatedSection(scenario)
-    );
-
-    detailContent.appendChild(
-      createSourceSection(scenario)
-    );
-
-    renderReviewStatus();
-
-    scenarioPanel.hidden = true;
-    detailPanel.hidden = false;
-
-    detailTitle.focus();
-
-    detailPanel.scrollIntoView({
-      block: "start"
-    });
   }
+
+  /* ==========================================
+     SCENARIO LIST RENDERING
+     ========================================== */
 
   function renderScenarios() {
 
+    if (!currentDataset) return;
+
     scenarioList.replaceChildren();
 
-    const sortedScenarios =
-      [...currentDataset.scenarios].sort(
-        (a, b) => a.id.localeCompare(b.id)
-      );
+    scenarioPanel.lang = contentLanguage;
 
-    for (const scenario of sortedScenarios) {
+    const heading =
+      scenarioPanel.querySelector("h3");
 
-      const content = scenario.translations.en;
+    const instruction =
+      scenarioPanel.querySelector("p");
+
+    if (heading) {
+      heading.textContent =
+        tr("scenarioQuestion");
+    }
+
+    if (instruction) {
+      instruction.textContent =
+        tr("scenarioInstruction");
+    }
+
+    const scenarios = [
+      ...currentDataset.scenarios
+    ].sort((a, b) =>
+      a.id.localeCompare(b.id)
+    );
+
+    for (const scenario of scenarios) {
+
+      const content = getContent(scenario);
+
+      if (!content) {
+        throw new Error(
+          "Missing scenario: " + scenario.id
+        );
+      }
 
       const button = createElement(
         "button",
@@ -958,48 +1372,31 @@ document.addEventListener("DOMContentLoaded", () => {
 
       button.type = "button";
 
-      button.dataset.scenarioId = scenario.id;
+      button.dataset.scenarioId =
+        scenario.id;
 
-      const icon = createElement(
-        "span",
-        scenario.icon,
-        "scenario-icon"
+      button.appendChild(
+        createElement(
+          "strong",
+          scenario.icon + " " + content.title,
+          "scenario-title"
+        )
       );
 
-      icon.setAttribute("aria-hidden", "true");
-
-      const textContainer = createElement(
-        "span",
-        undefined,
-        "scenario-content"
+      button.appendChild(
+        createElement(
+          "span",
+          tr("priority" + scenario.priority),
+          "scenario-priority"
+        )
       );
 
-      const title = createElement(
-        "span",
-        content.title,
-        "scenario-title"
-      );
-
-      const priority = createElement(
-        "span",
-        priorityLabels[scenario.priority],
-        "scenario-priority"
-      );
-
-      const arrow = createElement(
-        "span",
-        "›",
-        "scenario-arrow"
-      );
-
-      arrow.setAttribute("aria-hidden", "true");
-
-      textContainer.append(title, priority);
-
-      button.append(
-        icon,
-        textContainer,
-        arrow
+      button.appendChild(
+        createElement(
+          "span",
+          content.summary,
+          "scenario-summary"
+        )
       );
 
       button.addEventListener("click", () => {
@@ -1010,30 +1407,38 @@ document.addEventListener("DOMContentLoaded", () => {
       scenarioList.appendChild(button);
     }
 
-    fallbackPanel.hidden = true;
     scenarioPanel.hidden = false;
     detailPanel.hidden = true;
+    fallbackPanel.hidden = true;
   }
+
+  /* ==========================================
+     COUNTRY DATA LOADING
+     ========================================== */
 
   async function loadCountry(country) {
 
-    const requestId = ++requestSequence;
+    const sequence = ++requestSequence;
 
     resetPanels();
 
-    if (!validCountry(country)) {
+    currentCountry =
+      validCountry(country) ? country : "";
 
-      datasetStatus.textContent =
-        "Select your country to view emergency scenarios.";
+    if (!currentCountry) {
+
+      loadState = "idle";
+
+      updateDatasetStatus();
 
       return;
     }
 
-    saveCountry(country);
+    saveCountry(currentCountry);
 
-    datasetStatus.textContent =
-      "Loading " + countries[country].name +
-      " emergency instructions...";
+    loadState = "loading";
+
+    updateDatasetStatus();
 
     try {
 
@@ -1042,48 +1447,140 @@ document.addEventListener("DOMContentLoaded", () => {
       );
 
       if (!response.ok) {
-        throw new Error("Dataset unavailable");
+
+        throw new Error(
+          "HTTP " + response.status
+        );
       }
 
       const data = await response.json();
 
-      if (requestId !== requestSequence) return;
+      // Ignore obsolete country requests.
+      if (sequence !== requestSequence) {
+        return;
+      }
 
       if (!validateDataset(data, country)) {
-        throw new Error("Invalid emergency dataset");
+
+        throw new Error(
+          "Invalid emergency dataset"
+        );
       }
 
       currentDataset = data;
 
+      if (!resolveContentLanguage()) {
+
+        throw new Error(
+          "Unable to resolve content language"
+        );
+      }
+
       renderScenarios();
 
-      datasetStatus.textContent =
-        countries[country].name +
-        " — 7 emergency scenarios. " +
-        "Development preview.";
+      loadState = "loaded";
+
+      updateDatasetStatus();
+
+      console.log(
+        "Emergency content loaded",
+        {
+          country,
+          requestedLanguage:
+            interfaceLanguage(),
+          contentLanguage,
+          fallback: usingFallback,
+          scenarios: data.scenarios.length
+        }
+      );
 
     } catch (error) {
 
-      if (requestId !== requestSequence) return;
+      if (sequence !== requestSequence) {
+        return;
+      }
 
-      resetPanels();
-
-      datasetStatus.textContent =
-        "Unable to load emergency instructions for " +
-        countries[country].name +
-        ". Use the basic protective actions below.";
-
-      console.error(
-        "Emergency dataset error:",
-        error
-      );
+      showLoadFailure(error);
     }
   }
 
-  countrySelect.addEventListener("change", () => {
+  /* ==========================================
+     LANGUAGE SWITCHING
+     ========================================== */
 
-    loadCountry(countrySelect.value);
-  });
+  function handleLanguageChange() {
+
+    updateConnectionStatus();
+    updateDatasetStatus();
+
+    if (!currentDataset) {
+
+      updateLanguageNotice();
+
+      return;
+    }
+
+    const previousScenario =
+      currentScenarioId;
+
+    const wasDetailVisible =
+      !detailPanel.hidden;
+
+    try {
+
+      if (!resolveContentLanguage()) {
+
+        throw new Error(
+          "Language resolution failed"
+        );
+      }
+
+      renderScenarios();
+
+      if (
+        wasDetailVisible &&
+        previousScenario
+      ) {
+
+        showScenario(
+          previousScenario,
+          null,
+          false
+        );
+      }
+
+      updateLanguageNotice();
+
+      console.log(
+        "Emergency content language changed",
+        {
+          country: currentCountry,
+          requestedLanguage:
+            interfaceLanguage(),
+          contentLanguage,
+          fallback: usingFallback
+        }
+      );
+
+    } catch (error) {
+
+      showLoadFailure(error);
+    }
+  }
+
+  /* ==========================================
+     EVENT LISTENERS
+     ========================================== */
+
+  countrySelect.addEventListener(
+    "change",
+    () => loadCountry(countrySelect.value)
+  );
+
+  languageSelect.addEventListener(
+    "change",
+    handleLanguageChange
+  );
 
   backButton.addEventListener("click", () => {
 
@@ -1092,10 +1589,19 @@ document.addEventListener("DOMContentLoaded", () => {
     detailPanel.hidden = true;
     scenarioPanel.hidden = false;
 
-    if (lastSelectedButton) {
+    currentScenarioId = null;
+
+    if (
+      lastSelectedButton &&
+      lastSelectedButton.isConnected
+    ) {
 
       lastSelectedButton.focus();
     }
+
+    scenarioPanel.scrollIntoView({
+      block: "start"
+    });
   });
 
   window.addEventListener(
@@ -1108,10 +1614,20 @@ document.addEventListener("DOMContentLoaded", () => {
     updateConnectionStatus
   );
 
+  /* ==========================================
+     INITIALISATION
+     ========================================== */
+
   updateConnectionStatus();
 
-  countrySelect.value = getSavedCountry();
+  const savedCountry = getSavedCountry();
 
-  loadCountry(countrySelect.value);
+  countrySelect.value = savedCountry;
+
+  loadCountry(savedCountry);
+
+  console.log(
+    "Multilingual Emergency Assistance initialised."
+  );
 
 });
