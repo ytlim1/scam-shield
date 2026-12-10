@@ -20,7 +20,7 @@ const translations = {
     navAlerts: "Alerts",
     navLearn: "Learn",
     footerText: "Knowledge is your first line of defence.",
-    devNoticeTitle: "⚠️ Development Preview — v0.1",
+    devNoticeTitle: "⚠️ Development Preview — v0.2",
     devNoticeText: "Scam Shield is under development. Investigation and emergency tools are not yet operational. Do not rely on this version to assess scams.",
     featureUnavailable: "This feature is under development.",
     emergencyUnavailable: "Emergency guidance is not yet available. If you have transferred money to a suspected scammer, contact your bank immediately using its official contact details."
@@ -46,7 +46,7 @@ const translations = {
     navAlerts: "警報",
     navLearn: "學習",
     footerText: "知識是防範詐騙的第一道防線。",
-    devNoticeTitle: "⚠️ 開發預覽版 — v0.1",
+    devNoticeTitle: "⚠️ 開發預覽版 — v0.2",
     devNoticeText: "Scam Shield 仍在開發中。查證及緊急求助功能尚未啟用。請勿依賴此版本判斷詐騙。",
     featureUnavailable: "此功能仍在開發中。",
     emergencyUnavailable: "緊急求助指南尚未推出。如果您已向疑似詐騙者轉帳，請立即透過官方聯絡方式聯絡您的銀行。"
@@ -72,7 +72,7 @@ const translations = {
     navAlerts: "警报",
     navLearn: "学习",
     footerText: "知识是防范诈骗的第一道防线。",
-    devNoticeTitle: "⚠️ 开发预览版 — v0.1",
+    devNoticeTitle: "⚠️ 开发预览版 — v0.2",
     devNoticeText: "Scam Shield 仍在开发中。核实及紧急求助功能尚未启用。请勿依赖此版本判断诈骗。",
     featureUnavailable: "此功能仍在开发中。",
     emergencyUnavailable: "紧急求助指南尚未推出。如果您已向疑似诈骗者转账，请立即通过官方联系方式联系您的银行。"
@@ -98,7 +98,7 @@ const translations = {
     navAlerts: "Amaran",
     navLearn: "Belajar",
     footerText: "Pengetahuan ialah benteng pertama anda daripada penipuan.",
-    devNoticeTitle: "⚠️ Pratonton Pembangunan — v0.1",
+    devNoticeTitle: "⚠️ Pratonton Pembangunan — v0.2",
     devNoticeText: "Scam Shield masih dalam pembangunan. Fungsi semakan dan bantuan kecemasan belum beroperasi. Jangan bergantung pada versi ini untuk menilai penipuan.",
     featureUnavailable: "Fungsi ini masih dalam pembangunan.",
     emergencyUnavailable: "Panduan kecemasan belum tersedia. Jika anda telah memindahkan wang kepada individu yang disyaki penipu, hubungi bank anda dengan segera melalui saluran rasmi."
