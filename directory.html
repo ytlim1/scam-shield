@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102a43">
+<title>Trusted Directory — Scam Shield</title>
+
+<link rel="stylesheet" href="css/styles.css">
+
+<style>
+.directory-search {
+  width: 100%;
+  padding: 14px;
+  margin: 15px 0;
+  font-size: 16px;
+  border: 1px solid #b8c9d0;
+  border-radius: 8px;
+}
+
+.bank-card {
+  background: white;
+  border: 1px solid #dce6e9;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 15px;
+  overflow-wrap: anywhere;
+}
+
+.bank-card h3 {
+  color: #102a43;
+  margin-top: 0;
+}
+
+.bank-card a {
+  color: #176b87;
+}
+
+.contact-number {
+  font-size: 21px;
+  font-weight: bold;
+  color: #102a43;
+  margin: 5px 0 15px;
+}
+
+.contact-label {
+  font-size: 14px;
+  color: #526674;
+}
+
+.bank-card hr {
+  border: 0;
+  border-top: 1px solid #dce6e9;
+  margin: 15px 0;
+}
+
+.bank-card details {
+  font-size: 13px;
+  color: #526674;
+  line-height: 1.6;
+}
+
+.back-link {
+  color: #176b87;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+#resultCount {
+  color: #526674;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-icon">🛡️</span>
+    <div>
+      <h1>SCAM SHIELD</h1>
+      <p>STOP · THINK · VERIFY</p>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <a class="back-link" href="./">← Home</a>
+
+  <h2>Trusted Directory</h2>
+
+  <div class="development-notice" role="note">
+    <strong>⚠️ Development Preview</strong>
+    <p>
+      Directory data is undergoing testing.
+      Confirm contact details independently
+      before relying on them.
+    </p>
+  </div>
+
+  <section class="welcome">
+    <h2>🇦🇺 Australia</h2>
+    <p>Find official banking websites and contact numbers.</p>
+  </section>
+
+  <input
+    id="searchInput"
+    class="directory-search"
+    type="search"
+    placeholder="Search banks..."
+    aria-label="Search banks"
+  >
+
+  <p id="resultCount" role="status">
+    Loading directory...
+  </p>
+
+  <section id="directoryResults"></section>
+
+</main>
+
+<footer>
+  <p>SCAM SHIELD · STOP · THINK · VERIFY</p>
+  <p>Directory Development Preview</p>
+</footer>
+
+<script>
+let organisations = [];
+
+const searchInput =
+  document.getElementById("searchInput");
+
+const results =
+  document.getElementById("directoryResults");
+
+const resultCount =
+  document.getElementById("resultCount");
+
+const contactLabels = {
+  fraud: "Fraud reporting",
+  personal_banking_fraud: "Personal banking fraud",
+  card_fraud: "Card fraud",
+  customer_service: "Customer service"
+};
+
+function createElement(tag, text, className) {
+  const element = document.createElement(tag);
+
+  if (text !== undefined) {
+    element.textContent = text;
+  }
+
+  if (className) {
+    element.className = className;
+  }
+
+  return element;
+}
+
+function renderDirectory() {
+  const query = searchInput.value
+    .trim()
+    .toLowerCase();
+
+  const filtered = organisations.filter(org => {
+    const searchable = [
+      org.name,
+      ...(org.aliases || [])
+    ].join(" ").toLowerCase();
+
+    return searchable.includes(query);
+  });
+
+  results.replaceChildren();
+
+  resultCount.textContent =
+    filtered.length + " organisation(s) found";
+
+  if (filtered.length === 0) {
+    results.appendChild(
+      createElement("p", "No matching organisations.")
+    );
+    return;
+  }
+
+  filtered.forEach(org => {
+    const card = createElement(
+      "article", undefined, "bank-card"
+    );
+
+    card.appendChild(
+      createElement("h3", "🏦 " + org.name)
+    );
+
+    card.appendChild(
+      createElement("div", "Official website", "contact-label")
+    );
+
+    try {
+      const website = new URL(org.website);
+
+      if (website.protocol === "https:") {
+        card.appendChild(
+          createElement("p", website.hostname)
+        );
+      }
+    } catch {
+      card.appendChild(
+        createElement("p", "Website unavailable")
+      );
+    }
+
+    card.appendChild(createElement("hr"));
+
+    (org.contacts || []).forEach(contact => {
+      card.appendChild(
+        createElement(
+          "div",
+          contactLabels[contact.type] || "Contact",
+          "contact-label"
+        )
+      );
+
+      card.appendChild(
+        createElement(
+          "div",
+          contact.number,
+          "contact-number"
+        )
+      );
+    });
+
+    card.appendChild(createElement("hr"));
+
+    const details = createElement("details");
+
+    details.appendChild(
+      createElement("summary", "Verification details")
+    );
+
+    details.appendChild(
+      createElement(
+        "p",
+        "Recorded verification date: " +
+        (org.verified_at || "Not available")
+      )
+    );
+
+    details.appendChild(
+      createElement(
+        "p",
+        "Next review: " +
+        (org.review_due_at || "Not available")
+      )
+    );
+
+    details.appendChild(
+      createElement(
+        "p",
+        "Source: " + (org.source || "Not available")
+      )
+    );
+
+    card.appendChild(details);
+    results.appendChild(card);
+  });
+}
+
+async function loadDirectory() {
+  try {
+    const response = await fetch(
+      "./data/directory/au.json"
+    );
+
+    if (!response.ok) {
+      throw new Error("Directory unavailable");
+    }
+
+    const data = await response.json();
+
+    if (!Array.isArray(data.organisations)) {
+      throw new Error("Invalid directory format");
+    }
+
+    organisations = data.organisations.sort(
+      (a, b) => a.name.localeCompare(b.name)
+    );
+
+    renderDirectory();
+
+  } catch (error) {
+    resultCount.textContent =
+      "Unable to load directory. Please try again online.";
+
+    console.error(error);
+  }
+}
+
+searchInput.addEventListener(
+  "input", renderDirectory
+);
+
+loadDirectory();
+</script>
+
+</body>
+</html>
