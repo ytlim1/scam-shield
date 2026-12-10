@@ -131,38 +131,31 @@ function translate(key) {
 
 // Trusted Directory translations
 
+
 Object.assign(translations.en, {
   directoryTitle: "📖 Trusted Directory",
-  directoryDescription:
-    "Find official websites and telephone numbers of banks and other organisations.",
+  directoryDescription: "Find official websites and telephone numbers of banks and other organisations.",
   directoryButton: "Open Directory",
-  directoryNotice:
-    "Development preview: Australian banks only. Internet connection required."
+  directoryNotice: "Development preview: Australian and Malaysian banks. Offline information may not be up to date."
 });
 
 Object.assign(translations["zh-Hant"], {
   directoryTitle: "📖 官方聯絡資訊",
-  directoryDescription:
-    "查找銀行及其他機構的官方網站和聯絡電話。",
+  directoryDescription: "查找銀行及其他機構的官方網站和聯絡電話。",
   directoryButton: "開啟聯絡資訊",
-  directoryNotice:
-    "開發預覽版：目前僅提供澳洲銀行資訊，需要網路連線。"
+  directoryNotice: "開發預覽版：提供澳洲及馬來西亞銀行資訊。離線資訊可能不是最新版本。"
 });
 
 Object.assign(translations["zh-Hans"], {
   directoryTitle: "📖 官方联系信息",
-  directoryDescription:
-    "查找银行及其他机构的官方网站和联系电话。",
+  directoryDescription: "查找银行及其他机构的官方网站和联系电话。",
   directoryButton: "打开联系信息",
-  directoryNotice:
-    "开发预览版：目前仅提供澳大利亚银行信息，需要网络连接。"
+  directoryNotice: "开发预览版：提供澳大利亚及马来西亚银行信息。离线信息可能不是最新版本。"
 });
 
 Object.assign(translations.ms, {
   directoryTitle: "📖 Direktori Rasmi",
-  directoryDescription:
-    "Cari laman web rasmi dan nombor telefon bank serta organisasi lain.",
+  directoryDescription: "Cari laman web rasmi dan nombor telefon bank serta organisasi lain.",
   directoryButton: "Buka Direktori",
-  directoryNotice:
-    "Pratonton pembangunan: Bank Australia sahaja. Sambungan internet diperlukan."
+  directoryNotice: "Pratonton pembangunan: Bank Australia dan Malaysia. Maklumat luar talian mungkin tidak terkini."
 });
