@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "scam-shield-v1";
+const CACHE_NAME = "scam-shield-v0.1.0";
 
 const APP_FILES = [
   "./",
@@ -14,15 +14,29 @@ const APP_FILES = [
   "./assets/icons/icon-maskable.png"
 ];
 
-// Install and cache application files
+const APP_PATHS = new Set(
+  APP_FILES.map(file =>
+    new URL(file, self.registration.scope).pathname
+  )
+);
+
+// Install the new application cache
 self.addEventListener("install", event => {
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(APP_FILES))
+    caches.open(CACHE_NAME).then(cache =>
+      cache.addAll(
+        APP_FILES.map(file =>
+          new Request(
+            new URL(file, self.registration.scope),
+            { cache: "reload" }
+          )
+        )
+      )
+    )
   );
 });
 
-// Remove outdated Scam Shield caches
+// Remove previous Scam Shield caches
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys().then(keys =>
@@ -38,7 +52,7 @@ self.addEventListener("activate", event => {
   );
 });
 
-// Serve application files with offline fallback
+// Network-first with updated offline cache
 self.addEventListener("fetch", event => {
   const request = event.request;
   const url = new URL(request.url);
@@ -46,28 +60,47 @@ self.addEventListener("fetch", event => {
   if (request.method !== "GET") return;
   if (url.origin !== self.location.origin) return;
   if (!url.href.startsWith(self.registration.scope)) return;
-
-  const allowed = APP_FILES.some(file =>
-    new URL(file, self.registration.scope).pathname
-      === url.pathname
-  );
-
-  if (!allowed) return;
+  if (!APP_PATHS.has(url.pathname)) return;
 
   event.respondWith(
-    fetch(request).catch(async () => {
+    (async () => {
       const cache = await caches.open(CACHE_NAME);
-      const cached = await cache.match(request, {
-        ignoreSearch: true
-      });
 
-      if (cached) return cached;
+      try {
+        const response = await fetch(request, {
+          cache: "no-cache"
+        });
 
-      if (request.mode === "navigate") {
-        return cache.match("./index.html");
+        if (response.ok && !response.redirected) {
+          try {
+            await cache.put(
+              url.origin + url.pathname,
+              response.clone()
+            );
+          } catch (error) {
+            console.warn("Cache update failed:", error);
+          }
+        }
+
+        return response;
+
+      } catch (error) {
+        const cached = await cache.match(
+          url.origin + url.pathname
+        );
+
+        if (cached) return cached;
+
+        if (request.mode === "navigate") {
+          const fallback = await cache.match(
+            new URL("./index.html", self.registration.scope)
+          );
+
+          if (fallback) return fallback;
+        }
+
+        return Response.error();
       }
-
-      return Response.error();
-    })
+    })()
   );
 });
