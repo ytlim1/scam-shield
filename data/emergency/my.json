@@ -1,0 +1,364 @@
+
+{
+  "schema_version": 1,
+  "country": "MY",
+  "content_status": "draft",
+  "updated_at": "2026-12-10",
+  "verified_at": null,
+  "review_due_at": null,
+  "default_language": "en",
+  "available_languages": ["en"],
+  "sources": {
+    "government": {
+      "name": "Government of Malaysia",
+      "url": "https://www.malaysia.gov.my/"
+    },
+    "bnm": {
+      "name": "Bank Negara Malaysia",
+      "url": "https://www.bnm.gov.my/"
+    },
+    "nfcc": {
+      "name": "National Anti-Financial Crime Centre",
+      "url": "https://nfcc.jpm.gov.my/"
+    },
+    "pdrm": {
+      "name": "Polis Diraja Malaysia",
+      "url": "https://www.rmp.gov.my/"
+    },
+    "cybersecurity": {
+      "name": "CyberSecurity Malaysia",
+      "url": "https://www.cybersecurity.my/"
+    },
+    "abm": {
+      "name": "Association of Banks in Malaysia",
+      "url": "https://www.abm.org.my/"
+    }
+  },
+  "contacts": {
+    "emergency": {
+      "name": "Emergency Services",
+      "number": "999",
+      "dial": "999",
+      "verification_status": "pending",
+      "source_ids": ["government", "pdrm"],
+      "translations": {
+        "en": {
+          "purpose": "Immediate physical danger or serious threats."
+        }
+      }
+    },
+    "bank": {
+      "name": "Your bank or payment provider",
+      "type": "directory",
+      "source_ids": ["bnm", "abm"],
+      "translations": {
+        "en": {
+          "purpose": "Protect accounts and attempt to stop or recover payments.",
+          "instruction": "Use your official banking app, the number on your bank card or an independently verified official contact."
+        }
+      }
+    },
+    "nsrc": {
+      "name": "National Scam Response Centre (NSRC)",
+      "number": "997",
+      "dial": "997",
+      "verification_status": "pending",
+      "source_ids": ["government", "bnm", "nfcc", "pdrm"],
+      "translations": {
+        "en": {
+          "purpose": "Urgent response to online financial fraud.",
+          "instruction": "If NSRC cannot be reached, do not delay contacting your bank."
+        }
+      }
+    },
+    "cyber999": {
+      "name": "Cyber999",
+      "number": "1 300 88 2999",
+      "dial": "1300882999",
+      "website": "https://www.cybersecurity.my/",
+      "verification_status": "pending",
+      "source_ids": ["cybersecurity"],
+      "translations": {
+        "en": {
+          "purpose": "Cybersecurity incident assistance."
+        }
+      }
+    },
+    "pdrm": {
+      "name": "Polis Diraja Malaysia (PDRM)",
+      "website": "https://www.rmp.gov.my/",
+      "verification_status": "pending",
+      "source_ids": ["pdrm"],
+      "translations": {
+        "en": {
+          "purpose": "Criminal reporting and police investigations.",
+          "instruction": "Lodge a police report at a police station and retain the report reference."
+        }
+      }
+    },
+    "bnm": {
+      "name": "Bank Negara Malaysia",
+      "website": "https://www.bnm.gov.my/",
+      "verification_status": "pending",
+      "source_ids": ["bnm"],
+      "translations": {
+        "en": {
+          "purpose": "Financial regulatory enquiries and escalation of unresolved banking complaints."
+        }
+      }
+    }
+  },
+  "scenarios": [
+    {
+      "id": "E01",
+      "icon": "💬",
+      "priority": 3,
+      "contact_ids": ["pdrm"],
+      "related_scenarios": ["E02", "E03", "E04", "E05", "E06", "E07"],
+      "source_ids": ["pdrm", "cybersecurity"],
+      "translations": {
+        "en": {
+          "title": "Received a suspicious message or call",
+          "summary": "Stop communicating and verify independently.",
+          "actions": [
+            "End the conversation.",
+            "Verify the organisation through an independently obtained official contact.",
+            "Preserve relevant evidence when safe.",
+            "Block the suspicious sender."
+          ],
+          "avoid": [
+            "Do not open suspicious links or attachments.",
+            "Do not disclose passwords, PINs, OTP or TAC codes.",
+            "Do not trust a caller solely because the displayed number looks genuine."
+          ],
+          "evidence": [
+            "Messages and screenshots",
+            "Sender details",
+            "Dates and times"
+          ],
+          "follow_up": [
+            "Notify the impersonated organisation or platform.",
+            "Contact your bank or police if fraud or financial exposure is suspected."
+          ]
+        }
+      }
+    },
+    {
+      "id": "E02",
+      "icon": "🔗",
+      "priority": 2,
+      "contact_ids": ["cyber999"],
+      "related_scenarios": ["E03", "E04", "E05", "E06", "E07"],
+      "source_ids": ["bnm", "cybersecurity"],
+      "translations": {
+        "en": {
+          "title": "Clicked a suspicious link",
+          "summary": "Prevent further exposure and assess what happened.",
+          "actions": [
+            "Close the suspicious webpage.",
+            "Check whether you entered information, downloaded files or granted permissions.",
+            "If device compromise is suspected, disconnect the device and follow E07.",
+            "Otherwise, update the device and perform appropriate security checks."
+          ],
+          "avoid": [
+            "Do not reopen the suspicious link.",
+            "Do not install applications supplied through suspicious links, including Android APK files."
+          ],
+          "evidence": [
+            "Original message",
+            "Website address, if already available",
+            "Details of information entered or files downloaded"
+          ],
+          "follow_up": [
+            "Monitor accounts and devices for unusual activity.",
+            "Follow the relevant emergency scenario if further exposure occurred."
+          ]
+        }
+      }
+    },
+    {
+      "id": "E03",
+      "icon": "🔑",
+      "priority": 1,
+      "contact_ids": ["bank", "cyber999"],
+      "related_scenarios": ["E04", "E05", "E07"],
+      "source_ids": ["bnm", "pdrm", "cybersecurity"],
+      "translations": {
+        "en": {
+          "title": "Disclosed a password, OTP or TAC",
+          "summary": "Protect the affected account immediately.",
+          "actions": [
+            "Contact your bank immediately if banking access is affected.",
+            "Secure the affected account using a trusted device.",
+            "Change compromised passwords and any reused passwords.",
+            "Revoke unfamiliar sessions and review recovery settings.",
+            "Secure authentication methods and enable multi-factor authentication where available."
+          ],
+          "avoid": [
+            "Do not disclose additional OTP or TAC codes.",
+            "Do not approve unexpected authentication requests.",
+            "Do not change passwords using a compromised device."
+          ],
+          "evidence": [
+            "Suspicious messages",
+            "Account security alerts",
+            "Unauthorised login notifications"
+          ],
+          "follow_up": [
+            "Notify the affected account provider.",
+            "Monitor account activity."
+          ]
+        }
+      }
+    },
+    {
+      "id": "E04",
+      "icon": "💳",
+      "priority": 1,
+      "contact_ids": ["bank", "nsrc", "pdrm"],
+      "related_scenarios": ["E03", "E05", "E07"],
+      "source_ids": ["bnm", "nfcc", "pdrm"],
+      "translations": {
+        "en": {
+          "title": "Disclosed banking or card details",
+          "summary": "Contact your bank immediately.",
+          "actions": [
+            "Contact your bank using an independently verified official channel.",
+            "Ask the bank to protect affected accounts and cards.",
+            "Use the bank's official emergency locking or Kill Switch function if supported and your device is trusted.",
+            "Review recent transactions.",
+            "Contact NSRC if online financial fraud has occurred."
+          ],
+          "avoid": [
+            "Do not transfer money into a supposed safe account.",
+            "Do not disclose additional banking credentials or security codes."
+          ],
+          "evidence": [
+            "Suspicious communications",
+            "Transaction records",
+            "Bank security notifications"
+          ],
+          "follow_up": [
+            "Follow your bank's instructions.",
+            "Monitor affected accounts."
+          ]
+        }
+      }
+    },
+    {
+      "id": "E05",
+      "icon": "💸",
+      "priority": 1,
+      "contact_ids": ["bank", "nsrc", "pdrm"],
+      "related_scenarios": ["E03", "E04", "E06", "E07"],
+      "source_ids": ["government", "bnm", "nfcc", "pdrm"],
+      "translations": {
+        "en": {
+          "title": "Transferred money to a scammer",
+          "summary": "Stop payments and seek immediate financial assistance.",
+          "actions": [
+            "Stop making further payments.",
+            "Contact your bank or payment provider immediately.",
+            "Contact NSRC on 997 for urgent online financial fraud assistance.",
+            "Lodge a police report promptly, aiming to do so within 24 hours.",
+            "Preserve evidence without delaying urgent action."
+          ],
+          "avoid": [
+            "Do not pay additional fees to release funds.",
+            "Do not trust unsolicited money recovery services.",
+            "Do not disclose passwords or security codes to anyone claiming to represent NSRC.",
+            "Do not assume it is too late to report after 24 hours."
+          ],
+          "evidence": [
+            "Transaction receipts",
+            "Payment references",
+            "Recipient details",
+            "Messages and screenshots"
+          ],
+          "follow_up": [
+            "Follow up with your bank and investigating officer.",
+            "Monitor accounts for further unauthorised transactions.",
+            "Remember that recovery is not guaranteed."
+          ],
+          "payment_methods": {
+            "bank_transfer": "Contact the sending bank.",
+            "card": "Contact the card issuer.",
+            "gift_card": "Contact the gift card issuer.",
+            "cryptocurrency": "Contact the relevant exchange or platform if applicable.",
+            "payment_app": "Contact the payment service provider.",
+            "cash_by_post": "Contact the postal or delivery service immediately."
+          }
+        }
+      }
+    },
+    {
+      "id": "E06",
+      "icon": "🪪",
+      "priority": 2,
+      "contact_ids": ["bank", "pdrm"],
+      "related_scenarios": ["E03", "E04", "E05"],
+      "source_ids": ["pdrm", "bnm"],
+      "translations": {
+        "en": {
+          "title": "Disclosed identity documents",
+          "summary": "Reduce the risk of identity theft.",
+          "actions": [
+            "Identify which documents or personal details were exposed.",
+            "Contact the relevant document issuer for protective advice.",
+            "Notify affected financial institutions.",
+            "Report suspected identity theft or misuse to the police."
+          ],
+          "avoid": [
+            "Do not provide additional identity documents to the suspected scammer."
+          ],
+          "evidence": [
+            "Types of documents exposed",
+            "Suspicious communications",
+            "Evidence of identity misuse"
+          ],
+          "follow_up": [
+            "Monitor for unfamiliar accounts and transactions.",
+            "Follow the document issuer's advice."
+          ]
+        }
+      }
+    },
+    {
+      "id": "E07",
+      "icon": "💻",
+      "priority": 1,
+      "contact_ids": ["bank", "cyber999", "nsrc", "pdrm"],
+      "related_scenarios": ["E03", "E04", "E05", "E06"],
+      "source_ids": ["cybersecurity", "bnm", "pdrm"],
+      "translations": {
+        "en": {
+          "title": "Installed suspicious software or granted device access",
+          "summary": "Disconnect the affected device and use a trusted device.",
+          "actions": [
+            "Disconnect the affected device from the internet.",
+            "Switch to another trusted device.",
+            "Contact your bank immediately if financial access may be compromised.",
+            "Secure affected accounts using the trusted device.",
+            "Obtain qualified technical assistance to inspect and secure the affected device.",
+            "Report the cybersecurity incident to Cyber999."
+          ],
+          "avoid": [
+            "Do not reconnect the affected device prematurely.",
+            "Do not conduct banking transactions on the affected device.",
+            "Do not install additional applications recommended by the suspected scammer."
+          ],
+          "evidence": [
+            "Names of suspicious applications",
+            "Details of remote access sessions",
+            "Suspicious communications"
+          ],
+          "follow_up": [
+            "Contact NSRC if online financial fraud has occurred.",
+            "Follow qualified technical advice before reconnecting.",
+            "Monitor affected accounts."
+          ]
+        }
+      }
+    }
+  ]
+}
