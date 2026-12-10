@@ -1,0 +1,372 @@
+
+{
+  "schema_version": 1,
+  "country": "AU",
+  "content_status": "draft",
+  "updated_at": "2026-12-10",
+  "verified_at": null,
+  "review_due_at": null,
+  "default_language": "en",
+  "available_languages": ["en"],
+  "sources": {
+    "scamwatch": {
+      "name": "Scamwatch",
+      "url": "https://www.scamwatch.gov.au/"
+    },
+    "acsc": {
+      "name": "Australian Cyber Security Centre",
+      "url": "https://www.cyber.gov.au/"
+    },
+    "idcare": {
+      "name": "IDCARE",
+      "url": "https://www.idcare.org/"
+    },
+    "moneysmart": {
+      "name": "ASIC Moneysmart",
+      "url": "https://moneysmart.gov.au/"
+    },
+    "aba": {
+      "name": "Australian Banking Association",
+      "url": "https://www.ausbanking.org.au/"
+    },
+    "services-australia": {
+      "name": "Services Australia",
+      "url": "https://www.servicesaustralia.gov.au/"
+    }
+  },
+  "contacts": {
+    "emergency": {
+      "name": "Emergency Services",
+      "number": "000",
+      "dial": "000",
+      "verification_status": "pending",
+      "source_ids": ["scamwatch", "acsc"],
+      "translations": {
+        "en": {
+          "purpose": "Immediate physical danger or serious threats."
+        }
+      }
+    },
+    "bank": {
+      "name": "Your bank or payment provider",
+      "type": "directory",
+      "source_ids": ["scamwatch", "aba"],
+      "translations": {
+        "en": {
+          "purpose": "Protect accounts and attempt to stop or recover payments.",
+          "instruction": "Use your official banking app, the number on your bank card or an independently verified official contact."
+        }
+      }
+    },
+    "acsc": {
+      "name": "Australian Cyber Security Hotline",
+      "number": "1300 292 371",
+      "dial": "1300292371",
+      "website": "https://www.cyber.gov.au/",
+      "verification_status": "pending",
+      "source_ids": ["acsc"],
+      "translations": {
+        "en": {
+          "purpose": "Cybersecurity advice and assistance."
+        }
+      }
+    },
+    "idcare": {
+      "name": "IDCARE",
+      "number": "1800 595 160",
+      "dial": "1800595160",
+      "website": "https://www.idcare.org/",
+      "verification_status": "pending",
+      "source_ids": ["idcare"],
+      "translations": {
+        "en": {
+          "purpose": "Identity theft and cyber incident recovery assistance."
+        }
+      }
+    },
+    "scamwatch": {
+      "name": "Scamwatch",
+      "website": "https://www.scamwatch.gov.au/",
+      "verification_status": "pending",
+      "source_ids": ["scamwatch"],
+      "translations": {
+        "en": {
+          "purpose": "Report scams and suspicious communications."
+        }
+      }
+    },
+    "reportcyber": {
+      "name": "ReportCyber",
+      "website": "https://www.cyber.gov.au/",
+      "verification_status": "pending",
+      "source_ids": ["acsc"],
+      "translations": {
+        "en": {
+          "purpose": "Report cybercrime for police review."
+        }
+      }
+    },
+    "services-australia": {
+      "name": "Services Australia",
+      "website": "https://www.servicesaustralia.gov.au/",
+      "verification_status": "pending",
+      "source_ids": ["services-australia"],
+      "translations": {
+        "en": {
+          "purpose": "Assistance with affected government service accounts and identity information."
+        }
+      }
+    }
+  },
+  "scenarios": [
+    {
+      "id": "E01",
+      "icon": "💬",
+      "priority": 3,
+      "contact_ids": ["scamwatch"],
+      "related_scenarios": ["E02", "E03", "E04", "E05", "E06", "E07"],
+      "source_ids": ["scamwatch"],
+      "translations": {
+        "en": {
+          "title": "Received a suspicious message or call",
+          "summary": "Stop communicating and verify independently.",
+          "actions": [
+            "End the conversation and avoid responding.",
+            "Verify the organisation using an independently obtained official contact.",
+            "Preserve relevant evidence when safe.",
+            "Block the sender and report the suspicious communication."
+          ],
+          "avoid": [
+            "Do not open suspicious links or attachments.",
+            "Do not disclose passwords, PINs or verification codes.",
+            "Do not trust a caller solely because the displayed number looks genuine."
+          ],
+          "evidence": [
+            "Messages and screenshots",
+            "Sender details",
+            "Dates and times"
+          ],
+          "follow_up": [
+            "Notify the impersonated organisation.",
+            "Follow another emergency scenario if information or money was disclosed."
+          ]
+        }
+      }
+    },
+    {
+      "id": "E02",
+      "icon": "🔗",
+      "priority": 2,
+      "contact_ids": ["acsc", "scamwatch"],
+      "related_scenarios": ["E03", "E04", "E05", "E06", "E07"],
+      "source_ids": ["scamwatch", "acsc"],
+      "translations": {
+        "en": {
+          "title": "Clicked a suspicious link",
+          "summary": "Prevent further exposure and assess what happened.",
+          "actions": [
+            "Close the suspicious webpage.",
+            "Check whether you entered information, downloaded files or granted permissions.",
+            "If device compromise is suspected, disconnect the device and follow E07.",
+            "Otherwise, update the device and perform appropriate security checks."
+          ],
+          "avoid": [
+            "Do not reopen the suspicious link.",
+            "Do not install software recommended by the suspicious website."
+          ],
+          "evidence": [
+            "Original message",
+            "Website address, if already available",
+            "Details of information entered or files downloaded"
+          ],
+          "follow_up": [
+            "Monitor accounts and devices for unusual activity.",
+            "Follow the relevant emergency scenario if further exposure occurred."
+          ]
+        }
+      }
+    },
+    {
+      "id": "E03",
+      "icon": "🔑",
+      "priority": 1,
+      "contact_ids": ["bank", "acsc", "reportcyber"],
+      "related_scenarios": ["E04", "E05", "E07"],
+      "source_ids": ["scamwatch", "acsc"],
+      "translations": {
+        "en": {
+          "title": "Disclosed a password or OTP",
+          "summary": "Protect the affected account immediately.",
+          "actions": [
+            "Contact your bank immediately if banking access is affected.",
+            "Secure the affected account using a trusted device.",
+            "Change compromised passwords and any reused passwords.",
+            "Revoke unfamiliar sessions and review recovery settings.",
+            "Enable multi-factor authentication where available.",
+            "Check forwarding rules if your email account was compromised."
+          ],
+          "avoid": [
+            "Do not provide additional verification codes.",
+            "Do not approve unexpected authentication requests.",
+            "Do not change passwords using a compromised device."
+          ],
+          "evidence": [
+            "Suspicious messages",
+            "Account security alerts",
+            "Unauthorised login notifications"
+          ],
+          "follow_up": [
+            "Notify the affected account provider.",
+            "Monitor account activity."
+          ]
+        }
+      }
+    },
+    {
+      "id": "E04",
+      "icon": "💳",
+      "priority": 1,
+      "contact_ids": ["bank", "reportcyber", "scamwatch"],
+      "related_scenarios": ["E03", "E05", "E07"],
+      "source_ids": ["scamwatch", "aba", "moneysmart"],
+      "translations": {
+        "en": {
+          "title": "Disclosed banking or card details",
+          "summary": "Contact your financial institution immediately.",
+          "actions": [
+            "Contact your bank using an independently verified official channel.",
+            "Ask the bank to protect affected accounts and cards.",
+            "Lock affected cards through the official banking app if supported and your device is trusted.",
+            "Review transactions and report unfamiliar payments.",
+            "Secure affected banking credentials."
+          ],
+          "avoid": [
+            "Do not transfer money into a supposed safe account.",
+            "Do not disclose additional banking credentials."
+          ],
+          "evidence": [
+            "Suspicious communications",
+            "Transaction records",
+            "Bank security notifications"
+          ],
+          "follow_up": [
+            "Follow your bank's instructions.",
+            "Monitor affected accounts."
+          ]
+        }
+      }
+    },
+    {
+      "id": "E05",
+      "icon": "💸",
+      "priority": 1,
+      "contact_ids": ["bank", "reportcyber", "scamwatch"],
+      "related_scenarios": ["E03", "E04", "E06", "E07"],
+      "source_ids": ["scamwatch", "aba", "moneysmart"],
+      "translations": {
+        "en": {
+          "title": "Transferred money to a scammer",
+          "summary": "Stop payments and contact your payment provider immediately.",
+          "actions": [
+            "Stop making further payments.",
+            "Contact your bank or payment provider immediately.",
+            "Ask whether the payment can be stopped, recalled or disputed.",
+            "Preserve evidence without delaying urgent action.",
+            "Report the incident through the appropriate official channels."
+          ],
+          "avoid": [
+            "Do not pay additional fees to release funds.",
+            "Do not trust unsolicited money recovery services.",
+            "Do not assume that recovery is guaranteed."
+          ],
+          "evidence": [
+            "Transaction receipts",
+            "Payment references",
+            "Recipient details",
+            "Messages and screenshots"
+          ],
+          "follow_up": [
+            "Follow up with your payment provider.",
+            "Monitor accounts for further unauthorised transactions."
+          ],
+          "payment_methods": {
+            "bank_transfer": "Contact the sending bank.",
+            "card": "Contact the card issuer.",
+            "gift_card": "Contact the gift card issuer.",
+            "cryptocurrency": "Contact the relevant exchange or platform if applicable.",
+            "payment_app": "Contact the payment service provider.",
+            "cash_by_post": "Contact the postal or delivery service immediately."
+          }
+        }
+      }
+    },
+    {
+      "id": "E06",
+      "icon": "🪪",
+      "priority": 2,
+      "contact_ids": ["idcare", "bank", "reportcyber", "services-australia"],
+      "related_scenarios": ["E03", "E04", "E05"],
+      "source_ids": ["scamwatch", "idcare", "acsc", "services-australia"],
+      "translations": {
+        "en": {
+          "title": "Disclosed identity documents",
+          "summary": "Reduce the risk of identity theft.",
+          "actions": [
+            "Contact the affected document issuer.",
+            "Seek specialist assistance from IDCARE.",
+            "Notify affected financial institutions.",
+            "Review credit reports and consider a credit ban.",
+            "Report suspected identity misuse."
+          ],
+          "avoid": [
+            "Do not provide additional identity documents to the suspected scammer."
+          ],
+          "evidence": [
+            "Types of documents exposed",
+            "Suspicious communications",
+            "Evidence of identity misuse"
+          ],
+          "follow_up": [
+            "Monitor for unfamiliar accounts and credit applications.",
+            "Follow the document issuer's advice."
+          ]
+        }
+      }
+    },
+    {
+      "id": "E07",
+      "icon": "💻",
+      "priority": 1,
+      "contact_ids": ["bank", "acsc", "reportcyber", "idcare"],
+      "related_scenarios": ["E03", "E04", "E05", "E06"],
+      "source_ids": ["acsc", "scamwatch", "idcare"],
+      "translations": {
+        "en": {
+          "title": "Installed suspicious software or granted device access",
+          "summary": "Disconnect the affected device and use a trusted device.",
+          "actions": [
+            "Disconnect the affected device from the internet.",
+            "Switch to another trusted device.",
+            "Contact your bank immediately if financial access may be compromised.",
+            "Secure affected accounts using the trusted device.",
+            "Obtain qualified technical assistance to inspect and secure the affected device.",
+            "Report suspected unauthorised access."
+          ],
+          "avoid": [
+            "Do not reconnect the affected device prematurely.",
+            "Do not access banking or other sensitive accounts on the affected device."
+          ],
+          "evidence": [
+            "Names of suspicious applications",
+            "Details of remote access sessions",
+            "Suspicious communications"
+          ],
+          "follow_up": [
+            "Follow qualified technical advice before reconnecting.",
+            "Monitor affected accounts."
+          ]
+        }
+      }
+    }
+  ]
+}
