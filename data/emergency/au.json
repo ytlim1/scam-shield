@@ -7,7 +7,7 @@
   "verified_at": null,
   "review_due_at": null,
   "default_language": "en",
-  "available_languages": ["en"],
+  "available_languages": ["en", "zh-Hant", "zh-Hans", "ms"],
   "sources": {
     "scamwatch": {
       "name": "Scamwatch",
@@ -44,6 +44,15 @@
       "translations": {
         "en": {
           "purpose": "Immediate physical danger or serious threats."
+        },
+        "zh-Hant": {
+          "purpose": "即時人身危險或嚴重威脅。"
+        },
+        "zh-Hans": {
+          "purpose": "即时人身危险或严重威胁。"
+        },
+        "ms": {
+          "purpose": "Bahaya fizikal segera atau ancaman serius."
         }
       }
     },
@@ -55,6 +64,18 @@
         "en": {
           "purpose": "Protect accounts and attempt to stop or recover payments.",
           "instruction": "Use your official banking app, the number on your bank card or an independently verified official contact."
+        },
+        "zh-Hant": {
+          "purpose": "保護帳戶，並嘗試停止付款或追回款項。",
+          "instruction": "請使用銀行官方應用程式、銀行卡上的電話號碼，或自行核實的官方聯絡方式。"
+        },
+        "zh-Hans": {
+          "purpose": "保护账户，并尝试停止付款或追回款项。",
+          "instruction": "请使用银行官方应用程序、银行卡上的电话号码，或自行核实的官方联系方式。"
+        },
+        "ms": {
+          "purpose": "Melindungi akaun dan cuba menghentikan atau mendapatkan semula pembayaran.",
+          "instruction": "Gunakan aplikasi rasmi bank, nombor pada kad bank anda atau saluran hubungan rasmi yang telah anda sahkan sendiri."
         }
       }
     },
@@ -68,6 +89,15 @@
       "translations": {
         "en": {
           "purpose": "Cybersecurity advice and assistance."
+        },
+        "zh-Hant": {
+          "purpose": "提供網路安全建議及協助。"
+        },
+        "zh-Hans": {
+          "purpose": "提供网络安全建议及协助。"
+        },
+        "ms": {
+          "purpose": "Nasihat dan bantuan keselamatan siber."
         }
       }
     },
@@ -81,6 +111,15 @@
       "translations": {
         "en": {
           "purpose": "Identity theft and cyber incident recovery assistance."
+        },
+        "zh-Hant": {
+          "purpose": "提供身分遭盜用及網路安全事件的復原協助。"
+        },
+        "zh-Hans": {
+          "purpose": "提供身份被盗用及网络安全事件的恢复协助。"
+        },
+        "ms": {
+          "purpose": "Bantuan pemulihan daripada kecurian identiti dan insiden siber."
         }
       }
     },
@@ -92,6 +131,15 @@
       "translations": {
         "en": {
           "purpose": "Report scams and suspicious communications."
+        },
+        "zh-Hant": {
+          "purpose": "通報詐騙及可疑通訊。"
+        },
+        "zh-Hans": {
+          "purpose": "举报诈骗及可疑通信。"
+        },
+        "ms": {
+          "purpose": "Melaporkan penipuan dan komunikasi mencurigakan."
         }
       }
     },
@@ -103,6 +151,15 @@
       "translations": {
         "en": {
           "purpose": "Report cybercrime for police review."
+        },
+        "zh-Hant": {
+          "purpose": "通報網路犯罪，供警方審查。"
+        },
+        "zh-Hans": {
+          "purpose": "举报网络犯罪，供警方审查。"
+        },
+        "ms": {
+          "purpose": "Melaporkan jenayah siber untuk semakan polis."
         }
       }
     },
@@ -114,6 +171,15 @@
       "translations": {
         "en": {
           "purpose": "Assistance with affected government service accounts and identity information."
+        },
+        "zh-Hant": {
+          "purpose": "協助處理受影響的政府服務帳戶及身分資料。"
+        },
+        "zh-Hans": {
+          "purpose": "协助处理受影响的政府服务账户及身份信息。"
+        },
+        "ms": {
+          "purpose": "Bantuan berkaitan akaun perkhidmatan kerajaan dan maklumat identiti yang terjejas."
         }
       }
     }
@@ -150,6 +216,78 @@
             "Notify the impersonated organisation.",
             "Follow another emergency scenario if information or money was disclosed."
           ]
+        },
+        "zh-Hant": {
+          "title": "收到可疑訊息或電話",
+          "summary": "停止聯絡，並自行核實對方身分。",
+          "actions": [
+            "結束對話，不要再回覆。",
+            "透過自行取得的官方聯絡方式核實該機構的身分。",
+            "在安全的情況下保存相關證據。",
+            "封鎖發送者並通報可疑通訊。"
+          ],
+          "avoid": [
+            "切勿開啟可疑連結或附件。",
+            "切勿透露密碼、PIN 碼或驗證碼。",
+            "切勿僅因來電顯示的號碼看似真實而相信對方。"
+          ],
+          "evidence": [
+            "訊息及螢幕截圖",
+            "發送者資料",
+            "日期及時間"
+          ],
+          "follow_up": [
+            "通知遭冒充的機構。",
+            "如已透露資料或交付金錢，請參考其他相關緊急指引。"
+          ]
+        },
+        "zh-Hans": {
+          "title": "收到可疑消息或电话",
+          "summary": "停止联系，并自行核实对方身份。",
+          "actions": [
+            "结束对话，不要再回复。",
+            "通过自行获取的官方联系方式核实该机构的身份。",
+            "在安全的情况下保存相关证据。",
+            "屏蔽发送者并举报可疑通信。"
+          ],
+          "avoid": [
+            "切勿打开可疑链接或附件。",
+            "切勿透露密码、PIN 码或验证码。",
+            "切勿仅因来电显示的号码看似真实而相信对方。"
+          ],
+          "evidence": [
+            "消息及屏幕截图",
+            "发送者信息",
+            "日期及时间"
+          ],
+          "follow_up": [
+            "通知被冒充的机构。",
+            "如已透露信息或交付资金，请参考其他相关紧急指引。"
+          ]
+        },
+        "ms": {
+          "title": "Menerima mesej atau panggilan mencurigakan",
+          "summary": "Hentikan komunikasi dan buat pengesahan secara bebas.",
+          "actions": [
+            "Tamatkan perbualan dan jangan berikan respons lanjut.",
+            "Sahkan organisasi melalui saluran hubungan rasmi yang diperoleh sendiri.",
+            "Simpan bukti berkaitan apabila selamat.",
+            "Sekat pengirim dan laporkan komunikasi mencurigakan."
+          ],
+          "avoid": [
+            "Jangan buka pautan atau lampiran mencurigakan.",
+            "Jangan dedahkan kata laluan, PIN atau kod pengesahan.",
+            "Jangan percayai pemanggil hanya kerana nombor yang dipaparkan kelihatan sah."
+          ],
+          "evidence": [
+            "Mesej dan tangkapan skrin",
+            "Butiran pengirim",
+            "Tarikh dan masa"
+          ],
+          "follow_up": [
+            "Maklumkan organisasi yang telah disamar.",
+            "Ikuti panduan kecemasan lain yang berkaitan jika maklumat atau wang telah diberikan."
+          ]
         }
       }
     },
@@ -182,6 +320,75 @@
           "follow_up": [
             "Monitor accounts and devices for unusual activity.",
             "Follow the relevant emergency scenario if further exposure occurred."
+          ]
+        },
+        "zh-Hant": {
+          "title": "點擊了可疑連結",
+          "summary": "防止進一步受害，並評估已發生的情況。",
+          "actions": [
+            "關閉可疑網頁。",
+            "檢查是否曾輸入資料、下載檔案或授予權限。",
+            "如懷疑裝置已遭入侵，請中斷裝置的網路連線，並參考 E07。",
+            "否則，請更新裝置並進行適當的安全檢查。"
+          ],
+          "avoid": [
+            "切勿再次開啟可疑連結。",
+            "切勿安裝可疑網站推薦的軟體。"
+          ],
+          "evidence": [
+            "原始訊息",
+            "已取得的網站網址（如有）",
+            "曾輸入的資料或下載檔案的相關資訊"
+          ],
+          "follow_up": [
+            "留意帳戶及裝置是否出現異常活動。",
+            "如發生進一步的資料外洩或其他風險，請參考相關緊急指引。"
+          ]
+        },
+        "zh-Hans": {
+          "title": "点击了可疑链接",
+          "summary": "防止进一步受害，并评估已发生的情况。",
+          "actions": [
+            "关闭可疑网页。",
+            "检查是否曾输入信息、下载文件或授予权限。",
+            "如怀疑设备已被入侵，请断开设备的网络连接，并参考 E07。",
+            "否则，请更新设备并进行适当的安全检查。"
+          ],
+          "avoid": [
+            "切勿再次打开可疑链接。",
+            "切勿安装可疑网站推荐的软件。"
+          ],
+          "evidence": [
+            "原始消息",
+            "已获取的网站地址（如有）",
+            "曾输入的信息或下载文件的相关资料"
+          ],
+          "follow_up": [
+            "留意账户及设备是否出现异常活动。",
+            "如发生进一步的信息泄露或其他风险，请参考相关紧急指引。"
+          ]
+        },
+        "ms": {
+          "title": "Mengklik pautan mencurigakan",
+          "summary": "Cegah pendedahan lanjut dan nilai apa yang telah berlaku.",
+          "actions": [
+            "Tutup halaman web mencurigakan.",
+            "Semak sama ada anda telah memasukkan maklumat, memuat turun fail atau memberikan kebenaran akses.",
+            "Jika peranti disyaki terjejas, putuskan sambungan internet peranti dan ikuti E07.",
+            "Jika tidak, kemas kini peranti dan lakukan pemeriksaan keselamatan yang sesuai."
+          ],
+          "avoid": [
+            "Jangan buka semula pautan mencurigakan.",
+            "Jangan pasang perisian yang disyorkan oleh laman web mencurigakan."
+          ],
+          "evidence": [
+            "Mesej asal",
+            "Alamat laman web, jika sudah tersedia",
+            "Butiran maklumat yang dimasukkan atau fail yang dimuat turun"
+          ],
+          "follow_up": [
+            "Pantau akaun dan peranti untuk mengesan aktiviti luar biasa.",
+            "Ikuti panduan kecemasan yang berkaitan jika berlaku pendedahan lanjut."
           ]
         }
       }
@@ -219,6 +426,84 @@
             "Notify the affected account provider.",
             "Monitor account activity."
           ]
+        },
+        "zh-Hant": {
+          "title": "已透露密碼或一次性驗證碼（OTP）",
+          "summary": "立即保護受影響的帳戶。",
+          "actions": [
+            "如銀行帳戶的存取安全受到影響，請立即聯絡銀行。",
+            "使用可信任的裝置保護受影響的帳戶。",
+            "更改已外洩的密碼及其他重複使用的密碼。",
+            "終止不熟悉的登入工作階段，並檢查帳戶復原設定。",
+            "如有提供，請啟用多因素驗證。",
+            "如電子郵件帳戶已遭入侵，請檢查郵件轉寄規則。"
+          ],
+          "avoid": [
+            "切勿再提供驗證碼。",
+            "切勿批准非預期的身分驗證要求。",
+            "切勿使用已遭入侵的裝置更改密碼。"
+          ],
+          "evidence": [
+            "可疑訊息",
+            "帳戶安全警示",
+            "未經授權的登入通知"
+          ],
+          "follow_up": [
+            "通知受影響帳戶的服務提供者。",
+            "監察帳戶活動。"
+          ]
+        },
+        "zh-Hans": {
+          "title": "已透露密码或一次性验证码（OTP）",
+          "summary": "立即保护受影响的账户。",
+          "actions": [
+            "如银行账户的访问安全受到影响，请立即联系银行。",
+            "使用可信设备保护受影响的账户。",
+            "更改已泄露的密码及其他重复使用的密码。",
+            "终止不熟悉的登录会话，并检查账户恢复设置。",
+            "如有提供，请启用多因素认证。",
+            "如电子邮件账户已被入侵，请检查邮件转发规则。"
+          ],
+          "avoid": [
+            "切勿再提供验证码。",
+            "切勿批准非预期的身份验证请求。",
+            "切勿使用已被入侵的设备更改密码。"
+          ],
+          "evidence": [
+            "可疑消息",
+            "账户安全警报",
+            "未经授权的登录通知"
+          ],
+          "follow_up": [
+            "通知受影响账户的服务提供商。",
+            "监控账户活动。"
+          ]
+        },
+        "ms": {
+          "title": "Telah mendedahkan kata laluan atau OTP",
+          "summary": "Lindungi akaun yang terjejas dengan segera.",
+          "actions": [
+            "Hubungi bank anda dengan segera jika akses perbankan terjejas.",
+            "Lindungi akaun yang terjejas menggunakan peranti yang dipercayai.",
+            "Tukar kata laluan yang terjejas dan kata laluan lain yang digunakan semula.",
+            "Tamatkan sesi log masuk yang tidak dikenali dan semak tetapan pemulihan akaun.",
+            "Aktifkan pengesahan berbilang faktor jika tersedia.",
+            "Semak peraturan pemajuan e-mel jika akaun e-mel anda telah terjejas."
+          ],
+          "avoid": [
+            "Jangan berikan kod pengesahan tambahan.",
+            "Jangan luluskan permintaan pengesahan yang tidak dijangka.",
+            "Jangan tukar kata laluan menggunakan peranti yang terjejas."
+          ],
+          "evidence": [
+            "Mesej mencurigakan",
+            "Amaran keselamatan akaun",
+            "Pemberitahuan log masuk tanpa kebenaran"
+          ],
+          "follow_up": [
+            "Maklumkan penyedia perkhidmatan akaun yang terjejas.",
+            "Pantau aktiviti akaun."
+          ]
         }
       }
     },
@@ -252,6 +537,78 @@
           "follow_up": [
             "Follow your bank's instructions.",
             "Monitor affected accounts."
+          ]
+        },
+        "zh-Hant": {
+          "title": "已透露銀行或銀行卡資料",
+          "summary": "立即聯絡您的金融機構。",
+          "actions": [
+            "透過自行核實的官方管道聯絡銀行。",
+            "要求銀行保護受影響的帳戶及銀行卡。",
+            "如銀行應用程式支援鎖卡功能，且您的裝置可信任，請透過官方應用程式鎖定受影響的銀行卡。",
+            "檢查交易紀錄並通報不熟悉的付款。",
+            "保護受影響的銀行登入及驗證資料。"
+          ],
+          "avoid": [
+            "切勿將款項轉入所謂的安全帳戶。",
+            "切勿再透露銀行登入或驗證資料。"
+          ],
+          "evidence": [
+            "可疑通訊",
+            "交易紀錄",
+            "銀行安全通知"
+          ],
+          "follow_up": [
+            "遵循銀行的指示。",
+            "監察受影響的帳戶。"
+          ]
+        },
+        "zh-Hans": {
+          "title": "已透露银行或银行卡信息",
+          "summary": "立即联系您的金融机构。",
+          "actions": [
+            "通过自行核实的官方渠道联系银行。",
+            "要求银行保护受影响的账户及银行卡。",
+            "如银行应用程序支持锁卡功能，且您的设备可信，请通过官方应用程序锁定受影响的银行卡。",
+            "检查交易记录并报告不熟悉的付款。",
+            "保护受影响的银行登录及验证信息。"
+          ],
+          "avoid": [
+            "切勿将款项转入所谓的安全账户。",
+            "切勿再透露银行登录或验证信息。"
+          ],
+          "evidence": [
+            "可疑通信",
+            "交易记录",
+            "银行安全通知"
+          ],
+          "follow_up": [
+            "遵循银行的指示。",
+            "监控受影响的账户。"
+          ]
+        },
+        "ms": {
+          "title": "Telah mendedahkan butiran bank atau kad",
+          "summary": "Hubungi institusi kewangan anda dengan segera.",
+          "actions": [
+            "Hubungi bank melalui saluran rasmi yang telah anda sahkan sendiri.",
+            "Minta bank melindungi akaun dan kad yang terjejas.",
+            "Kunci kad yang terjejas melalui aplikasi rasmi bank jika fungsi tersebut tersedia dan peranti anda dipercayai.",
+            "Semak transaksi dan laporkan pembayaran yang tidak dikenali.",
+            "Lindungi maklumat log masuk dan pengesahan perbankan yang terjejas."
+          ],
+          "avoid": [
+            "Jangan pindahkan wang ke akaun yang kononnya selamat.",
+            "Jangan dedahkan maklumat log masuk atau pengesahan perbankan tambahan."
+          ],
+          "evidence": [
+            "Komunikasi mencurigakan",
+            "Rekod transaksi",
+            "Pemberitahuan keselamatan bank"
+          ],
+          "follow_up": [
+            "Ikuti arahan bank anda.",
+            "Pantau akaun yang terjejas."
           ]
         }
       }
@@ -297,6 +654,108 @@
             "payment_app": "Contact the payment service provider.",
             "cash_by_post": "Contact the postal or delivery service immediately."
           }
+        },
+        "zh-Hant": {
+          "title": "已向詐騙者支付款項",
+          "summary": "停止付款，並立即聯絡您的付款服務提供者。",
+          "actions": [
+            "停止任何進一步的付款。",
+            "立即聯絡銀行或付款服務提供者。",
+            "詢問是否可以停止付款、撤回款項或提出交易爭議。",
+            "保存證據，但切勿因此延誤緊急行動。",
+            "透過適當的官方管道通報事件。"
+          ],
+          "avoid": [
+            "切勿為解凍或釋放款項而支付額外費用。",
+            "切勿相信主動聯絡您的款項追回服務。",
+            "切勿認為款項一定能夠追回。"
+          ],
+          "evidence": [
+            "交易收據",
+            "付款參考編號",
+            "收款人資料",
+            "訊息及螢幕截圖"
+          ],
+          "follow_up": [
+            "向付款服務提供者跟進處理進度。",
+            "監察帳戶是否出現其他未經授權的交易。"
+          ],
+          "payment_methods": {
+            "bank_transfer": "聯絡匯出款項的銀行。",
+            "card": "聯絡發卡機構。",
+            "gift_card": "聯絡禮品卡發行機構。",
+            "cryptocurrency": "如適用，聯絡相關加密貨幣交易所或平台。",
+            "payment_app": "聯絡付款服務提供者。",
+            "cash_by_post": "立即聯絡郵政或配送服務機構。"
+          }
+        },
+        "zh-Hans": {
+          "title": "已向诈骗者支付款项",
+          "summary": "停止付款，并立即联系您的支付服务提供商。",
+          "actions": [
+            "停止任何进一步的付款。",
+            "立即联系银行或支付服务提供商。",
+            "询问是否可以停止付款、撤回款项或提出交易争议。",
+            "保存证据，但切勿因此延误紧急行动。",
+            "通过适当的官方渠道报告事件。"
+          ],
+          "avoid": [
+            "切勿为解冻或释放款项而支付额外费用。",
+            "切勿相信主动联系您的款项追回服务。",
+            "切勿认为款项一定能够追回。"
+          ],
+          "evidence": [
+            "交易收据",
+            "付款参考编号",
+            "收款人信息",
+            "消息及屏幕截图"
+          ],
+          "follow_up": [
+            "向支付服务提供商跟进处理进度。",
+            "监控账户是否出现其他未经授权的交易。"
+          ],
+          "payment_methods": {
+            "bank_transfer": "联系汇出款项的银行。",
+            "card": "联系发卡机构。",
+            "gift_card": "联系礼品卡发行机构。",
+            "cryptocurrency": "如适用，联系相关加密货币交易所或平台。",
+            "payment_app": "联系支付服务提供商。",
+            "cash_by_post": "立即联系邮政或配送服务机构。"
+          }
+        },
+        "ms": {
+          "title": "Telah memindahkan wang kepada penipu",
+          "summary": "Hentikan pembayaran dan hubungi penyedia perkhidmatan pembayaran anda dengan segera.",
+          "actions": [
+            "Hentikan sebarang pembayaran lanjut.",
+            "Hubungi bank atau penyedia perkhidmatan pembayaran dengan segera.",
+            "Tanya sama ada pembayaran boleh dihentikan, ditarik balik atau dipertikaikan.",
+            "Simpan bukti tanpa melengahkan tindakan segera.",
+            "Laporkan insiden melalui saluran rasmi yang sesuai."
+          ],
+          "avoid": [
+            "Jangan bayar yuran tambahan untuk melepaskan dana.",
+            "Jangan percayai perkhidmatan mendapatkan semula wang yang ditawarkan tanpa diminta.",
+            "Jangan anggap wang pasti dapat diperoleh semula."
+          ],
+          "evidence": [
+            "Resit transaksi",
+            "Nombor rujukan pembayaran",
+            "Butiran penerima",
+            "Mesej dan tangkapan skrin"
+          ],
+          "follow_up": [
+            "Buat susulan dengan penyedia perkhidmatan pembayaran anda.",
+            "Pantau akaun untuk mengesan transaksi tanpa kebenaran yang selanjutnya."
+          ],
+          "payment_methods": {
+            "bank_transfer": "Hubungi bank yang menghantar wang.",
+            "card": "Hubungi pengeluar kad.",
+            "gift_card": "Hubungi pengeluar kad hadiah.",
+            "cryptocurrency": "Hubungi bursa atau platform mata wang kripto yang berkaitan, jika berkenaan.",
+            "payment_app": "Hubungi penyedia perkhidmatan pembayaran.",
+            "cash_by_post": "Hubungi perkhidmatan pos atau penghantaran dengan segera."
+          }
         }
       }
     },
@@ -329,6 +788,75 @@
           "follow_up": [
             "Monitor for unfamiliar accounts and credit applications.",
             "Follow the document issuer's advice."
+          ]
+        },
+        "zh-Hant": {
+          "title": "已透露身分證明文件",
+          "summary": "降低身分遭盜用的風險。",
+          "actions": [
+            "聯絡受影響文件的簽發機構。",
+            "向 IDCARE 尋求專業協助。",
+            "通知受影響的金融機構。",
+            "檢查信用報告，並考慮申請信用報告查閱禁令（credit ban）。",
+            "通報疑似身分遭冒用的情況。"
+          ],
+          "avoid": [
+            "切勿再向疑似詐騙者提供身分證明文件。"
+          ],
+          "evidence": [
+            "已外洩的文件類型",
+            "可疑通訊",
+            "身分遭冒用的證據"
+          ],
+          "follow_up": [
+            "留意是否出現不熟悉的帳戶及信貸申請。",
+            "遵循文件簽發機構的建議。"
+          ]
+        },
+        "zh-Hans": {
+          "title": "已透露身份证明文件",
+          "summary": "降低身份被盗用的风险。",
+          "actions": [
+            "联系受影响文件的签发机构。",
+            "向 IDCARE 寻求专业协助。",
+            "通知受影响的金融机构。",
+            "检查信用报告，并考虑申请信用报告查询禁令（credit ban）。",
+            "报告疑似身份被冒用的情况。"
+          ],
+          "avoid": [
+            "切勿再向疑似诈骗者提供身份证明文件。"
+          ],
+          "evidence": [
+            "已泄露的文件类型",
+            "可疑通信",
+            "身份被冒用的证据"
+          ],
+          "follow_up": [
+            "留意是否出现不熟悉的账户及信贷申请。",
+            "遵循文件签发机构的建议。"
+          ]
+        },
+        "ms": {
+          "title": "Telah mendedahkan dokumen pengenalan diri",
+          "summary": "Kurangkan risiko kecurian identiti.",
+          "actions": [
+            "Hubungi pihak yang mengeluarkan dokumen yang terjejas.",
+            "Dapatkan bantuan pakar daripada IDCARE.",
+            "Maklumkan institusi kewangan yang terjejas.",
+            "Semak laporan kredit dan pertimbangkan sekatan akses kepada laporan kredit (credit ban).",
+            "Laporkan penyalahgunaan identiti yang disyaki."
+          ],
+          "avoid": [
+            "Jangan berikan dokumen pengenalan diri tambahan kepada individu yang disyaki sebagai penipu."
+          ],
+          "evidence": [
+            "Jenis dokumen yang terdedah",
+            "Komunikasi mencurigakan",
+            "Bukti penyalahgunaan identiti"
+          ],
+          "follow_up": [
+            "Pantau kewujudan akaun dan permohonan kredit yang tidak dikenali.",
+            "Ikuti nasihat pihak yang mengeluarkan dokumen."
           ]
         }
       }
@@ -364,6 +892,81 @@
           "follow_up": [
             "Follow qualified technical advice before reconnecting.",
             "Monitor affected accounts."
+          ]
+        },
+        "zh-Hant": {
+          "title": "已安裝可疑軟體或授予裝置存取權限",
+          "summary": "中斷受影響裝置的網路連線，並使用可信任的裝置。",
+          "actions": [
+            "將受影響的裝置與網路斷開。",
+            "改用另一部可信任的裝置。",
+            "如金融帳戶的存取安全可能受到影響，請立即聯絡銀行。",
+            "使用可信任的裝置保護受影響的帳戶。",
+            "尋求合資格的技術人員協助檢查及保護受影響的裝置。",
+            "通報疑似未經授權的存取行為。"
+          ],
+          "avoid": [
+            "切勿過早重新連接受影響裝置的網路。",
+            "切勿使用受影響的裝置登入銀行或其他敏感帳戶。"
+          ],
+          "evidence": [
+            "可疑應用程式的名稱",
+            "遠端存取工作階段的相關資料",
+            "可疑通訊"
+          ],
+          "follow_up": [
+            "重新連接網路前，請遵循合資格技術人員的建議。",
+            "監察受影響的帳戶。"
+          ]
+        },
+        "zh-Hans": {
+          "title": "已安装可疑软件或授予设备访问权限",
+          "summary": "断开受影响设备的网络连接，并使用可信设备。",
+          "actions": [
+            "将受影响的设备与网络断开。",
+            "改用另一台可信设备。",
+            "如金融账户的访问安全可能受到影响，请立即联系银行。",
+            "使用可信设备保护受影响的账户。",
+            "寻求合格技术人员协助检查及保护受影响的设备。",
+            "报告疑似未经授权的访问行为。"
+          ],
+          "avoid": [
+            "切勿过早重新连接受影响设备的网络。",
+            "切勿使用受影响的设备登录银行或其他敏感账户。"
+          ],
+          "evidence": [
+            "可疑应用程序的名称",
+            "远程访问会话的相关信息",
+            "可疑通信"
+          ],
+          "follow_up": [
+            "重新连接网络前，请遵循合格技术人员的建议。",
+            "监控受影响的账户。"
+          ]
+        },
+        "ms": {
+          "title": "Telah memasang perisian mencurigakan atau memberikan akses kepada peranti",
+          "summary": "Putuskan sambungan internet peranti yang terjejas dan gunakan peranti yang dipercayai.",
+          "actions": [
+            "Putuskan sambungan internet pada peranti yang terjejas.",
+            "Beralih kepada peranti lain yang dipercayai.",
+            "Hubungi bank anda dengan segera jika akses kewangan mungkin terjejas.",
+            "Lindungi akaun yang terjejas menggunakan peranti yang dipercayai.",
+            "Dapatkan bantuan teknikal daripada pihak yang berkelayakan untuk memeriksa dan melindungi peranti yang terjejas.",
+            "Laporkan akses tanpa kebenaran yang disyaki."
+          ],
+          "avoid": [
+            "Jangan sambungkan semula peranti yang terjejas ke internet terlalu awal.",
+            "Jangan akses akaun perbankan atau akaun sensitif lain menggunakan peranti yang terjejas."
+          ],
+          "evidence": [
+            "Nama aplikasi mencurigakan",
+            "Butiran sesi akses jarak jauh",
+            "Komunikasi mencurigakan"
+          ],
+          "follow_up": [
+            "Ikuti nasihat teknikal daripada pihak yang berkelayakan sebelum menyambungkan semula peranti.",
+            "Pantau akaun yang terjejas."
           ]
         }
       }
