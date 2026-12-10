@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a43">
+
+  <title>Emergency Help — Scam Shield</title>
+
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/emergency.css">
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">🛡️</span>
+      <div>
+        <h1>SCAM SHIELD</h1>
+        <p>STOP · THINK · VERIFY</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <a class="emergency-back" href="./">← Home</a>
+
+    <h2>🆘 Emergency Help</h2>
+
+    <div class="development-notice" role="note">
+      <strong>⚠️ Development Preview</strong>
+      <p>
+        Emergency instructions are undergoing verification.
+        Do not rely on this preview as your sole source
+        of emergency assistance.
+      </p>
+    </div>
+
+    <div class="emergency-country">
+      <label for="emergencyCountry">Country</label>
+
+      <select id="emergencyCountry">
+        <option value="">Select country</option>
+        <option value="AU">Australia 🇦🇺</option>
+        <option value="MY">Malaysia 🇲🇾</option>
+      </select>
+    </div>
+
+    <p id="languageNotice" class="emergency-status">
+      Development preview: English only.
+    </p>
+
+    <section class="emergency-urgent">
+      <h3>Money or banking information at risk?</h3>
+
+      <p>
+        Contact your bank immediately using your official
+        banking app, the number on your bank card or an
+        independently verified official contact.
+      </p>
+
+      <p>
+        If your device may be compromised,
+        use another trusted device.
+      </p>
+    </section>
+
+    <section class="emergency-danger">
+      <h3>Immediate physical danger?</h3>
+
+      <p>
+        Contact local emergency services immediately.
+        Do not wait for Scam Shield.
+      </p>
+    </section>
+
+    <p id="connectionStatus"
+       class="emergency-status"
+       role="status"></p>
+
+    <p id="datasetStatus"
+       class="emergency-status"
+       role="status">
+      Loading emergency instructions...
+    </p>
+
+    <section id="fallbackPanel"
+             class="emergency-fallback">
+
+      <h3>Basic protective actions</h3>
+
+      <ul>
+        <li>Stop communicating with the suspected scammer.</li>
+
+        <li>
+          Contact your bank immediately if money
+          or financial information is at risk.
+        </li>
+
+        <li>
+          Disconnect a compromised device from the internet
+          and use another trusted device.
+        </li>
+
+        <li>
+          Do not disclose additional passwords,
+          PINs or verification codes.
+        </li>
+
+        <li>Preserve evidence when safe to do so.</li>
+      </ul>
+
+    </section>
+
+    <noscript>
+      <p>
+        JavaScript is unavailable.
+        Use the basic protective actions shown above.
+      </p>
+    </noscript>
+
+    <section id="scenarioPanel" hidden>
+
+      <h3>What has happened?</h3>
+
+      <p>
+        Select the situation that best describes
+        what happened.
+      </p>
+
+      <div id="scenarioList"
+           class="scenario-list"></div>
+
+    </section>
+
+    <section id="detailPanel" hidden>
+
+      <button id="backToScenarios"
+              class="emergency-back-button"
+              type="button">
+        ← All emergency scenarios
+      </button>
+
+      <h3 id="detailTitle" tabindex="-1"></h3>
+
+      <p id="detailPriority"></p>
+
+      <p id="detailSummary"></p>
+
+      <div class="development-notice">
+        <strong>Scenario selected successfully</strong>
+
+        <p>
+          Detailed instructions and assistance contacts
+          will be implemented in the next development step.
+        </p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>SCAM SHIELD · STOP · THINK · VERIFY</p>
+    <p>Emergency Assistance Development Preview</p>
+  </footer>
+
+  <script src="js/emergency.js"></script>
+
+</body>
+</html>
