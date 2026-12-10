@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "scam-shield-v0.1.1";
+const CACHE_NAME = "scam-shield-v0.1.2";
 
 const APP_FILES = [
   "./",
@@ -8,6 +8,8 @@ const APP_FILES = [
   "./css/styles.css",
   "./js/app.js",
   "./js/i18n.js",
+  "./directory.html",
+  "./data/directory/au.json",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",
   "./assets/icons/apple-touch-icon.png",
@@ -55,7 +57,7 @@ self.addEventListener("activate", event => {
   );
 });
 
-// Serve the cached application shell
+// Serve cached application files
 self.addEventListener("fetch", event => {
   const request = event.request;
   const url = new URL(request.url);
@@ -65,22 +67,6 @@ self.addEventListener("fetch", event => {
   if (!url.href.startsWith(self.registration.scope)) return;
 
   const cleanURL = url.origin + url.pathname;
-
-  if (request.mode === "navigate") {
-    event.respondWith(
-      (async () => {
-        const cache = await caches.open(CACHE_NAME);
-
-        const cached = await cache.match(
-          new URL("./index.html", self.registration.scope)
-        );
-
-        return cached || fetch(request);
-      })()
-    );
-
-    return;
-  }
 
   if (!APP_URLS.includes(cleanURL)) return;
 
