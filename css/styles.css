@@ -259,3 +259,22 @@ select:focus-visible {
     min-height: 110px;
   }
 }
+.development-notice {
+  background: #fff8e1;
+  border: 1px solid #e5c365;
+  border-left: 5px solid #d49b20;
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  color: #70520b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.development-notice strong {
+  font-size: 15px;
+}
+
+.development-notice p {
+  margin: 6px 0 0;
+}
