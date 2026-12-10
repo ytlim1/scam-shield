@@ -2,119 +2,252 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102a43">
-  <meta name="description" content="Scam Shield helps people identify suspicious messages, links and phone numbers.">
-  <title>Scam Shield — Stop · Think · Verify</title>
-  <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-  <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
-  <meta name="apple-mobile-web-app-title" content="Scam Shield">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="stylesheet" href="css/styles.css">
-</head>
-<body>
-  <header class="topbar">
-    <div class="brand">
-      <span class="brand-icon">🛡️</span>
-      <div>
-        <h1>SCAM SHIELD</h1>
-        <p>STOP · THINK · VERIFY</p>
-      </div>
-    </div>
-    <div class="settings">
-      <select id="countrySelect" aria-label="Country">
-        <option value="AU">Australia 🇦🇺</option>
-        <option value="MY">Malaysia 🇲🇾</option>
-      </select>
-      <select id="languageSelect" aria-label="Language">
-        <option value="en">English</option>
-        <option value="zh-Hant">繁體中文</option>
-        <option value="zh-Hans">简体中文</option>
-        <option value="ms">Bahasa Melayu</option>
-      </select>
-    </div>
-  </header>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102a43">
+<meta name="description" content="Scam Shield helps people identify suspicious messages, links and phone numbers.">
 
-  <main>
-    <div class="development-notice" role="note">
-     <strong id="devNoticeTitle">⚠️ Development Preview — v0.1</strong>
-     <p id="devNoticeText">
+<title>Scam Shield — Stop · Think · Verify</title>
+
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+
+<meta name="apple-mobile-web-app-title" content="Scam Shield">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+<link rel="stylesheet" href="css/styles.css">
+
+<style>
+.directory-section {
+  margin-top: 30px;
+  padding: 24px;
+  background: #edf6f5;
+  border: 1px solid #c6ded8;
+  border-left: 5px solid #23856d;
+  border-radius: 10px;
+}
+
+.directory-section h2 {
+  margin-top: 0;
+  color: #102a43;
+  font-size: 21px;
+}
+
+.directory-section p {
+  line-height: 1.6;
+}
+
+.directory-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 20px;
+  background: #176b57;
+  color: white;
+  border-radius: 7px;
+  font-size: 16px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.directory-button:hover {
+  background: #125746;
+}
+
+@media (max-width: 650px) {
+  .directory-section {
+    padding: 20px;
+  }
+}
+</style>
+
+</head>
+
+<body>
+
+<header class="topbar">
+
+  <div class="brand">
+    <span class="brand-icon">🛡️</span>
+    <div>
+      <h1>SCAM SHIELD</h1>
+      <p>STOP · THINK · VERIFY</p>
+    </div>
+  </div>
+
+  <div class="settings">
+
+    <select id="countrySelect" aria-label="Country">
+      <option value="AU">Australia 🇦🇺</option>
+      <option value="MY">Malaysia 🇲🇾</option>
+    </select>
+
+    <select id="languageSelect" aria-label="Language">
+      <option value="en">English</option>
+      <option value="zh-Hant">繁體中文</option>
+      <option value="zh-Hans">简体中文</option>
+      <option value="ms">Bahasa Melayu</option>
+    </select>
+
+  </div>
+
+</header>
+
+<main>
+
+  <div class="development-notice" role="note">
+
+    <strong id="devNoticeTitle">
+      ⚠️ Development Preview — v0.1
+    </strong>
+
+    <p id="devNoticeText">
       Scam Shield is under development.
       Investigation and emergency tools are not yet operational.
       Do not rely on this version to assess scams.
-     </p>
-    </div>
-    <section class="welcome">
-      <h2 id="welcomeTitle">Stay alert. Stay protected.</h2>
-      <p id="welcomeText">
-        Take a moment to verify before you click, reply or pay.
-      </p>
-    </section>
+    </p>
 
-    <section class="investigation">
-      <h2 id="investigateTitle">Investigate a Suspicion</h2>
-      <div class="tool-grid">
-        <button class="tool-card" data-tool="url">
-          <span>🔗</span>
-          <strong id="urlLabel">Check a URL</strong>
-          <small id="urlDescription">Suspicious website or link</small>
-        </button>
-        <button class="tool-card" data-tool="phone">
-          <span>📞</span>
-          <strong id="phoneLabel">Check a Phone Number</strong>
-          <small id="phoneDescription">Unknown or suspicious caller</small>
-        </button>
-        <button class="tool-card" data-tool="message">
-          <span>💬</span>
-          <strong id="messageLabel">Analyse a Message</strong>
-          <small id="messageDescription">SMS, email or WhatsApp</small>
-        </button>
-      </div>
-      <p class="coming-soon" id="comingSoon">
-         Investigation tools are coming soon.
-      </p>
-    </section>
+  </div>
 
-    <section class="emergency">
-      <h2 id="emergencyTitle">Need Help Now?</h2>
-      <p id="emergencyText">
-        If you think you've been scammed, act quickly.
-      </p>
-      <button id="emergencyButton" class="emergency-button">
-        Emergency Help
+  <section class="welcome">
+
+    <h2 id="welcomeTitle">
+      Stay alert. Stay protected.
+    </h2>
+
+    <p id="welcomeText">
+      Take a moment to verify before you click, reply or pay.
+    </p>
+
+  </section>
+
+  <section class="investigation">
+
+    <h2 id="investigateTitle">
+      Investigate a Suspicion
+    </h2>
+
+    <div class="tool-grid">
+
+      <button class="tool-card" data-tool="url">
+        <span>🔗</span>
+        <strong id="urlLabel">Check a URL</strong>
+        <small id="urlDescription">
+          Suspicious website or link
+        </small>
       </button>
-    </section>
-  </main>
+
+      <button class="tool-card" data-tool="phone">
+        <span>📞</span>
+        <strong id="phoneLabel">
+          Check a Phone Number
+        </strong>
+        <small id="phoneDescription">
+          Unknown or suspicious caller
+        </small>
+      </button>
+
+      <button class="tool-card" data-tool="message">
+        <span>💬</span>
+        <strong id="messageLabel">
+          Analyse a Message
+        </strong>
+        <small id="messageDescription">
+          SMS, email or WhatsApp
+        </small>
+      </button>
+
+    </div>
+
+    <p class="coming-soon" id="comingSoon">
+      Investigation tools are coming soon.
+    </p>
+
+  </section>
+
+  <section class="directory-section">
+
+    <h2 id="directoryTitle">
+      📖 Trusted Directory
+    </h2>
+
+    <p id="directoryDescription">
+      Find official websites and telephone numbers
+      of banks and other organisations.
+    </p>
+
+    <a href="directory.html"
+       class="directory-button"
+       id="directoryButton">
+      Open Directory
+    </a>
+
+    <p class="coming-soon" id="directoryNotice">
+      Development preview: Australian banks only.
+      Internet connection required.
+    </p>
+
+  </section>
+
+  <section class="emergency">
+
+    <h2 id="emergencyTitle">
+      Need Help Now?
+    </h2>
+
+    <p id="emergencyText">
+      If you think you've been scammed, act quickly.
+    </p>
+
+    <button id="emergencyButton"
+            class="emergency-button">
+      Emergency Help
+    </button>
+
+  </section>
+
+</main>
 
 <nav class="bottom-nav" aria-label="Main navigation">
+
   <a href="#" class="active" aria-current="page">
     🏠 <span id="navHome">Home</span>
   </a>
+
   <a href="#" data-placeholder>
     🔍 <span id="navInvestigate">Investigate</span>
   </a>
+
   <a href="#" data-placeholder>
     🆘 <span id="navEmergency">Emergency</span>
   </a>
+
   <a href="#" data-placeholder>
     🔔 <span id="navAlerts">Alerts</span>
   </a>
+
   <a href="#" data-placeholder>
     📚 <span id="navLearn">Learn</span>
   </a>
+
 </nav>
 
 <footer>
+
   <p>SCAM SHIELD · STOP · THINK · VERIFY</p>
+
   <p id="footerText">
     Knowledge is your first line of defence.
   </p>
+
   <p>v0.1.0</p>
+
 </footer>
 
-  <script src="js/i18n.js"></script>
-  <script src="js/app.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+
 </body>
 </html>
