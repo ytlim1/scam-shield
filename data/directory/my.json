@@ -1,0 +1,58 @@
+
+{
+  "schema_version": 1,
+  "country": "MY",
+  "updated_at": "2026-12-10",
+  "organisations": [
+    {
+      "id": "my-maybank",
+      "category": "banking",
+      "name": "Maybank",
+      "aliases": [
+        "Malayan Banking Berhad",
+        "Maybank2u",
+        "MBB"
+      ],
+      "website": "https://www.maybank2u.com.my/",
+      "contacts": [
+        {
+          "type": "fraud",
+          "number": "03-5891 4744",
+          "dial": "0358914744",
+          "international_number": "+60358914744"
+        },
+        {
+          "type": "customer_service",
+          "number": "1300 88 6688",
+          "dial": "1300886688",
+          "international_number": "+60378443696"
+        }
+      ],
+      "source": "https://www.maybank2u.com.my/maybank2u/malaysia/en/personal/about_us/contact-us.page?=MYSG",
+      "verified_at": "2026-12-10",
+      "review_due_at": "2027-03-10"
+    },
+    {
+      "id": "my-cimb",
+      "category": "banking",
+      "name": "CIMB Bank",
+      "aliases": [
+        "CIMB Bank Berhad",
+        "CIMB Clicks",
+        "CIMB OCTO"
+      ],
+      "website": "https://www.cimb.com.my/",
+      "contacts": [
+        {
+          "type": "fraud",
+          "number": "03-6204 7788",
+          "dial": "0362047788",
+          "international_number": "+60362047788"
+        }
+      ],
+      "source": "https://www.cimb.com.my/en/personal/help-support/security-and-fraud/security-and-fraud-awareness/reporting-instructions-personal.html",
+      "verified_at": "2026-12-10",
+      "review_due_at": "2027-03-10"
+    }
+  ]
+}
