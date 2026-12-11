@@ -22,8 +22,9 @@ const emergencyTranslations = {
 
     previewTitle: "⚠️ Development Preview",
 
+
     previewText:
-      "Emergency instructions are undergoing verification. Do not rely on this preview as your sole source of emergency assistance.",
+      "Emergency instructions and translations are available for testing but have not completed official-source verification and review. Do not rely on Scam Shield as your sole source of emergency assistance.",
 
     urgentTitle:
       "Money or banking information at risk?",
@@ -168,8 +169,9 @@ const emergencyTranslations = {
 
     previewTitle: "⚠️ 開發預覽版",
 
+
     previewText:
-      "緊急指引仍在核實中。請勿將此預覽版作為唯一的緊急求助資訊來源。",
+      "緊急指引及翻譯現已開放測試，但尚未完成官方來源核實及審查。請勿將 Scam Shield 作為唯一的緊急求助資訊來源。",
 
     urgentTitle:
       "金錢或銀行資料可能面臨風險？",
@@ -314,8 +316,9 @@ const emergencyTranslations = {
 
     previewTitle: "⚠️ 开发预览版",
 
+
     previewText:
-      "紧急指引仍在核实中。请勿将此预览版作为唯一的紧急求助信息来源。",
+      "紧急指引及翻译现已开放测试，但尚未完成官方来源核实及审查。请勿将 Scam Shield 作为唯一的紧急求助信息来源。",
 
     urgentTitle:
       "资金或银行资料可能面临风险？",
@@ -460,8 +463,9 @@ const emergencyTranslations = {
 
     previewTitle: "⚠️ Pratonton Pembangunan",
 
+
     previewText:
-      "Panduan kecemasan sedang disahkan. Jangan bergantung pada pratonton ini sebagai satu-satunya sumber bantuan kecemasan anda.",
+      "Panduan kecemasan dan terjemahan tersedia untuk ujian, tetapi pengesahan berdasarkan sumber rasmi dan semakan belum selesai. Jangan bergantung pada Scam Shield sebagai satu-satunya sumber bantuan kecemasan anda.",
 
     urgentTitle:
       "Wang atau maklumat perbankan berisiko?",
