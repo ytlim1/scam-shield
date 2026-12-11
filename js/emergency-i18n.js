@@ -4,7 +4,7 @@
 /* ==========================================
    SCAM SHIELD
    Emergency Assistance Translation System
-   Sprint 3 — Step 42B
+   Application version: v0.3.0-dev
    ========================================== */
 
 const emergencyTranslations = {
