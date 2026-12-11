@@ -4,7 +4,7 @@
 /* ==========================================
    SCAM SHIELD
    Home application controller
-   Sprint 3 — Step 43B
+   Application version: v0.3.0-dev
    ========================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -97,9 +97,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
+
   console.log(
-    "Scam Shield Home navigation initialised — Step 43B."
+    "Scam Shield v0.3.0-dev — Home navigation initialised."
   );
+
 
 });
 
