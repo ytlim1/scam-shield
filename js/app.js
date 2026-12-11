@@ -95,16 +95,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
-  /* Emergency Assistance */
 
-  const emergencyButton =
-    document.getElementById("emergencyButton");
-
-  emergencyButton.addEventListener("click", () => {
-
-    window.location.href = "./emergency.html";
-
-  });
 
   console.log(
     "Scam Shield Home navigation initialised — Step 43B."
