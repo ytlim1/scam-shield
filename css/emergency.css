@@ -463,3 +463,53 @@
   }
 
 }
+
+/* ==========================================
+   Trusted Directory integration
+   Sprint 3 — Step 43C
+   ========================================== */
+
+.emergency-directory-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 12px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: #176b65;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.emergency-directory-link:visited {
+  color: #ffffff;
+}
+
+.emergency-directory-link:hover {
+  background: #11534e;
+  color: #ffffff;
+}
+
+.emergency-directory-link:focus-visible {
+  outline: 3px solid #102a43;
+  outline-offset: 3px;
+}
+
+.emergency-directory-link:active {
+  background: #0d4642;
+}
+
+.emergency-directory-note {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #475569;
+}
