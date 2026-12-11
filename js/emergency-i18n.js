@@ -91,6 +91,12 @@ const emergencyTranslations = {
     contactPending:
       "Contact details are not enabled in this development preview. Obtain official contact information independently.",
 
+     
+    directoryLink: "Open Trusted Directory (new tab)",
+
+    directoryAlternative:
+      "If your bank is not listed, use its independently verified official contact channels.",
+
     evidenceSafety:
       "Collect evidence only when safe. Do not delay urgent protective action.",
 
@@ -227,6 +233,12 @@ const emergencyTranslations = {
     cryptocurrency: "加密貨幣",
     payment_app: "支付應用程式",
     cash_by_post: "郵寄現金",
+
+     
+   directoryLink: "開啟可信聯絡名錄（新分頁）",
+
+   directoryAlternative:
+      "若您的銀行未列於名錄中，請使用經獨立核實的官方聯絡方式。",
 
     contactPending:
       "此開發預覽版尚未啟用聯絡資訊。請自行核實官方聯絡方式。",
@@ -368,6 +380,12 @@ const emergencyTranslations = {
     payment_app: "支付应用程序",
     cash_by_post: "邮寄现金",
 
+    
+   directoryLink: "打开可信联系名录（新标签页）",
+
+   directoryAlternative:
+     "若您的银行未列于名录中，请使用经独立核实的官方联系方式。",
+ 
     contactPending:
       "此开发预览版尚未启用联系信息。请自行核实官方联系方式。",
 
@@ -507,6 +525,12 @@ const emergencyTranslations = {
     cryptocurrency: "Mata wang kripto",
     payment_app: "Aplikasi pembayaran",
     cash_by_post: "Wang tunai melalui pos",
+
+     
+    directoryLink: "Buka Direktori Dipercayai (tab baharu)",
+
+    directoryAlternative:
+      "Jika bank anda tidak disenaraikan, gunakan saluran hubungan rasmi yang disahkan secara bebas.",
 
     contactPending:
       "Maklumat hubungan belum diaktifkan dalam pratonton pembangunan ini. Dapatkan dan sahkan maklumat hubungan rasmi secara bebas.",
