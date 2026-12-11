@@ -1010,65 +1010,94 @@ document.addEventListener("DOMContentLoaded", () => {
      ASSISTANCE CONTACTS
      ========================================== */
 
-  function createContactSection(scenario) {
+  
+function createContactSection(scenario) {
 
-    const section = createSection(
-      tr("contacts")
-    );
+  const section = createSection(
+    tr("contacts")
+  );
 
-    for (const id of scenario.contact_ids) {
+  for (const id of scenario.contact_ids) {
 
-      const contact = currentDataset.contacts[id];
+    const contact = currentDataset.contacts[id];
 
-      const content = getContent(contact);
+    const content = getContent(contact);
 
-      if (!content) {
-        throw new Error(
-          "Missing contact content: " + id
-        );
-      }
-
-      const card = createElement(
-        "div",
-        undefined,
-        "emergency-contact-card"
+    if (!content) {
+      throw new Error(
+        "Missing contact content: " + id
       );
-
-      // Retain official organisation names.
-      card.appendChild(
-        createElement("strong", contact.name)
-      );
-
-      card.appendChild(
-        createElement("p", content.purpose)
-      );
-
-      if (validText(content.instruction)) {
-
-        card.appendChild(
-          createElement("p", content.instruction)
-        );
-      }
-
-      if (id !== "bank") {
-
-        card.appendChild(
-          createElement(
-            "p",
-            tr("contactPending"),
-            "emergency-contact-pending"
-          )
-        );
-      }
-
-      // Contact numbers, dial links and website
-      // links remain disabled in this preview.
-
-      section.appendChild(card);
     }
 
-    return section;
+    const card = createElement(
+      "div",
+      undefined,
+      "emergency-contact-card"
+    );
+
+    // Retain official organisation names.
+
+    card.appendChild(
+      createElement("strong", contact.name)
+    );
+
+    card.appendChild(
+      createElement("p", content.purpose)
+    );
+
+    if (validText(content.instruction)) {
+
+      card.appendChild(
+        createElement("p", content.instruction)
+      );
+    }
+
+    if (id === "bank") {
+
+      // Internal Trusted Directory navigation.
+      // Open separately to reduce the risk of
+      // losing temporary emergency progress.
+
+      const directoryLink = createElement(
+        "a",
+        tr("directoryLink"),
+        "emergency-directory-link"
+      );
+
+      directoryLink.href = "./directory.html";
+      directoryLink.target = "_blank";
+      directoryLink.rel = "noopener noreferrer";
+
+      card.appendChild(directoryLink);
+
+      card.appendChild(
+        createElement(
+          "p",
+          tr("directoryAlternative"),
+          "emergency-directory-note"
+        )
+      );
+
+    } else {
+
+      // Unverified emergency contact details
+      // remain disabled during development.
+
+      card.appendChild(
+        createElement(
+          "p",
+          tr("contactPending"),
+          "emergency-contact-pending"
+        )
+      );
+    }
+
+    section.appendChild(card);
   }
+
+  return section;
+}
+
 
   /* ==========================================
      RELATED SCENARIOS AND SOURCES
