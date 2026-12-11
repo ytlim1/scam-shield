@@ -4,7 +4,7 @@
 /* ==========================================
    SCAM SHIELD
    Multilingual Emergency Assistance
-   Sprint 3 — Step 42E.2
+   Application version: v0.3.0-dev
    ========================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
