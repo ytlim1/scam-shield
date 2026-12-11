@@ -119,7 +119,17 @@ function setLanguage(language) {
 
   document.documentElement.lang = selected;
   document.getElementById("languageSelect").value = selected;
-  localStorage.setItem("scamShieldLanguage", selected);
+
+  try {
+    localStorage.setItem(
+      "scamShieldLanguage",
+      selected
+    );
+  } catch (error) {
+    console.warn(
+      "Unable to save language preference."
+    );
+  }
 }
 
 function translate(key) {
