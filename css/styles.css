@@ -364,4 +364,37 @@ select:focus-visible {
   }
 }
 
+/* ==========================================
+   Emergency navigation — consistent SOS icon
+   Defect correction: 43F-UI-01
+   ========================================== */
+
+.bottom-nav a.nav-emergency,
+.bottom-nav a.nav-emergency #navEmergency {
+    color: #c62828;
+    font-weight: 700;
+}
+
+.bottom-nav .nav-sos-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 28px;
+    height: 20px;
+    box-sizing: border-box;
+
+    background-color: #c62828;
+    color: #ffffff;
+    border-radius: 4px;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.3px;
+
+    flex-shrink: 0;
+}
+
 /* End of Scam Shield stylesheet */
