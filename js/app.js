@@ -15,11 +15,24 @@ document.addEventListener("DOMContentLoaded", () => {
   const countrySelect =
     document.getElementById("countrySelect");
 
+  
+  function readPreference(key, fallback) {
+    try {
+      return localStorage.getItem(key) || fallback;
+    } catch (error) {
+      console.warn(
+        "Preference storage unavailable:", key
+      );
+      return fallback;
+    }
+  }
+
   const savedLanguage =
-    localStorage.getItem("scamShieldLanguage") || "en";
+    readPreference("scamShieldLanguage", "en");
 
   const savedCountry =
-    localStorage.getItem("scamShieldCountry") || "AU";
+    readPreference("scamShieldCountry", "AU");
+
 
   setLanguage(savedLanguage);
 
@@ -40,10 +53,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
   countrySelect.addEventListener("change", () => {
 
-    localStorage.setItem(
-      "scamShieldCountry",
-      countrySelect.value
-    );
+    try {
+      localStorage.setItem(
+        "scamShieldCountry",
+        countrySelect.value
+      );
+    } catch (error) {
+      console.warn(
+        "Unable to save country preference."
+      );
+    }
+
 
   });
 
