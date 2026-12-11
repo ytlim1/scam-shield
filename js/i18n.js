@@ -20,10 +20,8 @@ const translations = {
     navAlerts: "Alerts",
     navLearn: "Learn",
     footerText: "Knowledge is your first line of defence.",
-    devNoticeTitle: "⚠️ Development Preview — v0.2",
-    devNoticeText: "Scam Shield is under development. Investigation and emergency tools are not yet operational. Do not rely on this version to assess scams.",
-    featureUnavailable: "This feature is under development.",
-    emergencyUnavailable: "Emergency guidance is not yet available. If you have transferred money to a suspected scammer, contact your bank immediately using its official contact details."
+
+  directoryNotice: "Development preview: Australian and Malaysian banks. Independently verify contact details before use. Offline information may not be up to date."
   },
 
   "zh-Hant": {
@@ -46,10 +44,8 @@ const translations = {
     navAlerts: "警報",
     navLearn: "學習",
     footerText: "知識是防範詐騙的第一道防線。",
-    devNoticeTitle: "⚠️ 開發預覽版 — v0.2",
-    devNoticeText: "Scam Shield 仍在開發中。查證及緊急求助功能尚未啟用。請勿依賴此版本判斷詐騙。",
-    featureUnavailable: "此功能仍在開發中。",
-    emergencyUnavailable: "緊急求助指南尚未推出。如果您已向疑似詐騙者轉帳，請立即透過官方聯絡方式聯絡您的銀行。"
+
+  directoryNotice: "開發預覽版：提供澳洲及馬來西亞銀行資訊。使用前請自行核實聯絡方式。離線資訊可能並非最新版本。"
   },
 
   "zh-Hans": {
@@ -72,10 +68,8 @@ const translations = {
     navAlerts: "警报",
     navLearn: "学习",
     footerText: "知识是防范诈骗的第一道防线。",
-    devNoticeTitle: "⚠️ 开发预览版 — v0.2",
-    devNoticeText: "Scam Shield 仍在开发中。核实及紧急求助功能尚未启用。请勿依赖此版本判断诈骗。",
-    featureUnavailable: "此功能仍在开发中。",
-    emergencyUnavailable: "紧急求助指南尚未推出。如果您已向疑似诈骗者转账，请立即通过官方联系方式联系您的银行。"
+
+  directoryNotice: "开发预览版：提供澳大利亚及马来西亚银行信息。使用前请自行核实联系方式。离线信息可能并非最新版本。"
   },
 
   ms: {
@@ -98,10 +92,8 @@ const translations = {
     navAlerts: "Amaran",
     navLearn: "Belajar",
     footerText: "Pengetahuan ialah benteng pertama anda daripada penipuan.",
-    devNoticeTitle: "⚠️ Pratonton Pembangunan — v0.2",
-    devNoticeText: "Scam Shield masih dalam pembangunan. Fungsi semakan dan bantuan kecemasan belum beroperasi. Jangan bergantung pada versi ini untuk menilai penipuan.",
-    featureUnavailable: "Fungsi ini masih dalam pembangunan.",
-    emergencyUnavailable: "Panduan kecemasan belum tersedia. Jika anda telah memindahkan wang kepada individu yang disyaki penipu, hubungi bank anda dengan segera melalui saluran rasmi."
+
+  directoryNotice: "Pratonton pembangunan: Bank Australia dan Malaysia. Sahkan sendiri maklumat hubungan sebelum digunakan. Maklumat luar talian mungkin tidak terkini."
   }
 };
 
