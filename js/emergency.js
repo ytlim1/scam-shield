@@ -653,12 +653,184 @@ document.addEventListener("DOMContentLoaded", () => {
      STATUS AND PANEL MANAGEMENT
      ========================================== */
 
+
+  /* ==========================================
+     CONNECTIVITY MONITOR
+     Step 44F-UI-02
+     ========================================== */
+
+  let connectionState = "unconfirmed";
+  let connectionSequence = 0;
+  let connectionController = null;
+  let connectionLastCheck = 0;
+
+  const connectionTimeout = 5000;
+  const connectionMarker =
+    "SCAM_SHIELD_CONNECTIVITY_OK";
+
   function updateConnectionStatus() {
 
     connectionStatus.lang = interfaceLanguage();
 
-    connectionStatus.textContent =
-      navigator.onLine ? "" : ui("offline");
+    connectionStatus.dataset.connectionState =
+      connectionState;
+
+    let message = "";
+
+    if (connectionState === "offline") {
+
+      message = ui("offline");
+
+    } else if (connectionState === "unconfirmed") {
+
+      message = ui("connectionUnconfirmed");
+
+    }
+
+    if (connectionStatus.textContent !== message) {
+
+      connectionStatus.textContent = message;
+
+    }
+  }
+
+  async function checkConnection(force = false) {
+
+    if (
+      !force &&
+      navigator.onLine !== false &&
+      Date.now() - connectionLastCheck < 1000
+    ) {
+      return;
+    }
+
+    connectionLastCheck = Date.now();
+
+    const sequence = ++connectionSequence;
+
+    if (connectionController) {
+
+      connectionController.abort();
+      connectionController = null;
+
+    }
+
+    if (navigator.onLine === false) {
+
+      connectionState = "offline";
+      updateConnectionStatus();
+      return;
+
+    }
+
+    connectionState = "unconfirmed";
+    updateConnectionStatus();
+
+    let controller = null;
+    let timer = null;
+
+    try {
+
+      controller = new AbortController();
+
+      connectionController = controller;
+
+      timer = setTimeout(() => {
+
+        controller.abort();
+
+      }, connectionTimeout);
+
+      const url = new URL(
+        "./connectivity.txt",
+        document.baseURI
+      );
+
+      url.searchParams.set(
+        "check",
+        String(Date.now())
+      );
+
+      const response = await fetch(url.href, {
+
+        method: "GET",
+        cache: "no-store",
+        credentials: "omit",
+        mode: "same-origin",
+        redirect: "error",
+        signal: controller.signal
+
+      });
+
+      if (response.status !== 200) {
+
+        throw new Error(
+          "Connectivity HTTP " + response.status
+        );
+
+      }
+
+      const marker = (await response.text()).trim();
+
+      if (
+        marker !== connectionMarker ||
+        controller.signal.aborted
+      ) {
+
+        throw new Error(
+          "Connectivity verification failed"
+        );
+
+      }
+
+      if (sequence !== connectionSequence) {
+
+        return;
+
+      }
+
+      connectionState =
+        navigator.onLine === false
+          ? "offline"
+          : "reachable";
+
+    } catch (error) {
+
+      if (sequence !== connectionSequence) {
+
+        return;
+
+      }
+
+      connectionState =
+        navigator.onLine === false
+          ? "offline"
+          : "unconfirmed";
+
+    } finally {
+
+      if (timer !== null) {
+
+        clearTimeout(timer);
+
+      }
+
+      if (sequence === connectionSequence) {
+
+        connectionController = null;
+        updateConnectionStatus();
+
+      }
+    }
+  }
+
+  function recheckForegroundConnection() {
+
+    if (document.visibilityState === "visible") {
+
+      checkConnection();
+
+    }
   }
 
   function updateDatasetStatus() {
@@ -1633,23 +1805,42 @@ function createContactSection(scenario) {
     });
   });
 
+
   window.addEventListener(
     "online",
-    updateConnectionStatus
+    () => checkConnection(true)
   );
 
   window.addEventListener(
     "offline",
-    updateConnectionStatus
+    () => checkConnection(true)
   );
+
+  document.addEventListener(
+    "visibilitychange",
+    recheckForegroundConnection
+  );
+
+  window.addEventListener(
+    "pageshow",
+    recheckForegroundConnection
+  );
+
+  window.addEventListener(
+    "focus",
+    recheckForegroundConnection
+  );
+
+
 
   /* ==========================================
      INITIALISATION
      ========================================== */
 
-  updateConnectionStatus();
+  checkConnection(true);
 
   const savedCountry = getSavedCountry();
+
 
   countrySelect.value = savedCountry;
 
