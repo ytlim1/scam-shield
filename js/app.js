@@ -67,18 +67,34 @@ document.addEventListener("DOMContentLoaded", () => {
 
   });
 
-  /* Investigation tools remain placeholders */
+
+  /* Investigation tools */
 
   document.querySelectorAll("[data-tool]")
     .forEach(button => {
 
       button.addEventListener("click", () => {
 
-        alert(translate("featureUnavailable"));
+        const tool = button.dataset.tool;
+
+        switch (tool) {
+
+          case "url":
+
+            window.location.href = "./check-url.html";
+            break;
+
+          default:
+
+            alert(translate("featureUnavailable"));
+            break;
+
+        }
 
       });
 
     });
+
 
   /* Unfinished navigation modules */
 
