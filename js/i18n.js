@@ -24,7 +24,7 @@ const translations = {
     phoneDescription: "Unknown or suspicious caller",
     messageDescription: "SMS, email or WhatsApp",
 
-    comingSoon: "Investigation tools are coming soon.",
+    comingSoon: "Local URL analysis is available. Other investigation tools are still under development.",
 
     emergencyTitle: "Need Help Now?",
     emergencyText: "If you think you've been scammed, act quickly.",
@@ -40,7 +40,7 @@ const translations = {
 
     devNoticeTitle: "⚠️ Development Preview — v0.3.0-dev",
 
-    devNoticeText: "Emergency Assistance and Trusted Directory are available for testing. Emergency guidance, translations and contact information are still undergoing verification and review. Do not rely on Scam Shield as your sole source of emergency assistance. Scam investigation, alerts and education features are under development.",
+    devNoticeText: "Local URL Analysis, Emergency Assistance and Trusted Directory are available for testing. Local URL analysis detects warning signs but cannot confirm that a website is safe. Emergency guidance, translations and contact information are still undergoing verification and review. Do not rely on Scam Shield as your sole source of emergency assistance. Other investigation tools, alerts and education features are under development.",
 
     featureUnavailable: "This feature is under development.",
 
@@ -73,7 +73,7 @@ const translations = {
     phoneDescription: "陌生或可疑來電",
     messageDescription: "簡訊、電郵或 WhatsApp",
 
-    comingSoon: "查證功能即將推出。",
+    comingSoon: "本機網址分析功能現已開放。其他查證功能仍在開發中。",
 
     emergencyTitle: "需要緊急協助？",
     emergencyText: "如果懷疑自己受騙，請立即採取行動。",
@@ -89,7 +89,7 @@ const translations = {
 
     devNoticeTitle: "⚠️ 開發預覽版 — v0.3.0-dev",
 
-    devNoticeText: "緊急求助及可信聯絡資訊功能現已開放測試。緊急指引、翻譯及聯絡資訊仍在核實與審查中。請勿將 Scam Shield 作為唯一的緊急求助資訊來源。詐騙查證、警示及防詐教育功能仍在開發中。",
+    devNoticeText: "本機網址分析、緊急求助及官方聯絡資訊功能現已開放測試。本機網址分析可偵測可疑跡象，但無法確認網站是否安全。緊急指引、翻譯及聯絡資訊仍在核實與審查中。請勿將 Scam Shield 作為唯一的緊急求助資訊來源。其他查證、警示及防詐教育功能仍在開發中。",
 
     featureUnavailable: "此功能仍在開發中。",
 
@@ -122,7 +122,7 @@ const translations = {
     phoneDescription: "陌生或可疑来电",
     messageDescription: "短信、电子邮件或 WhatsApp",
 
-    comingSoon: "核实功能即将推出。",
+    comingSoon: "本地网址分析功能现已开放。其他核查功能仍在开发中。",
 
     emergencyTitle: "需要紧急帮助？",
     emergencyText: "如果怀疑自己受骗，请立即采取行动。",
@@ -138,7 +138,7 @@ const translations = {
 
     devNoticeTitle: "⚠️ 开发预览版 — v0.3.0-dev",
 
-    devNoticeText: "紧急求助及可信联系信息功能现已开放测试。紧急指引、翻译及联系信息仍在核实与审查中。请勿将 Scam Shield 作为唯一的紧急求助信息来源。诈骗核查、警示及反诈教育功能仍在开发中。",
+    devNoticeText: "本地网址分析、紧急求助及官方联系信息功能现已开放测试。本地网址分析可检测可疑迹象，但无法确认网站是否安全。紧急指引、翻译及联系信息仍在核实与审查中。请勿将 Scam Shield 作为唯一的紧急求助信息来源。其他核查、警示及反诈教育功能仍在开发中。",
 
     featureUnavailable: "此功能仍在开发中。",
 
@@ -171,7 +171,7 @@ const translations = {
     phoneDescription: "Pemanggil tidak dikenali atau mencurigakan",
     messageDescription: "SMS, e-mel atau WhatsApp",
 
-    comingSoon: "Fungsi semakan akan datang.",
+    comingSoon: "Analisis pautan pada peranti kini tersedia. Fungsi semakan lain masih dalam pembangunan.",
 
     emergencyTitle: "Perlukan Bantuan Segera?",
     emergencyText: "Jika anda mengesyaki telah ditipu, bertindak segera.",
@@ -187,7 +187,7 @@ const translations = {
 
     devNoticeTitle: "⚠️ Pratonton Pembangunan — v0.3.0-dev",
 
-    devNoticeText: "Bantuan Kecemasan dan Direktori Dipercayai tersedia untuk ujian. Panduan kecemasan, terjemahan dan maklumat hubungan masih dalam proses pengesahan dan semakan. Jangan bergantung pada Scam Shield sebagai satu-satunya sumber bantuan kecemasan anda. Fungsi semakan penipuan, amaran dan pendidikan pencegahan penipuan masih dalam pembangunan.",
+    devNoticeText: "Analisis Pautan pada Peranti, Bantuan Kecemasan dan Direktori Rasmi tersedia untuk ujian. Analisis pautan dapat mengesan tanda mencurigakan tetapi tidak dapat mengesahkan bahawa sesuatu laman web selamat. Panduan kecemasan, terjemahan dan maklumat hubungan masih dalam proses pengesahan dan semakan. Jangan bergantung pada Scam Shield sebagai satu-satunya sumber bantuan kecemasan anda. Fungsi semakan lain, amaran dan pendidikan pencegahan penipuan masih dalam pembangunan.",
 
     featureUnavailable: "Fungsi ini masih dalam pembangunan.",
 
