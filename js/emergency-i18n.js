@@ -126,9 +126,12 @@ const emergencyTranslations = {
       "Unable to load emergency instructions for {country}. Use the basic protective actions below.",
 
     offline:
-      "Offline — detailed emergency data may be unavailable. Use the basic protective actions if needed.",
+      "Offline — your device reports that it is offline. Saved emergency guidance may still be available, but information may not be up to date.",
 
-    fallbackTitle:
+    connectionUnconfirmed:
+      "Connection unconfirmed — unable to confirm a connection to the Scam Shield server. Saved emergency guidance may still be available, but information may not be up to date.",
+    
+     fallbackTitle:
       "Basic protective actions",
 
     fallback1:
@@ -272,9 +275,12 @@ const emergencyTranslations = {
     loadError:
       "無法載入{country}的緊急指引。請參考下方的基本防護措施。",
 
-    offline:
-      "目前離線 — 詳細緊急資料可能無法使用。如有需要，請參考基本防護措施。",
+   offline:
+      "目前離線 — 您的裝置顯示為離線狀態。已儲存的緊急指引可能仍可使用，但資訊未必是最新的。",
 
+    connectionUnconfirmed:
+      "連線狀態未確認 — 無法確認與 Scam Shield 伺服器的連線。已儲存的緊急指引可能仍可使用，但資訊未必是最新的。",
+     
     fallbackTitle:
       "基本防護措施",
 
@@ -420,7 +426,10 @@ const emergencyTranslations = {
       "无法加载{country}的紧急指引。请参考下方的基本防护措施。",
 
     offline:
-      "当前离线 — 详细紧急数据可能无法使用。如有需要，请参考基本防护措施。",
+      "当前离线 — 您的设备显示为离线状态。已保存的紧急指引可能仍可使用，但信息未必是最新的。",
+
+    connectionUnconfirmed:
+      "连接状态未确认 — 无法确认与 Scam Shield 服务器的连接。已保存的紧急指引可能仍可使用，但信息未必是最新的。",
 
     fallbackTitle:
       "基本防护措施",
@@ -567,7 +576,10 @@ const emergencyTranslations = {
       "Panduan kecemasan untuk {country} tidak dapat dimuatkan. Gunakan langkah perlindungan asas di bawah.",
 
     offline:
-      "Luar talian — data kecemasan terperinci mungkin tidak tersedia. Gunakan langkah perlindungan asas jika perlu.",
+      "Luar talian — peranti anda melaporkan bahawa ia berada dalam keadaan luar talian. Panduan kecemasan yang disimpan mungkin masih tersedia, tetapi maklumat mungkin tidak terkini.",
+
+    connectionUnconfirmed:
+      "Sambungan belum disahkan — sambungan ke pelayan Scam Shield tidak dapat disahkan. Panduan kecemasan yang disimpan mungkin masih tersedia, tetapi maklumat mungkin tidak terkini.",
 
     fallbackTitle:
       "Langkah perlindungan asas",
