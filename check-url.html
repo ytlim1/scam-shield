@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="theme-color" content="#143d43">
+
+    <meta name="referrer" content="no-referrer">
+
+    <title>Check URL | Scam Shield</title>
+
+    <link rel="manifest" href="./manifest.json">
+
+    <link rel="apple-touch-icon"
+          href="./assets/icons/apple-touch-icon.png">
+
+    <link rel="stylesheet" href="./css/check-url.css">
+
+    <script defer src="./js/url-engine.js"></script>
+    <script defer src="./js/check-url-i18n.js"></script>
+    <script defer src="./js/check-url.js"></script>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <strong>SCAM SHIELD</strong>
+        <span>STOP · THINK · VERIFY</span>
+    </div>
+
+    <a class="home-link"
+       href="./"
+       data-i18n="home">Home</a>
+</header>
+
+<main class="page-container">
+
+    <section class="page-heading">
+
+        <h1 data-i18n="pageTitle">Check URL</h1>
+
+        <p data-i18n="intro">
+            Check a suspicious link before opening it.
+        </p>
+
+        <div class="language-setting">
+            <label for="urlLanguage"
+                   data-i18n="language">Language</label>
+
+            <select id="urlLanguage">
+                <option value="en">English</option>
+                <option value="zh-Hant">繁體中文</option>
+                <option value="zh-Hans">简体中文</option>
+                <option value="ms">Bahasa Melayu</option>
+            </select>
+        </div>
+
+    </section>
+
+    <section class="privacy-notice">
+        <strong data-i18n="privacyTitle">
+            🔒 Private local analysis
+        </strong>
+
+        <p data-i18n="privacyText">
+            Your URL is analysed on this device.
+            It is not opened or sent to an external service.
+        </p>
+    </section>
+
+    <section class="panel">
+
+        <form id="urlForm" autocomplete="off">
+
+            <label for="urlInput"
+                   data-i18n="inputLabel">
+                Suspicious URL
+            </label>
+
+            <textarea
+                id="urlInput"
+                rows="4"
+                maxlength="8192"
+                spellcheck="false"
+                autocapitalize="off"
+                autocorrect="off"
+                autocomplete="off"
+                inputmode="url"
+                placeholder="https://example.org"
+            ></textarea>
+
+            <p class="hint" data-i18n="inputHint">
+                Paste the link here. Do not open it.
+            </p>
+
+            <div class="button-row">
+
+                <button type="submit"
+                        id="analyzeButton"
+                        class="primary-button"
+                        disabled
+                        data-i18n="analyze">
+                    Analyze URL
+                </button>
+
+                <button type="button"
+                        id="clearButton"
+                        class="secondary-button"
+                        data-i18n="clear">
+                    Clear
+                </button>
+
+            </div>
+
+        </form>
+
+        <p id="engineStatus"
+           class="hint"
+           role="status"
+           data-i18n="engineLoading">
+            Loading analysis engine…
+        </p>
+
+        <noscript>
+            <p>
+                JavaScript is required for URL analysis.
+                Do not open suspicious links.
+            </p>
+        </noscript>
+
+    </section>
+
+    <section id="resultPanel"
+             class="panel"
+             aria-labelledby="resultHeading"
+             hidden>
+
+        <h2 id="resultHeading"
+            tabindex="-1"
+            data-i18n="resultTitle">
+            Analysis result
+        </h2>
+
+        <div id="classificationBox"
+             class="classification">
+
+            <strong id="classificationText"></strong>
+
+            <p id="classificationDescription"></p>
+
+        </div>
+
+        <div id="hostnameSection"
+             class="hostname-section"
+             hidden>
+
+            <span class="hint"
+                  data-i18n="hostname">
+                Destination hostname
+            </span>
+
+            <bdi id="resultHostname"
+                 class="hostname"
+                 dir="ltr"></bdi>
+
+            <p id="assumedScheme"
+               class="hint"
+               data-i18n="assumedHTTPS"
+               hidden>
+                HTTPS was assumed because no protocol
+                was supplied.
+            </p>
+
+        </div>
+
+        <section class="result-section">
+
+            <h3 data-i18n="findingsTitle">
+                Findings
+            </h3>
+
+            <ul id="findingsList"
+                class="findings-list"></ul>
+
+        </section>
+
+        <section class="result-section">
+
+            <h3 data-i18n="coverageTitle">
+                Analysis coverage
+            </h3>
+
+            <dl class="coverage-list">
+
+                <div>
+                    <dt data-i18n="localAnalysis">
+                        Local analysis
+                    </dt>
+                    <dd id="localCoverage"></dd>
+                </div>
+
+                <div>
+                    <dt data-i18n="onlineReputation">
+                        Online reputation
+                    </dt>
+                    <dd data-i18n="notChecked">
+                        Not checked
+                    </dd>
+                </div>
+
+                <div>
+                    <dt data-i18n="brandDatabase">
+                        Brand reference database
+                    </dt>
+                    <dd id="brandCoverage"></dd>
+                </div>
+
+            </dl>
+
+        </section>
+
+        <section class="result-section">
+
+            <h3 data-i18n="recommendationTitle">
+                Recommended action
+            </h3>
+
+            <p id="recommendationText"></p>
+
+        </section>
+
+    </section>
+
+    <section class="panel assistance-panel">
+
+        <h2 data-i18n="nextSteps">
+            Need further assistance?
+        </h2>
+
+        <a href="./directory.html"
+           class="assistance-link">
+
+            <strong data-i18n="directoryTitle">
+                Trusted Directory
+            </strong>
+
+            <span data-i18n="directoryText">
+                Find contact information for
+                independent verification.
+            </span>
+
+        </a>
+
+        <a href="./emergency.html"
+           class="assistance-link emergency-link">
+
+            <strong data-i18n="emergencyTitle">
+                Already clicked the link?
+            </strong>
+
+            <span data-i18n="emergencyText">
+                Get Emergency Assistance.
+            </span>
+
+        </a>
+
+    </section>
+
+    <section class="limitations">
+
+        <h3 data-i18n="limitationsTitle">
+            Important limitations
+        </h3>
+
+        <p data-i18n="limitationsText">
+            Local analysis cannot establish that a website
+            is safe. It does not inspect website content,
+            follow redirects or check live threat databases.
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+    <strong>SCAM SHIELD</strong>
+    <span>STOP · THINK · VERIFY</span>
+    <span id="engineVersion"></span>
+    <span data-i18n="preview">Development preview</span>
+</footer>
+
+</body>
+</html>
