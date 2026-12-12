@@ -513,3 +513,34 @@
   line-height: 1.5;
   color: #475569;
 }
+
+/* ==========================================
+   Emergency connectivity warning
+   Step 44F-UI-02
+   ========================================== */
+
+#connectionStatus {
+  box-sizing: border-box;
+  margin: 12px 0;
+  padding: 12px 14px;
+  background: #fff7e6;
+  border: 1px solid #e6cf9e;
+  border-left: 5px solid #a05a00;
+  border-radius: 8px;
+  color: #634600;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+#connectionStatus:empty {
+  display: none;
+}
+
+@media (max-width: 650px) {
+  #connectionStatus {
+    padding: 12px;
+    font-size: 14px;
+  }
+}
