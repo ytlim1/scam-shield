@@ -1,4 +1,5 @@
-const CACHE_NAME = "scam-shield-v0.3.0-dev.4";
+
+const CACHE_NAME = "scam-shield-v0.3.0-dev.5";
 
 const APP_FILES = [
   "./",
@@ -13,7 +14,16 @@ const APP_FILES = [
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",
   "./assets/icons/apple-touch-icon.png",
-  "./assets/icons/icon-maskable.png"
+  "./assets/icons/icon-maskable.png",
+
+  // Emergency Assistance — Step 44C
+  "./emergency.html",
+  "./css/emergency.css",
+  "./js/emergency-i18n.js",
+  "./js/emergency-content.js",
+  "./js/emergency.js",
+  "./data/emergency/au.json",
+  "./data/emergency/my.json"
 ];
 
 const APP_URLS = APP_FILES.map(
