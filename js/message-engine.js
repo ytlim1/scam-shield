@@ -1,7 +1,9 @@
 /* ==========================================
    SCAM SHIELD
    Local Message Analysis Engine
-   Version: 1.0.0-dev.1
+   Version: 1.0.0-dev.2
+
+   Integrated local URL analysis
 
    No network requests
    No external API
@@ -12,8 +14,9 @@
 
   "use strict";
 
-  const VERSION = "1.0.0-dev.1";
+  const VERSION = "1.0.0-dev.2";
   const MAX_LENGTH = 30000;
+  const MAX_URLS = 20;
 
   const severityWeight = {
     low: 1,
@@ -33,7 +36,7 @@
       .toLowerCase()
       .replace(/[\u200B-\u200D\uFEFF]/g, "")
       .replace(/[\u2018\u2019]/g, "'")
-      .replace(/\s+/g, " ")
+      .replace(/[^\S\r\n]+/g, " ")
       .trim();
 
   }
@@ -50,15 +53,21 @@
     phrases
   ) {
 
+    // Only suppress a matching request when
+    // protective wording directly precedes
+    // or overlaps that request.
+
     const before = text.slice(
       Math.max(0, position - 60),
       position
     );
 
     const clause = before
-      .split(/[.!?;。！？；\n]/)
+      .split(/[.!?;,:。！？；，：\r\n]/)
       .pop()
-      .split(/\b(?:but|however|tetapi)\b|但是|不過|不过/)
+      .split(
+        /\b(?:but|however|tetapi)\b|但是|不過|不过/
+      )
       .pop();
 
     const context = clause + pattern;
@@ -66,20 +75,16 @@
     return phrases.some(phrase => {
 
       const p = normalise(phrase);
-
-      if (context.startsWith(p)) {
-
-        const remainder = context.slice(p.length);
-
-        return remainder.length <= 45;
-
-      }
-
       const index = context.lastIndexOf(p);
 
-      return index >= 0 &&
-        index <= clause.length &&
-        context.length - index - p.length <= 45;
+      if (index < 0 || index > clause.length) {
+        return false;
+      }
+
+      const end = index + p.length;
+
+      return end >= clause.trimEnd().length &&
+        context.length - end <= 45;
 
     });
 
@@ -90,9 +95,14 @@
      FIND RULE MATCHES
      ========================================== */
 
-  function findMatches(text, rule, protectivePhrases) {
+  function findMatches(
+    text,
+    rule,
+    protectivePhrases
+  ) {
 
     const languages = new Set();
+
     let matched = false;
 
     for (const [language, patterns] of
@@ -102,11 +112,14 @@
 
         const pattern = normalise(rawPattern);
 
+        if (!pattern) continue;
+
         let start = 0;
 
         while (start < text.length) {
 
-          const position = text.indexOf(pattern, start);
+          const position =
+            text.indexOf(pattern, start);
 
           if (position === -1) break;
 
@@ -148,8 +161,10 @@
   /* ==========================================
      EXTRACT VISIBLE URLS
 
-     Extracts text only.
-     Never opens or visits a URL.
+     Original URLs are used temporarily for
+     local analysis only.
+
+     They are not included in the final result.
      ========================================== */
 
   function extractURLs(message) {
@@ -159,15 +174,233 @@
 
     const matches = message.match(pattern) || [];
 
-    const cleaned = matches.map(url =>
-      url.replace(/[.,;!?]+$/g, "")
+    const cleaned = matches.map(url => {
+
+      let value = url.replace(/[.,;!?]+$/g, "");
+
+      // Remove unmatched closing brackets.
+
+      for (const [open, close] of [
+        ["(", ")"],
+        ["[", "]"],
+        ["{", "}"]
+      ]) {
+
+        while (value.endsWith(close)) {
+
+          const opens =
+            value.split(open).length - 1;
+
+          const closes =
+            value.split(close).length - 1;
+
+          if (closes <= opens) break;
+
+          value = value.slice(0, -1);
+
+        }
+
+      }
+
+      return value;
+
+    });
+
+    const unique = Array.from(
+      new Set(cleaned.filter(Boolean))
     );
 
-    const unique = Array.from(new Set(cleaned));
+    return {
+
+      urls: unique.slice(0, MAX_URLS),
+
+      total: unique.length,
+
+      truncated: unique.length > MAX_URLS
+
+    };
+
+  }
+
+
+  /* ==========================================
+     LOCAL URL ANALYSIS
+     ========================================== */
+
+  function analyseURLs(extracted) {
+
+    const engine = global.ScamShieldURL;
+
+    const results = [];
+
+    let checkedCount = 0;
+    let failedCount = 0;
+
+    const available = Boolean(
+      engine &&
+      typeof engine.analyze === "function"
+    );
+
+    for (let i = 0; i < extracted.urls.length; i++) {
+
+      if (!available) {
+
+        failedCount++;
+
+        results.push({
+          index: i + 1,
+          valid: false,
+          classification: "inconclusive",
+          reason: "url_engine_unavailable",
+          hostname: null,
+          findings: []
+        });
+
+        continue;
+
+      }
+
+      try {
+
+        const result =
+          engine.analyze(extracted.urls[i]);
+
+        if (
+          !result ||
+          !result.valid ||
+          ![
+            "suspicious_indicators",
+            "caution",
+            "no_local_indicators"
+          ].includes(result.classification)
+        ) {
+
+          failedCount++;
+
+          results.push({
+
+            index: i + 1,
+
+            valid: false,
+
+            classification: "inconclusive",
+
+            reason: "invalid_or_unsupported_url",
+
+            hostname: null,
+
+            findings: []
+
+          });
+
+          continue;
+
+        }
+
+        checkedCount++;
+
+        const classification =
+          result.classification ===
+            "suspicious_indicators"
+            ? "suspicious"
+            : result.classification;
+
+        results.push({
+
+          index: i + 1,
+
+          valid: true,
+
+          classification,
+
+          hostname: result.hostname,
+
+          protocol: result.protocol,
+
+          assumedHTTPS:
+            result.assumedHTTPS === true,
+
+          brandCheckPerformed:
+            result.brandCheckPerformed === true,
+
+          findings: Array.isArray(result.findings)
+            ? result.findings.map(finding => ({
+                id: finding.id,
+                severity: finding.severity
+              }))
+            : []
+
+        });
+
+      } catch (error) {
+
+        failedCount++;
+
+        results.push({
+
+          index: i + 1,
+
+          valid: false,
+
+          classification: "inconclusive",
+
+          reason: "url_analysis_failed",
+
+          hostname: null,
+
+          findings: []
+
+        });
+
+      }
+
+    }
+
+    let status;
+
+    if (extracted.total === 0) {
+
+      status = "no_visible_urls";
+
+    } else if (!available) {
+
+      status = "unavailable";
+
+    } else if (
+      failedCount > 0 ||
+      extracted.truncated
+    ) {
+
+      status = "incomplete";
+
+    } else {
+
+      status = "completed";
+
+    }
 
     return {
-      urls: unique.slice(0, 20),
-      truncated: unique.length > 20
+
+      engineVersion:
+        available ? engine.version : null,
+
+      available,
+
+      status,
+
+      detectedCount: extracted.total,
+
+      checkedCount,
+
+      failedCount,
+
+      uncheckedCount:
+        extracted.total - checkedCount,
+
+      truncated: extracted.truncated,
+
+      results
+
     };
 
   }
@@ -188,9 +421,11 @@
     function add(id, category) {
 
       combinations.push({
+
         id,
         category,
         severity: "high"
+
       });
 
     }
@@ -243,12 +478,57 @@
 
 
   /* ==========================================
+     M12 — URL FINDINGS
+     ========================================== */
+
+  function createURLFinding(urlAnalysis) {
+
+    const suspiciousCount =
+      urlAnalysis.results.filter(
+        result =>
+          result.classification === "suspicious"
+      ).length;
+
+    const cautionCount =
+      urlAnalysis.results.filter(
+        result =>
+          result.classification === "caution"
+      ).length;
+
+    if (suspiciousCount === 0 &&
+        cautionCount === 0) {
+
+      return null;
+
+    }
+
+    return {
+
+      id: "M12",
+
+      category: "suspicious_links",
+
+      severity:
+        suspiciousCount > 0 ? "high" : "low",
+
+      suspiciousCount,
+
+      cautionCount
+
+    };
+
+  }
+
+
+  /* ==========================================
      CLASSIFICATION
      ========================================== */
 
   function classify(findings) {
 
-    if (findings.some(f => f.severity === "high")) {
+    if (findings.some(
+      f => f.severity === "high"
+    )) {
 
       return "suspicious";
 
@@ -275,14 +555,43 @@
   }
 
 
+  function combinedClassification(
+    findings,
+    urlAnalysis
+  ) {
+
+    const classification = classify(findings);
+
+    // Never downgrade an existing warning.
+
+    if (
+      classification === "suspicious" ||
+      classification === "caution"
+    ) {
+
+      return classification;
+
+    }
+
+    if (
+      urlAnalysis.status === "unavailable" ||
+      urlAnalysis.status === "incomplete"
+    ) {
+
+      return "inconclusive";
+
+    }
+
+    return classification;
+
+  }
+
+
   /* ==========================================
      PROTECTIVE ADVICE
-
-     Returns language-independent advice IDs.
-     The future interface will translate them.
      ========================================== */
 
-  function generateAdvice(findings, urlCount) {
+  function generateAdvice(findings, urlAnalysis) {
 
     const ids = new Set(
       findings.map(finding => finding.id)
@@ -292,48 +601,73 @@
 
     advice.add("pause_and_verify");
 
-    if (urlCount > 0) {
+    if (urlAnalysis.detectedCount > 0) {
 
-      advice.add("do_not_open_unverified_links");
+      advice.add(
+        "do_not_open_unverified_links"
+      );
 
     }
 
     if (ids.has("M04") || ids.has("M05")) {
 
-      advice.add("do_not_share_sensitive_information");
+      advice.add(
+        "do_not_share_sensitive_information"
+      );
 
     }
 
-    if (ids.has("M06") ||
-        ids.has("M07") ||
-        ids.has("M08") ||
-        ids.has("M09")) {
+    if (
+      ids.has("M06") ||
+      ids.has("M07") ||
+      ids.has("M08") ||
+      ids.has("M09")
+    ) {
 
-      advice.add("do_not_make_unverified_payments");
+      advice.add(
+        "do_not_make_unverified_payments"
+      );
 
     }
 
     if (ids.has("M10")) {
 
-      advice.add("do_not_grant_remote_access");
+      advice.add(
+        "do_not_grant_remote_access"
+      );
 
     }
 
     if (ids.has("M13")) {
 
-      advice.add("contact_family_using_known_number");
+      advice.add(
+        "contact_family_using_known_number"
+      );
 
     }
 
     if (ids.has("M03") || ids.has("M02")) {
 
-      advice.add("contact_organisation_independently");
+      advice.add(
+        "contact_organisation_independently"
+      );
 
     }
 
     if (ids.has("M11")) {
 
-      advice.add("seek_help_from_trusted_person");
+      advice.add(
+        "seek_help_from_trusted_person"
+      );
+
+    }
+
+    if (
+      urlAnalysis.status === "unavailable" ||
+      urlAnalysis.status === "incomplete"
+    ) {
+
+      advice.add("some_links_not_checked");
 
     }
 
@@ -351,17 +685,34 @@
   function inconclusive(reason) {
 
     return {
+
       engineVersion: VERSION,
+
       valid: false,
+
       classification: "inconclusive",
+
       reason,
+
       findingCount: 0,
+
       findings: [],
-      urls: [],
+
+      urlCount: 0,
+
       urlAnalysisPerformed: false,
+
+      urlAnalysis: null,
+
       senderVerified: false,
+
       onlineReputation: "not_checked",
-      advice: ["pause_and_verify"]
+
+      advice: [
+        "pause_and_verify",
+        "no_safety_guarantee"
+      ]
+
     };
 
   }
@@ -396,8 +747,10 @@
     const dictionary =
       global.ScamShieldMessageRules;
 
-    if (!dictionary ||
-        !Array.isArray(dictionary.rules)) {
+    if (
+      !dictionary ||
+      !Array.isArray(dictionary.rules)
+    ) {
 
       return inconclusive("rules_unavailable");
 
@@ -429,10 +782,25 @@
 
     const combinations = applyCombinations(
       findings,
-      extracted.urls.length
+      extracted.total
     );
 
     findings.push(...combinations);
+
+    const messageClassification =
+      classify(findings);
+
+    const urlAnalysis =
+      analyseURLs(extracted);
+
+    const urlFinding =
+      createURLFinding(urlAnalysis);
+
+    if (urlFinding) {
+
+      findings.push(urlFinding);
+
+    }
 
     findings.sort((a, b) =>
       severityWeight[b.severity] -
@@ -447,27 +815,36 @@
 
       valid: true,
 
-      classification: classify(findings),
+      classification: combinedClassification(
+        findings,
+        urlAnalysis
+      ),
+
+      messageClassification,
 
       findingCount: findings.length,
 
       findings,
 
-      urls: extracted.urls,
+      urlCount: extracted.total,
 
-      urlCount: extracted.urls.length,
+      urlExtractionTruncated:
+        extracted.truncated,
 
-      urlExtractionTruncated: extracted.truncated,
+      urlAnalysisPerformed:
+        urlAnalysis.checkedCount > 0,
 
-      urlAnalysisPerformed: false,
+      urlAnalysis,
 
       senderVerified: false,
+
+      hiddenLinksChecked: false,
 
       onlineReputation: "not_checked",
 
       advice: generateAdvice(
         findings,
-        extracted.urls.length
+        urlAnalysis
       )
 
     };
@@ -479,14 +856,16 @@
      PUBLIC MODULE
      ========================================== */
 
-  global.ScamShieldMessageEngine = {
+  global.ScamShieldMessageEngine = Object.freeze({
 
     version: VERSION,
 
     maxLength: MAX_LENGTH,
 
+    maxURLs: MAX_URLS,
+
     analyse
 
-  };
+  });
 
 })(globalThis);
