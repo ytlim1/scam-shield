@@ -1,8 +1,8 @@
 /* ==========================================
    SCAM SHIELD
    Unified Investigation Engine
-   Version: 1.0.0-dev.1
-
+   Version: 1.0.0-dev.2
+      
    Automatic input classification
    Local URL and message analysis
 
@@ -15,7 +15,7 @@
 
   "use strict";
 
-  const VERSION = "1.0.0-dev.1";
+  const VERSION = "1.0.0-dev.2";
   const MAX_LENGTH = 30000;
 
 
@@ -33,6 +33,12 @@
 
     if (!text) {
       return "empty";
+    }
+
+    // Route incomplete WWW addresses to URL validation.
+
+    if (/^www\.$/i.test(text)) {
+      return "url";
     }
 
     // A message containing whitespace is
