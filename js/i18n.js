@@ -24,7 +24,7 @@ const translations = {
     phoneDescription: "Unknown or suspicious caller",
     messageDescription: "SMS, email or WhatsApp",
 
-    comingSoon: "Local URL analysis is available. Other investigation tools are still under development.",
+    comingSoon: "Local message and website link analysis is available. Other investigation tools are still under development.",
 
     emergencyTitle: "Need Help Now?",
     emergencyText: "If you think you've been scammed, act quickly.",
@@ -40,8 +40,7 @@ const translations = {
 
     devNoticeTitle: "⚠️ Development Preview — v0.3.0-dev",
 
-    devNoticeText: "Local URL Analysis, Emergency Assistance and Trusted Directory are available for testing. Local URL analysis detects warning signs but cannot confirm that a website is safe. Emergency guidance, translations and contact information are still undergoing verification and review. Do not rely on Scam Shield as your sole source of emergency assistance. Other investigation tools, alerts and education features are under development.",
-
+    devNoticeText: "Local message and URL analysis, Emergency Assistance and Trusted Directory are available for testing. Local analysis detects common warning signs but cannot confirm that a message or website is safe. Emergency guidance, translations and contact information are still undergoing verification and review. Do not rely on Scam Shield as your sole source of emergency assistance. Other investigation tools, alerts and education features are under development.",
     featureUnavailable: "This feature is under development.",
 
     emergencyUnavailable: "If you cannot access Emergency Assistance and have transferred money to a suspected scammer, contact your bank immediately using independently verified official contact details.",
@@ -73,7 +72,7 @@ const translations = {
     phoneDescription: "陌生或可疑來電",
     messageDescription: "簡訊、電郵或 WhatsApp",
 
-    comingSoon: "本機網址分析功能現已開放。其他查證功能仍在開發中。",
+    comingSoon: "本機訊息及網站連結分析功能已可使用。其他調查工具仍在開發中。",
 
     emergencyTitle: "需要緊急協助？",
     emergencyText: "如果懷疑自己受騙，請立即採取行動。",
@@ -89,8 +88,7 @@ const translations = {
 
     devNoticeTitle: "⚠️ 開發預覽版 — v0.3.0-dev",
 
-    devNoticeText: "本機網址分析、緊急求助及官方聯絡資訊功能現已開放測試。本機網址分析可偵測可疑跡象，但無法確認網站是否安全。緊急指引、翻譯及聯絡資訊仍在核實與審查中。請勿將 Scam Shield 作為唯一的緊急求助資訊來源。其他查證、警示及防詐教育功能仍在開發中。",
-
+    devNoticeText: "本機訊息及網址分析、緊急求助及可信聯絡名錄已可供測試。本機分析可偵測常見警訊，但無法確認訊息或網站是否安全。緊急指引、翻譯及聯絡資料仍在核實及審查中。請勿將 Scam Shield 作為唯一的緊急求助來源。其他調查工具、警報及教育功能仍在開發中。",
     featureUnavailable: "此功能仍在開發中。",
 
     emergencyUnavailable: "如果您無法使用緊急求助功能，且已向疑似詐騙者轉帳，請立即透過自行核實的官方聯絡方式聯絡您的銀行。",
@@ -122,7 +120,7 @@ const translations = {
     phoneDescription: "陌生或可疑来电",
     messageDescription: "短信、电子邮件或 WhatsApp",
 
-    comingSoon: "本地网址分析功能现已开放。其他核查功能仍在开发中。",
+    comingSoon: "本地消息及网站链接分析功能已可使用。其他调查工具仍在开发中。",
 
     emergencyTitle: "需要紧急帮助？",
     emergencyText: "如果怀疑自己受骗，请立即采取行动。",
@@ -138,8 +136,7 @@ const translations = {
 
     devNoticeTitle: "⚠️ 开发预览版 — v0.3.0-dev",
 
-    devNoticeText: "本地网址分析、紧急求助及官方联系信息功能现已开放测试。本地网址分析可检测可疑迹象，但无法确认网站是否安全。紧急指引、翻译及联系信息仍在核实与审查中。请勿将 Scam Shield 作为唯一的紧急求助信息来源。其他核查、警示及反诈教育功能仍在开发中。",
-
+    devNoticeText: "本地消息及网址分析、紧急求助及可信联系名录已可供测试。本地分析可以检测常见警示，但无法确认消息或网站是否安全。紧急指引、翻译及联系资料仍在核实和审查中。请勿将 Scam Shield 作为唯一的紧急求助来源。其他调查工具、警报及教育功能仍在开发中。",
     featureUnavailable: "此功能仍在开发中。",
 
     emergencyUnavailable: "如果您无法使用紧急求助功能，且已向疑似诈骗者转账，请立即通过自行核实的官方联系方式联系您的银行。",
@@ -171,8 +168,8 @@ const translations = {
     phoneDescription: "Pemanggil tidak dikenali atau mencurigakan",
     messageDescription: "SMS, e-mel atau WhatsApp",
 
-    comingSoon: "Analisis pautan pada peranti kini tersedia. Fungsi semakan lain masih dalam pembangunan.",
-
+    comingSoon: "Analisis mesej dan pautan laman web pada peranti kini tersedia. Alat penyiasatan lain masih dalam pembangunan.",
+     
     emergencyTitle: "Perlukan Bantuan Segera?",
     emergencyText: "Jika anda mengesyaki telah ditipu, bertindak segera.",
     emergencyButton: "Bantuan Kecemasan",
@@ -187,8 +184,7 @@ const translations = {
 
     devNoticeTitle: "⚠️ Pratonton Pembangunan — v0.3.0-dev",
 
-    devNoticeText: "Analisis Pautan pada Peranti, Bantuan Kecemasan dan Direktori Rasmi tersedia untuk ujian. Analisis pautan dapat mengesan tanda mencurigakan tetapi tidak dapat mengesahkan bahawa sesuatu laman web selamat. Panduan kecemasan, terjemahan dan maklumat hubungan masih dalam proses pengesahan dan semakan. Jangan bergantung pada Scam Shield sebagai satu-satunya sumber bantuan kecemasan anda. Fungsi semakan lain, amaran dan pendidikan pencegahan penipuan masih dalam pembangunan.",
-
+    devNoticeText: "Analisis mesej dan URL pada peranti, Bantuan Kecemasan dan Direktori Dipercayai tersedia untuk ujian. Analisis pada peranti mengesan tanda amaran yang lazim tetapi tidak dapat mengesahkan bahawa mesej atau laman web itu selamat. Panduan kecemasan, terjemahan dan maklumat hubungan masih dalam proses pengesahan dan semakan. Jangan bergantung pada Scam Shield sebagai satu-satunya sumber bantuan kecemasan. Alat penyiasatan lain, amaran dan ciri pendidikan masih dalam pembangunan.",
     featureUnavailable: "Fungsi ini masih dalam pembangunan.",
 
     emergencyUnavailable: "Jika anda tidak dapat mengakses Bantuan Kecemasan dan telah memindahkan wang kepada individu yang disyaki penipu, hubungi bank anda dengan segera melalui saluran rasmi yang telah anda sahkan sendiri.",
