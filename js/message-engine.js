@@ -1,7 +1,7 @@
 /* ==========================================
    SCAM SHIELD
    Local Message Analysis Engine
-   Version: 1.0.0-dev.4
+   Version: 1.0.0-dev.5
 
    Integrated local URL analysis
 
@@ -14,7 +14,7 @@
 
   "use strict";
 
-  const VERSION = "1.0.0-dev.4";
+  const VERSION = "1.0.0-dev.5";
   const MAX_LENGTH = 30000;
   const MAX_URLS = 20;
 
@@ -161,14 +161,16 @@
 
   function extractURLs(message) {
 
-    const pattern = 
-     /(?:https?:\/\/|www\.)[^\s<>"'，。！？；、]*/giu;
+    // Explicit addresses take precedence over bare domains.
+    // Consume email addresses without treating their domains as links.
+    const pattern = /(?:https?:\/\/|www\.)[^\s<>"'，。！？；、]*|[\p{L}\p{N}._%+\-]+@(?:[\p{L}\p{N}-]+\.)+[\p{L}\p{N}-]+|(?<![\p{L}\p{N}_.@%+\-])(?:[\p{L}\p{N}-]+\.)+(?:xn--[a-z0-9-]+|[\p{L}]{2,63})(?![\p{L}\p{N}_@\-])(?::\d+)?(?:[/?#][^\s<>"'，。！？；、]*)?/giu;
 
-    const matches = message.match(pattern) || [];
+    const matches = Array.from(message.matchAll(pattern), match => match[0])
+      .filter(value => /^https?:\/\//i.test(value) || !/^[^/?#]*@/.test(value));
 
     const cleaned = matches.map(url => {
 
-      let value = url.replace(/[.,;!?]+$/g, "");
+      let value = /^www\.$/i.test(url) ? url : url.replace(/[.,;!?]+$/g, "");
 
       // Remove unmatched closing brackets.
 
@@ -198,6 +200,21 @@
 
     });
 
+    const unique = Array.from(
+      new Set(cleaned.filter(Boolean))
+    );
+
+    return {
+
+      urls: unique.slice(0, MAX_URLS),
+
+      total: unique.length,
+
+      truncated: unique.length > MAX_URLS
+
+    };
+
+  }
     const unique = Array.from(
       new Set(cleaned.filter(Boolean))
     );
