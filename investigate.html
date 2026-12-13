@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="referrer" content="no-referrer">
+
+    <meta name="theme-color" content="#ffffff">
+
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self';
+                   script-src 'self';
+                   style-src 'self';
+                   img-src 'self' data:;
+                   connect-src 'none';
+                   object-src 'none';
+                   base-uri 'none';
+                   form-action 'none';">
+
+    <title>Is This a Scam? — Scam Shield</title>
+
+    <link rel="manifest" href="./manifest.json">
+
+    <link rel="stylesheet"
+          href="./css/investigate.css">
+
+    <script defer src="./js/url-engine.js"></script>
+
+    <script defer src="./js/message-rules.js"></script>
+
+    <script defer src="./js/message-engine.js"></script>
+
+    <script defer src="./js/investigation-engine.js"></script>
+
+    <script defer src="./js/investigate-i18n.js"></script>
+
+    <script defer src="./js/investigate.js"></script>
+
+</head>
+
+
+<body>
+
+    <!-- ======================================
+         HEADER
+         ====================================== -->
+
+    <header class="app-header">
+
+        <div class="brand">
+
+            <span class="brand-name">
+                🛡️ SCAM SHIELD
+            </span>
+
+            <span class="brand-tagline"
+                  data-i18n="tagline">
+                STOP · THINK · VERIFY
+            </span>
+
+        </div>
+
+        <a href="./"
+           class="home-link"
+           data-i18n="home">
+            Home
+        </a>
+
+    </header>
+
+
+    <main class="main-container">
+
+        <!-- ==================================
+             LANGUAGE SELECTION
+             ================================== -->
+
+        <div class="language-bar">
+
+            <label for="investigateLanguage"
+                   data-i18n="language">
+                Language
+            </label>
+
+            <select id="investigateLanguage"
+                    disabled>
+
+                <option value="en">
+                    English
+                </option>
+
+                <option value="zh-Hant">
+                    繁體中文
+                </option>
+
+                <option value="zh-Hans">
+                    简体中文
+                </option>
+
+                <option value="ms">
+                    Bahasa Melayu
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- ==================================
+             INTRODUCTION
+             ================================== -->
+
+        <section class="intro-section">
+
+            <h1 data-i18n="pageTitle">
+                🔍 Is This a Scam?
+            </h1>
+
+            <p data-i18n="introText">
+                Received a suspicious message,
+                email or website link?
+            </p>
+
+            <p data-i18n="introInstruction">
+                Copy and paste it below.
+            </p>
+
+        </section>
+
+
+        <!-- ==================================
+             DEVELOPMENT NOTICE
+             ================================== -->
+
+        <aside class="development-notice"
+               data-i18n="developmentNotice">
+
+            Development preview.
+            Scam Shield detects common warning
+            signs but cannot confirm that a
+            message or website is safe.
+
+        </aside>
+
+
+        <!-- ==================================
+             INPUT SECTION
+             ================================== -->
+
+        <section class="input-section">
+
+            <form id="investigationForm"
+                  autocomplete="off">
+
+                <label for="investigationInput"
+                       class="input-label"
+                       data-i18n="inputLabel">
+
+                    Message or website link
+
+                </label>
+
+                <textarea
+                    id="investigationInput"
+                    rows="6"
+                    autocomplete="off"
+                    autocapitalize="off"
+                    autocorrect="off"
+                    spellcheck="false"
+                    aria-describedby="inputHelp privacyNotice"
+                    data-i18n-placeholder="inputPlaceholder"
+                    placeholder="Paste your message or link here..."></textarea>
+
+                <p id="inputHelp"
+                   class="input-help"
+                   data-i18n="inputHelp">
+
+                    You can also type or paste
+                    directly into the box.
+
+                </p>
+
+
+                <div class="action-buttons">
+
+                    <button
+                        type="button"
+                        id="pasteButton"
+                        class="button button-secondary"
+                        data-i18n="paste"
+                        disabled>
+
+                        📋 Paste
+
+                    </button>
+
+                    <button
+                        type="submit"
+                        id="checkButton"
+                        class="button button-primary"
+                        data-i18n="checkNow"
+                        disabled>
+
+                        CHECK NOW
+
+                    </button>
+
+                    <button
+                        type="button"
+                        id="clearButton"
+                        class="button button-clear"
+                        data-i18n="clear"
+                        disabled>
+
+                        Clear
+
+                    </button>
+
+                </div>
+
+            </form>
+
+
+            <p id="engineStatus"
+               class="engine-status"
+               role="status"
+               aria-live="polite"
+               data-i18n="engineUnavailable">
+
+                Analysis is not ready.
+                Please wait or reload this page.
+
+            </p>
+
+
+            <p id="inputStatus"
+               class="input-status"
+               role="status"
+               aria-live="polite"
+               hidden>
+            </p>
+
+
+            <p id="privacyNotice"
+               class="privacy-notice"
+               data-i18n="privacyNotice">
+
+                🔒 Scam Shield performs local
+                analysis without sending your
+                message to an external service.
+
+            </p>
+
+        </section>
+
+
+        <!-- ==================================
+             ANALYSIS RESULTS
+             ================================== -->
+
+        <section id="resultPanel"
+                 class="result-panel"
+                 aria-labelledby="resultHeading"
+                 hidden>
+
+            <h2 id="resultHeading"
+                tabindex="-1"
+                data-i18n="resultHeading">
+
+                Your result
+
+            </h2>
+
+
+            <div id="classificationBox"
+                 class="classification-box"
+                 role="status">
+
+                <h3 id="classificationTitle"></h3>
+
+                <p id="classificationDescription"></p>
+
+            </div>
+
+
+            <!-- Protective advice -->
+
+            <section class="advice-section">
+
+                <h3 data-i18n="whatToDo">
+                    What should I do?
+                </h3>
+
+                <ul id="adviceList"
+                    class="advice-list">
+                </ul>
+
+            </section>
+
+
+            <!-- Analysis limitations -->
+
+            <div class="limitations-notice"
+                 data-i18n="resultLimitation">
+
+                No local check can guarantee
+                that a message or website is safe.
+                Always verify important requests
+                independently.
+
+            </div>
+
+
+            <!-- Official contacts -->
+
+            <a href="./directory.html"
+               class="button button-directory"
+               data-i18n="officialContacts">
+
+                📖 Find Official Contacts
+
+            </a>
+
+
+            <!-- Technical details -->
+
+            <details id="analysisDetails"
+                     class="analysis-details">
+
+                <summary data-i18n="showDetails">
+
+                    Show Analysis Details
+
+                </summary>
+
+
+                <section class="detail-section">
+
+                    <h3 data-i18n="analysisType">
+                        Analysis type
+                    </h3>
+
+                    <p id="analysisTypeValue"></p>
+
+                </section>
+
+
+                <section class="detail-section">
+
+                    <h3 data-i18n="warningSigns">
+                        Warning signs
+                    </h3>
+
+                    <ul id="findingsList"></ul>
+
+                    <p id="noFindings"
+                       data-i18n="noFindings"
+                       hidden>
+
+                        No obvious local warning
+                        signs were detected.
+
+                    </p>
+
+                </section>
+
+
+                <section id="urlDetailsSection"
+                         class="detail-section"
+                         hidden>
+
+                    <h3 data-i18n="websiteAnalysis">
+                        Website link analysis
+                    </h3>
+
+                    <p id="urlCoverage"></p>
+
+                    <ul id="urlResultsList"></ul>
+
+                </section>
+
+
+                <section class="detail-section">
+
+                    <h3 data-i18n="analysisCoverage">
+                        What was checked?
+                    </h3>
+
+                    <dl class="coverage-list">
+
+                        <dt data-i18n="localAnalysis">
+                            Local analysis
+                        </dt>
+
+                        <dd id="localAnalysisStatus">
+                        </dd>
+
+
+                        <dt data-i18n="senderIdentity">
+                            Sender identity
+                        </dt>
+
+                        <dd data-i18n="notVerified">
+                            Not verified
+                        </dd>
+
+
+                        <dt data-i18n="hiddenLinks">
+                            Hidden link destinations
+                        </dt>
+
+                        <dd data-i18n="notChecked">
+                            Not checked
+                        </dd>
+
+
+                        <dt data-i18n="onlineReputation">
+                            Online reputation
+                        </dt>
+
+                        <dd data-i18n="notChecked">
+                            Not checked
+                        </dd>
+
+                    </dl>
+
+                </section>
+
+
+                <p class="detail-limitation"
+                   data-i18n="technicalLimitation">
+
+                    Local analysis cannot verify
+                    the sender, website content,
+                    redirects or hidden hyperlink
+                    destinations.
+
+                </p>
+
+            </details>
+
+        </section>
+
+
+        <!-- ==================================
+             EMERGENCY ASSISTANCE
+
+             Always available, even if the
+             analysis scripts fail to load.
+             ================================== -->
+
+        <section class="emergency-section">
+
+            <h2 data-i18n="alreadyScammed">
+
+                Already responded or sent money?
+
+            </h2>
+
+            <p data-i18n="emergencyDescription">
+
+                If you have shared personal
+                information, transferred money
+                or given someone access to your
+                device, take protective action now.
+
+            </p>
+
+            <a href="./emergency.html"
+               class="button button-emergency"
+               data-i18n="emergencyHelp">
+
+                🆘 Get Emergency Help
+
+            </a>
+
+        </section>
+
+
+        <!-- ==================================
+             JAVASCRIPT FALLBACK
+             ================================== -->
+
+        <noscript>
+
+            <div class="fallback-notice">
+
+                <h2>Analysis unavailable</h2>
+
+                <p>
+                    JavaScript is required for
+                    local scam analysis.
+                </p>
+
+                <p>
+                    Do not open suspicious links,
+                    transfer money or disclose
+                    passwords and security codes.
+                </p>
+
+                <p>
+                    Verify requests independently
+                    using official contact details.
+                </p>
+
+                <a href="./directory.html">
+                    Official Contacts
+                </a>
+
+            </div>
+
+        </noscript>
+
+    </main>
+
+
+    <!-- ======================================
+         FOOTER
+         ====================================== -->
+
+    <footer class="app-footer">
+
+        <p>SCAM SHIELD</p>
+
+        <p data-i18n="tagline">
+            STOP · THINK · VERIFY
+        </p>
+
+        <p class="version-info">
+
+            v0.3.0-dev
+
+            ·
+
+            <span data-i18n="developmentPreview">
+                Development preview
+            </span>
+
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
