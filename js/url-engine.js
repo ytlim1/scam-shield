@@ -1,10 +1,9 @@
-
 // ============================================================
 // SCAM SHIELD
 // STOP · THINK · VERIFY
 //
 // File: js/url-engine.js
-// Version: 1.0.0-dev.1
+// Version: 1.0.0-dev.2
 //
 // Local URL analysis engine.
 // No network requests, storage, external APIs or navigation.
@@ -13,7 +12,7 @@
 (function (root) {
     "use strict";
 
-    const VERSION = "1.0.0-dev.1";
+    const VERSION = "1.0.0-dev.2";
     const MAX_INPUT_LENGTH = 8192;
 
     // --------------------------------------------------------
@@ -336,6 +335,10 @@
             return invalidResult("U01_CONTROL");
         }
 
+        if (/^https?:/i.test(raw) && !/^https?:\/\/[^/\s]/i.test(raw)) {
+            return invalidResult("U01");
+        }
+
         const findings = [];
 
         let candidate = raw;
@@ -348,7 +351,7 @@
             /^[a-z][a-z0-9+.-]*:/i.test(candidate);
 
         const hostnameWithPort =
-            /^[a-z0-9.-]+\.\w+:\d+(?:[/?#]|$)/i
+            /^(?:[\p{L}\p{N}-]+\.)+[\p{L}\p{N}-]+:\d+(?:[/?#]|$)/iu
                 .test(candidate);
 
         if (!hasScheme || hostnameWithPort) {
@@ -382,7 +385,10 @@
         const hostname =
             normalizeHostname(parsed.hostname);
 
-        if (!hostname) {
+        if (!hostname || (!isIPAddress(hostname) &&
+            (!hostname.includes(".") || hostname.length > 253 ||
+             !hostname.split(".").every(label =>
+                 /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(label))))) {
             return invalidResult("U01");
         }
 
