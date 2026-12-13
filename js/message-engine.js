@@ -215,30 +215,6 @@
     };
 
   }
-    const unique = Array.from(
-      new Set(cleaned.filter(Boolean))
-    );
-
-    return {
-
-      urls: unique.slice(0, MAX_URLS),
-
-      total: unique.length,
-
-      truncated: unique.length > MAX_URLS
-
-    };
-
-  }
-
-
-  /* ==========================================
-     LOCAL URL ANALYSIS
-     ========================================== */
-
-  function analyseURLs(extracted) {
-
-
   /* ==========================================
      LOCAL URL ANALYSIS
      ========================================== */
