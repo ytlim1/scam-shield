@@ -452,11 +452,17 @@
 
     }
 
-    if (ids.has("M06") && urlCount > 0) {
+if (ids.has("M06") && urlCount > 0) {
 
-      add("C06", "payment_and_link");
+  combinations.push({
 
-    }
+    id: "C06",
+    category: "payment_and_link",
+    severity: "low"
+
+  });
+
+}
 
     if (ids.has("M11") && ids.has("M06")) {
 
