@@ -1,7 +1,7 @@
 /* ==========================================
    SCAM SHIELD
    Local Message Analysis Engine
-   Version: 1.0.0-dev.2
+   Version: 1.0.0-dev.4
 
    Integrated local URL analysis
 
@@ -14,7 +14,7 @@
 
   "use strict";
 
-  const VERSION = "1.0.0-dev.3";
+  const VERSION = "1.0.0-dev.4";
   const MAX_LENGTH = 30000;
   const MAX_URLS = 20;
 
@@ -46,48 +46,43 @@
      PROTECTIVE LANGUAGE CONTEXT
      ========================================== */
 
-  function isProtectiveContext(
-    text,
-    position,
-    pattern,
-    phrases
-  ) {
+  // Suppress only narrowly recognised prohibitions. Ambiguous continuations
+  // retain the original finding; no general-purpose negation inference.
+  function isProtectiveContext(text, position, pattern, rule, language) {
+    const before = text.slice(0, position);
+    const after = text.slice(position + pattern.length);
+    const prefix = before.split(/[.!?;,:。！？；，：\r\n]/).pop();
+    // Inspect the entire remaining sentence, including commas and colons.
+    const tail = after.split(/[.!?;。！？；\r\n]/)[0].trim();
+    const exceptions = /\b(?:except|unless|but|however|only|otherwise|other than|provided|if|until|although|yet|instead|kecuali|melainkan|tetapi|namun|hanya|jika|sekiranya|selain|walaupun)\b|除非|除了|除外|以外|但是|但|不過|不过|然而|只有|只要|如果|若|否則|否则|可以|即可|僅|仅/u;
+    if (exceptions.test(prefix) || exceptions.test(tail)) return false;
 
-    // Only suppress a matching request when
-    // protective wording directly precedes
-    // or overlaps that request.
-
-    const before = text.slice(
-      Math.max(0, position - 60),
-      position
-    );
-
-    const clause = before
-      .split(/[.!?;,:。！？；，：\r\n]/)
-      .pop()
-      .split(
-        /\b(?:but|however|tetapi)\b|但是|不過|不过/
-      )
-      .pop();
-
-    const context = clause + pattern;
-
-    return phrases.some(phrase => {
-
-      const p = normalise(phrase);
-      const index = context.lastIndexOf(p);
-
-      if (index < 0 || index > clause.length) {
-        return false;
-      }
-
-      const end = index + p.length;
-
-      return end >= clause.trimEnd().length &&
-        context.length - end <= 45;
-
-    });
-
+    if (rule.id === "M11") {
+      // Secrecy about credentials is distinct from isolating a victim.
+      const credentialTail = {
+        en: /^(?:your |the )?(?:otp|password|pin|tac|verification code|security code)$/u,
+        "zh-Hant": /^(?:你的|您的)?(?:驗證碼|密碼|一次性密碼)$/u,
+        "zh-Hans": /^(?:你的|您的)?(?:验证码|密码|一次性密码)$/u,
+        ms: /^(?:kod otp|kata laluan|kod tac|nombor pin)(?: anda)?$/u
+      };
+      const secrecy = /^(?:do not tell anyone|don't tell anyone|不要告訴任何人|不要告诉任何人|jangan beritahu sesiapa)$/u;
+      return secrecy.test(pattern) && Boolean(credentialTail[language]?.test(tail));
+    }
+    if (!["M04", "M05", "M06", "M07", "M10"].includes(rule.id)) return false;
+    const negation = {
+      en: /(?:^|\s)(?:never|do not|don't)\s+$/u,
+      "zh-Hant": /(?:切勿|不要|請勿|不可|不得|禁止)\s*$/u,
+      "zh-Hans": /(?:切勿|不要|请勿|不可|不得|禁止)\s*$/u,
+      ms: /(?:^|\s)jangan\s+$/u
+    };
+    // Only allow a small set of harmless endings, not arbitrary prose.
+    const safeTail = {
+      en: /^(?:(?:with|to) (?:anyone|anybody|anyone else|anybody else)|ever)?$/u,
+      "zh-Hant": /^(?:(?:給|予)任何人)?$/u,
+      "zh-Hans": /^(?:(?:给|予)任何人)?$/u,
+      ms: /^(?:kepada sesiapa(?: pun)?|dengan sesiapa(?: pun)?)?$/u
+    };
+    return Boolean(negation[language]?.test(prefix) && safeTail[language]?.test(tail));
   }
 
 
@@ -95,11 +90,7 @@
      FIND RULE MATCHES
      ========================================== */
 
-  function findMatches(
-    text,
-    rule,
-    protectivePhrases
-  ) {
+  function findMatches(text, rule) {
 
     const languages = new Set();
 
@@ -128,7 +119,8 @@
               text,
               position,
               pattern,
-              protectivePhrases
+              rule,
+              language
             );
 
           if (!protectedMatch) {
@@ -756,19 +748,12 @@
 
     }
 
-    const protectivePhrases = Object.values(
-      dictionary.protectivePhrases || {}
-    ).flat();
 
     const findings = [];
 
     for (const rule of dictionary.rules) {
 
-      const finding = findMatches(
-        text,
-        rule,
-        protectivePhrases
-      );
+      const finding = findMatches(text, rule);
 
       if (finding) {
 
