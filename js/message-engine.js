@@ -14,7 +14,7 @@
 
   "use strict";
 
-  const VERSION = "1.0.0-dev.2";
+  const VERSION = "1.0.0-dev.3";
   const MAX_LENGTH = 30000;
   const MAX_URLS = 20;
 
@@ -169,8 +169,8 @@
 
   function extractURLs(message) {
 
-    const pattern =
-      /(?:https?:\/\/|www\.)[^\s<>"'，。！？；、]+/giu;
+    const pattern = 
+     /(?:https?:\/\/|www\.)[^\s<>"'，。！？；、]*/giu;
 
     const matches = message.match(pattern) || [];
 
