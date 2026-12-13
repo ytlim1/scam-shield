@@ -1,0 +1,1072 @@
+/* ==========================================
+   SCAM SHIELD
+   Unified Investigation Interface
+   Stylesheet: investigate.css
+   Version: 1.0.0-dev.1
+   ========================================== */
+
+
+/* ==========================================
+   DESIGN VARIABLES
+   ========================================== */
+
+:root {
+
+    color-scheme: light;
+
+    --background: #f4f6f8;
+    --surface: #ffffff;
+
+    --text: #17212b;
+    --muted: #4b5563;
+    --border: #c4ccd4;
+
+    --primary: #174b80;
+    --primary-hover: #10365d;
+
+    --danger: #b91c1c;
+    --danger-dark: #991b1b;
+    --danger-light: #fef2f2;
+
+    --warning: #92400e;
+    --warning-light: #fff7e6;
+
+    --neutral-light: #f1f5f9;
+
+    --radius: 12px;
+
+}
+
+
+/* ==========================================
+   GLOBAL STYLES
+   ========================================== */
+
+* {
+
+    box-sizing: border-box;
+
+}
+
+html {
+
+    font-size: 100%;
+
+    -webkit-text-size-adjust: 100%;
+
+}
+
+body {
+
+    margin: 0;
+
+    background: var(--background);
+    color: var(--text);
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        "PingFang TC",
+        "PingFang SC",
+        "Microsoft JhengHei",
+        "Microsoft YaHei",
+        Arial,
+        sans-serif;
+
+    font-size: 1.125rem;
+    line-height: 1.65;
+
+    overflow-wrap: anywhere;
+
+}
+
+[hidden] {
+
+    display: none !important;
+
+}
+
+h1,
+h2,
+h3,
+p {
+
+    margin-top: 0;
+
+}
+
+h1 {
+
+    font-size: 1.8rem;
+    line-height: 1.35;
+
+}
+
+h2 {
+
+    font-size: 1.45rem;
+    line-height: 1.4;
+
+}
+
+h3 {
+
+    font-size: 1.2rem;
+    line-height: 1.45;
+
+}
+
+p {
+
+    margin-bottom: 1rem;
+
+}
+
+a {
+
+    color: var(--primary);
+
+}
+
+button,
+textarea,
+select {
+
+    font: inherit;
+
+}
+
+button,
+a,
+select {
+
+    -webkit-tap-highlight-color: transparent;
+
+}
+
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+
+    outline: 3px solid #1d4ed8;
+    outline-offset: 4px;
+
+}
+
+
+/* ==========================================
+   APPLICATION HEADER
+   ========================================== */
+
+.app-header {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    padding: 16px 20px;
+
+    background: var(--surface);
+
+    border-bottom: 1px solid var(--border);
+
+}
+
+.brand {
+
+    display: flex;
+    flex-direction: column;
+
+}
+
+.brand-name {
+
+    font-size: 1.25rem;
+    font-weight: 800;
+
+    color: var(--primary);
+
+}
+
+.brand-tagline {
+
+    font-size: 0.875rem;
+    font-weight: 600;
+
+    color: var(--muted);
+
+    letter-spacing: 0.04em;
+
+}
+
+.home-link {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 48px;
+    min-width: 76px;
+
+    padding: 8px 16px;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    background: var(--surface);
+
+    font-weight: 600;
+    text-decoration: none;
+
+}
+
+
+/* ==========================================
+   MAIN CONTAINER
+   ========================================== */
+
+.main-container {
+
+    width: 100%;
+    max-width: 760px;
+
+    margin: 0 auto;
+
+    padding: 20px 16px 32px;
+
+}
+
+
+/* ==========================================
+   LANGUAGE SELECTION
+   ========================================== */
+
+.language-bar {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-bottom: 24px;
+
+}
+
+.language-bar label {
+
+    font-weight: 600;
+
+}
+
+.language-bar select {
+
+    min-height: 48px;
+
+    max-width: 100%;
+
+    padding: 8px 12px;
+
+    background: var(--surface);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+}
+
+
+/* ==========================================
+   INTRODUCTION
+   ========================================== */
+
+.intro-section {
+
+    text-align: center;
+
+    margin-bottom: 20px;
+
+}
+
+.intro-section h1 {
+
+    color: var(--primary);
+
+    margin-bottom: 14px;
+
+}
+
+.intro-section p {
+
+    margin-bottom: 8px;
+
+}
+
+
+/* ==========================================
+   DEVELOPMENT NOTICE
+   ========================================== */
+
+.development-notice {
+
+    padding: 14px 16px;
+
+    margin-bottom: 20px;
+
+    background: var(--warning-light);
+    color: var(--warning);
+
+    border: 1px solid #d6a756;
+    border-radius: 10px;
+
+    font-size: 1rem;
+
+}
+
+
+/* ==========================================
+   INPUT SECTION
+   ========================================== */
+
+.input-section {
+
+    padding: 20px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+}
+
+.input-label {
+
+    display: block;
+
+    margin-bottom: 10px;
+
+    font-weight: 700;
+
+}
+
+#investigationInput {
+
+    display: block;
+
+    width: 100%;
+    min-height: 160px;
+
+    padding: 16px;
+
+    border: 2px solid #8291a1;
+    border-radius: 10px;
+
+    background: #ffffff;
+    color: var(--text);
+
+    font-size: 1.125rem;
+    line-height: 1.6;
+
+    resize: vertical;
+
+}
+
+#investigationInput::placeholder {
+
+    color: #64748b;
+
+    opacity: 1;
+
+}
+
+#investigationInput:focus {
+
+    border-color: var(--primary);
+
+}
+
+.input-help {
+
+    margin-top: 10px;
+    margin-bottom: 18px;
+
+    color: var(--muted);
+
+    font-size: 1rem;
+
+}
+
+
+/* ==========================================
+   BUTTONS
+   ========================================== */
+
+.action-buttons {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+}
+
+.button {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 56px;
+
+    padding: 14px 18px;
+
+    border: 2px solid transparent;
+    border-radius: 10px;
+
+    font-size: 1.125rem;
+    font-weight: 700;
+
+    line-height: 1.4;
+
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    touch-action: manipulation;
+
+}
+
+.button-primary {
+
+    min-height: 64px;
+
+    background: var(--primary);
+    color: #ffffff;
+
+    font-size: 1.25rem;
+
+}
+
+.button-secondary {
+
+    background: #eaf2fa;
+    color: var(--primary);
+
+    border-color: #8baac8;
+
+}
+
+.button-clear {
+
+    background: var(--surface);
+    color: var(--muted);
+
+    border-color: var(--border);
+
+}
+
+.button-directory {
+
+    margin-top: 20px;
+
+    background: var(--primary);
+    color: #ffffff;
+
+}
+
+.button-emergency {
+
+    background: var(--danger);
+    color: #ffffff;
+
+}
+
+button:disabled,
+select:disabled {
+
+    background: #e5e7eb;
+    color: #4b5563;
+
+    border-color: #cbd5e1;
+
+    cursor: not-allowed;
+
+}
+
+
+/* Hover effects only on suitable devices */
+
+@media (hover: hover) {
+
+    .button-primary:not(:disabled):hover,
+    .button-directory:hover {
+
+        background: var(--primary-hover);
+
+    }
+
+    .button-secondary:not(:disabled):hover {
+
+        background: #dbeafe;
+
+    }
+
+    .button-clear:not(:disabled):hover,
+    .home-link:hover {
+
+        background: #f1f5f9;
+
+    }
+
+    .button-emergency:hover {
+
+        background: var(--danger-dark);
+
+    }
+
+}
+
+
+/* ==========================================
+   STATUS AND PRIVACY NOTICES
+   ========================================== */
+
+.engine-status,
+.input-status {
+
+    margin-top: 16px;
+    margin-bottom: 0;
+
+    padding: 12px 14px;
+
+    background: var(--warning-light);
+    color: var(--warning);
+
+    border-radius: 8px;
+
+    font-size: 1rem;
+
+}
+
+.privacy-notice {
+
+    margin-top: 18px;
+    margin-bottom: 0;
+
+    padding: 12px;
+
+    background: var(--neutral-light);
+
+    color: var(--muted);
+
+    border-radius: 8px;
+
+    font-size: 1rem;
+
+}
+
+
+/* ==========================================
+   RESULT PANEL
+   ========================================== */
+
+.result-panel {
+
+    margin-top: 24px;
+
+    padding: 20px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+}
+
+#resultHeading {
+
+    scroll-margin-top: 20px;
+
+}
+
+.classification-box {
+
+    padding: 20px;
+
+    margin-bottom: 24px;
+
+    border: 2px solid var(--border);
+    border-left-width: 6px;
+    border-radius: 10px;
+
+    background: var(--neutral-light);
+
+}
+
+.classification-box h3 {
+
+    margin-bottom: 10px;
+
+    font-size: 1.5rem;
+    font-weight: 800;
+
+}
+
+.classification-box p {
+
+    margin-bottom: 0;
+
+}
+
+
+/* Suspicious */
+
+.classification-box[data-classification="suspicious"] {
+
+    background: var(--danger-light);
+    color: var(--danger-dark);
+
+    border-color: var(--danger);
+
+}
+
+
+/* Caution */
+
+.classification-box[data-classification="caution"] {
+
+    background: var(--warning-light);
+    color: var(--warning);
+
+    border-color: #b45309;
+
+}
+
+
+/* No obvious warning signs — deliberately neutral */
+
+.classification-box[data-classification="no_local_indicators"] {
+
+    background: #f1f5f9;
+    color: #334155;
+
+    border-color: #64748b;
+
+}
+
+
+/* Inconclusive */
+
+.classification-box[data-classification="inconclusive"] {
+
+    background: #f8fafc;
+    color: #334155;
+
+    border-color: #64748b;
+
+}
+
+
+/* ==========================================
+   PROTECTIVE ADVICE
+   ========================================== */
+
+.advice-section {
+
+    margin-bottom: 20px;
+
+}
+
+.advice-section h3 {
+
+    font-size: 1.35rem;
+
+}
+
+.advice-list {
+
+    margin: 0;
+
+    padding-left: 26px;
+
+}
+
+.advice-list li {
+
+    margin-bottom: 12px;
+
+    line-height: 1.65;
+
+}
+
+.advice-list li::marker {
+
+    color: var(--primary);
+
+}
+
+
+/* ==========================================
+   LIMITATIONS
+   ========================================== */
+
+.limitations-notice {
+
+    padding: 16px;
+
+    background: var(--neutral-light);
+
+    border-left: 4px solid #64748b;
+    border-radius: 6px;
+
+    font-size: 1rem;
+    font-weight: 600;
+
+}
+
+
+/* ==========================================
+   EXPANDABLE TECHNICAL DETAILS
+   ========================================== */
+
+.analysis-details {
+
+    margin-top: 24px;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    background: #f8fafc;
+
+}
+
+.analysis-details summary {
+
+    min-height: 56px;
+
+    padding: 16px;
+
+    color: var(--primary);
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+}
+
+.analysis-details[open] summary {
+
+    border-bottom: 1px solid var(--border);
+
+}
+
+.detail-section {
+
+    padding: 16px;
+
+    border-bottom: 1px solid #dbe2e8;
+
+    font-size: 1rem;
+
+}
+
+.detail-section h3 {
+
+    margin-bottom: 10px;
+
+}
+
+.detail-section p:last-child {
+
+    margin-bottom: 0;
+
+}
+
+.detail-section ul {
+
+    padding-left: 24px;
+
+    margin-bottom: 0;
+
+}
+
+.detail-section li {
+
+    margin-bottom: 8px;
+
+}
+
+.detail-limitation {
+
+    padding: 16px;
+
+    margin-bottom: 0;
+
+    color: var(--muted);
+
+    font-size: 1rem;
+
+}
+
+
+/* ==========================================
+   ANALYSIS COVERAGE
+   ========================================== */
+
+.coverage-list {
+
+    margin: 0;
+
+}
+
+.coverage-list dt {
+
+    font-weight: 700;
+
+    margin-top: 12px;
+
+}
+
+.coverage-list dd {
+
+    margin: 2px 0 12px;
+
+    color: var(--muted);
+
+}
+
+#urlResultsList {
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* ==========================================
+   EMERGENCY ASSISTANCE
+   ========================================== */
+
+.emergency-section {
+
+    margin-top: 24px;
+
+    padding: 20px;
+
+    background: var(--danger-light);
+
+    border: 1px solid #e5a0a0;
+    border-radius: var(--radius);
+
+}
+
+.emergency-section h2 {
+
+    color: var(--danger-dark);
+
+    margin-bottom: 12px;
+
+}
+
+.emergency-section p {
+
+    margin-bottom: 18px;
+
+}
+
+
+/* ==========================================
+   JAVASCRIPT FALLBACK
+   ========================================== */
+
+.fallback-notice {
+
+    margin-top: 24px;
+
+    padding: 20px;
+
+    background: var(--warning-light);
+    color: var(--warning);
+
+    border: 2px solid #b45309;
+    border-radius: var(--radius);
+
+}
+
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+
+.app-footer {
+
+    padding: 24px 16px;
+
+    padding-bottom:
+        calc(24px + env(safe-area-inset-bottom, 0px));
+
+    text-align: center;
+
+    color: var(--muted);
+
+    border-top: 1px solid var(--border);
+
+}
+
+.app-footer p {
+
+    margin-bottom: 4px;
+
+    font-size: 1rem;
+
+}
+
+.app-footer p:first-child {
+
+    font-weight: 800;
+
+    color: var(--primary);
+
+}
+
+.version-info {
+
+    margin-top: 12px;
+
+    font-size: 0.875rem !important;
+
+}
+
+
+/* ==========================================
+   SMALL MOBILE SCREENS
+   ========================================== */
+
+@media (max-width: 480px) {
+
+    .app-header {
+
+        padding: 12px 14px;
+
+    }
+
+    .brand-name {
+
+        font-size: 1.1rem;
+
+    }
+
+    .brand-tagline {
+
+        font-size: 0.75rem;
+
+    }
+
+    .main-container {
+
+        padding: 16px 12px 24px;
+
+    }
+
+    .input-section,
+    .result-panel,
+    .emergency-section {
+
+        padding: 16px;
+
+    }
+
+    .classification-box {
+
+        padding: 16px;
+
+    }
+
+    h1 {
+
+        font-size: 1.6rem;
+
+    }
+
+}
+
+
+/* ==========================================
+   LARGER SCREENS
+   ========================================== */
+
+@media (min-width: 768px) {
+
+    .main-container {
+
+        padding-top: 28px;
+
+    }
+
+    .input-section,
+    .result-panel,
+    .emergency-section {
+
+        padding: 28px;
+
+    }
+
+}
+
+
+/* ==========================================
+   HIGHER CONTRAST PREFERENCE
+   ========================================== */
+
+@media (prefers-contrast: more) {
+
+    :root {
+
+        --border: #64748b;
+        --muted: #334155;
+
+    }
+
+    .button,
+    .home-link,
+    .classification-box {
+
+        border-width: 2px;
+
+    }
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION PREFERENCE
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation: none !important;
+        transition: none !important;
+
+        scroll-behavior: auto !important;
+
+    }
+
+}
