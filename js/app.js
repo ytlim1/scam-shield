@@ -77,19 +77,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const tool = button.dataset.tool;
 
-        switch (tool) {
+if (tool === "url" || tool === "message") {
 
-          case "url":
+    window.location.href = "./investigate.html";
 
-            window.location.href = "./check-url.html";
-            break;
+} else {
 
-          default:
+    alert(translate("featureUnavailable"));
 
-            alert(translate("featureUnavailable"));
-            break;
-
-        }
+}
 
       });
 
