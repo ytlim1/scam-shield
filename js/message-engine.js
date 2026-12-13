@@ -1,7 +1,7 @@
 /* ==========================================
    SCAM SHIELD
    Local Message Analysis Engine
-   Version: 1.0.0-dev.5
+   Version: 1.0.0-dev.6
 
    Integrated local URL analysis
 
@@ -14,7 +14,7 @@
 
   "use strict";
 
-  const VERSION = "1.0.0-dev.5";
+  const VERSION = "1.0.0-dev.6";
   const MAX_LENGTH = 30000;
   const MAX_URLS = 20;
 
@@ -230,6 +230,13 @@
     };
 
   }
+
+
+  /* ==========================================
+     LOCAL URL ANALYSIS
+     ========================================== */
+
+  function analyseURLs(extracted) {
 
 
   /* ==========================================
