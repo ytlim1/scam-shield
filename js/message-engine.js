@@ -1,7 +1,7 @@
 /* ==========================================
    SCAM SHIELD
    Local Message Analysis Engine
-   Version: 1.0.0-dev.6
+   Version: 1.0.0-dev.7
 
    Integrated local URL analysis
 
@@ -14,7 +14,7 @@
 
   "use strict";
 
-  const VERSION = "1.0.0-dev.6";
+  const VERSION = "1.0.0-dev.7";
   const MAX_LENGTH = 30000;
   const MAX_URLS = 20;
 
@@ -163,10 +163,10 @@
 
     // Explicit addresses take precedence over bare domains.
     // Consume email addresses without treating their domains as links.
-    const pattern = /(?:https?:\/\/|www\.)[^\s<>"'，。！？；、]*|[\p{L}\p{N}._%+\-]+@(?:[\p{L}\p{N}-]+\.)+[\p{L}\p{N}-]+|(?<![\p{L}\p{N}_.@%+\-])(?:[\p{L}\p{N}-]+\.)+(?:xn--[a-z0-9-]+|[\p{L}]{2,63})(?![\p{L}\p{N}_@\-])(?::\d+)?(?:[/?#][^\s<>"'，。！？；、]*)?/giu;
+    const pattern = /(?:https?:|www\.)[^\s<>"'，。！？；、]*|[\p{L}\p{N}._%+\-]+@(?:[\p{L}\p{N}-]+\.)+[\p{L}\p{N}-]+|(?<![\p{L}\p{N}_.@%+\-])(?:[\p{L}\p{N}-]+\.)+(?:xn--[a-z0-9-]+|[\p{L}]{2,63})(?![\p{L}\p{N}_@\-])(?::\d+)?(?:[/?#][^\s<>"'，。！？；、]*)?/giu;
 
     const matches = Array.from(message.matchAll(pattern), match => match[0])
-      .filter(value => /^https?:\/\//i.test(value) || !/^[^/?#]*@/.test(value));
+      .filter(value => /^https?:/i.test(value) || !/^[^/?#]*@/.test(value));
 
     const cleaned = matches.map(url => {
 
