@@ -1,7 +1,7 @@
 /* ==========================================
    SCAM SHIELD
    Multilingual Message Detection Rules
-   Version: 1.0.0-dev.1
+   Version: 1.0.0-dev.2
 
    Supported languages:
    English, Traditional Chinese,
@@ -78,6 +78,9 @@
       patterns: {
         en: [
           "account suspended",
+          "account is suspended",
+          "account is blocked",
+          "account is frozen",
           "account has been suspended",
           "account will be suspended",
           "account blocked",
@@ -93,6 +96,8 @@
           "帳戶已被凍結",
           "帳戶將被凍結",
           "帳號停用",
+          "帳戶已停用",
+          "帳戶被停用",
           "永久封鎖",
           "逮捕令",
           "將被逮捕",
@@ -104,6 +109,8 @@
           "账户已被冻结",
           "账户将被冻结",
           "账号停用",
+          "账户已停用",
+          "账户被停用",
           "永久封锁",
           "逮捕令",
           "将被逮捕",
@@ -112,6 +119,8 @@
 
         ms: [
           "akaun disekat",
+          "akaun anda disekat",
+          "akaun anda dibekukan",
           "akaun anda telah disekat",
           "akaun akan disekat",
           "akaun dibekukan",
@@ -667,7 +676,7 @@
      ========================================== */
 
   global.ScamShieldMessageRules = {
-    version: "1.0.0-dev.1",
+    version: "1.0.0-dev.2",
 
     supportedLanguages: [
       "en",
