@@ -1,8 +1,7 @@
 /* ==========================================
    SCAM SHIELD
    Multilingual Message Detection Rules
-   Version: 1.0.0-dev.4
-
+   Version: 1.0.0-dev.5
    Supported languages:
    English, Traditional Chinese,
    Simplified Chinese, Bahasa Melayu
@@ -464,6 +463,8 @@ en: [
           "double your money",
           "guaranteed daily income",
           "guaranteed monthly returns",
+          "guaranteed investment returns",
+          "guaranteed investment profits",
           "guaranteed 30% monthly returns"
         ],
 
@@ -741,7 +742,7 @@ en: [
      ========================================== */
 
   global.ScamShieldMessageRules = {
-    version: "1.0.0-dev.4",
+    version: "1.0.0-dev.5",
 
     supportedLanguages: [
       "en",
