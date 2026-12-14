@@ -1,7 +1,7 @@
 /* ==========================================
    SCAM SHIELD
    Investigation Interface Translations
-   Version: 1.0.0-dev.2
+   Version: 1.0.0-dev.3
 
    English
    Traditional Chinese
@@ -13,7 +13,7 @@
 
     "use strict";
 
-    const VERSION = "1.0.0-dev.2";
+    const VERSION = "1.0.0-dev.3";
 
     const SUPPORTED_LANGUAGES = [
         "en",
@@ -92,25 +92,25 @@
                 "Your result",
 
             suspiciousTitle:
-                "This looks suspicious",
+                "Strong warning signs detected",
 
             suspiciousDescription:
                 "Warning signs commonly associated with scams were detected. Stop and verify before taking any action.",
 
             cautionTitle:
-                "Please be careful",
+                "Potential warning signs detected",
 
             cautionDescription:
                 "Potential warning signs were detected. Verify the request independently before responding.",
 
             noIndicatorsTitle:
-                "No obvious warning signs found",
+                "Unable to determine",
 
             noIndicatorsDescription:
-    "Basic screening cannot determine whether this content is safe. Further verification is recommended.",
+                "Basic screening cannot determine whether this content is safe. Further verification is recommended.",
 
             inconclusiveTitle:
-                "Unable to check fully",
+                "Screening incomplete",
 
             inconclusiveDescription:
                 "Some or all of the content could not be checked. Do not assume it is safe.",
@@ -119,7 +119,7 @@
                 "What should I do?",
 
             resultLimitation:
-    "Local screening is limited. It cannot determine whether a message or website is safe. Use trusted online investigation tools or independently verified official contacts before taking action.",
+                "Local screening is limited. It cannot determine whether a message or website is safe. Use trusted online investigation tools or independently verified official contacts before taking action.",
             
            officialContacts:
                 "📖 Find Official Contacts",
@@ -146,7 +146,7 @@
                 "Warning signs",
 
             noFindings:
-    "Basic screening cannot determine whether this content is safe. Further verification is recommended.",
+                "Basic screening cannot determine whether this content is safe. Further verification is recommended.",
 
             websiteAnalysis:
                 "Website link analysis",
@@ -368,25 +368,25 @@
                 "檢查結果",
 
             suspiciousTitle:
-                "這看起來很可疑",
+                "發現強烈警訊",
 
             suspiciousDescription:
                 "發現常見的詐騙警訊。請先停止行動，核實情況後再作決定。",
 
             cautionTitle:
-                "請提高警惕",
+                "發現可能的警訊",
 
             cautionDescription:
                 "發現可能的警訊。請先透過可靠管道核實，再作回應。",
 
             noIndicatorsTitle:
-                "未發現明顯警訊",
+                "無法判定",
 
             noIndicatorsDescription:
-    "基本篩查無法判定此內容是否安全，建議進一步查證。",
+                "基本篩查無法判定此內容是否安全，建議進一步查證。",
 
             inconclusiveTitle:
-                "無法完成全面檢查",
+                "檢查未完成",
 
             inconclusiveDescription:
                 "部分或全部內容無法檢查。請勿因此認為內容是安全的。",
@@ -395,7 +395,7 @@
                 "我應該怎麼做？",
 
             resultLimitation:
-    "本機篩查功能有限，無法判定訊息或網站是否安全。採取行動前，請使用可信的網上查證工具，或透過獨立核實的官方聯絡方式查證。",
+                "本機篩查功能有限，無法判定訊息或網站是否安全。採取行動前，請使用可信的網上查證工具，或透過獨立核實的官方聯絡方式查證。",
 
             officialContacts:
                 "📖 查找官方聯絡方式",
@@ -422,7 +422,7 @@
                 "警訊",
 
             noFindings:
-    "基本篩查無法判定此內容是否安全，建議進一步查證。",
+                "基本篩查無法判定此內容是否安全，建議進一步查證。",
 
             websiteAnalysis:
                 "網站連結分析",
@@ -644,12 +644,12 @@
                 "检查结果",
 
             suspiciousTitle:
-                "这看起来很可疑",
+                "发现强烈警示",
 
             suspiciousDescription:
                 "发现常见的诈骗警示。请先停止行动，核实情况后再作决定。",
 
-                        cautionTitle:
+            cautionTitle:
                 "发现可能的警示",
 
             cautionDescription:
@@ -670,8 +670,8 @@
             whatToDo:
                 "我应该怎么做？",
 
-           resultLimitation:
-    "本地筛查功能有限，无法判定消息或网站是否安全。采取行动前，请使用可信的在线查证工具，或通过独立核实的官方联系方式查证。",
+            resultLimitation:
+                "本地筛查功能有限，无法判定消息或网站是否安全。采取行动前，请使用可信的在线查证工具，或通过独立核实的官方联系方式查证。",
 
             officialContacts:
                 "📖 查找官方联系方式",
@@ -698,7 +698,7 @@
                 "警示",
 
             noFindings:
-    "基本筛查无法判定此内容是否安全，建议进一步查证。",
+                "基本筛查无法判定此内容是否安全，建议进一步查证。",
 
             websiteAnalysis:
                 "网站链接分析",
@@ -920,25 +920,25 @@
                 "Keputusan semakan",
 
             suspiciousTitle:
-                "Ini kelihatan mencurigakan",
+                "Tanda amaran serius dikesan",
 
             suspiciousDescription:
                 "Tanda amaran yang lazim dikaitkan dengan penipuan telah dikesan. Berhenti dan sahkan sebelum mengambil tindakan.",
 
             cautionTitle:
-                "Sila berhati-hati",
+                "Kemungkinan tanda amaran dikesan",
 
             cautionDescription:
                 "Kemungkinan tanda amaran telah dikesan. Sahkan permintaan melalui saluran yang dipercayai sebelum memberikan respons.",
 
             noIndicatorsTitle:
-                "Tiada tanda amaran yang jelas dikesan",
+                "Tidak dapat dipastikan",
 
             noIndicatorsDescription:
-    "Saringan asas tidak dapat menentukan sama ada kandungan ini selamat. Semakan lanjut disarankan.",
+                "Saringan asas tidak dapat menentukan sama ada kandungan ini selamat. Semakan lanjut disarankan.",
 
             inconclusiveTitle:
-                "Pemeriksaan tidak dapat diselesaikan sepenuhnya",
+                "Pemeriksaan tidak lengkap",
 
             inconclusiveDescription:
                 "Sebahagian atau semua kandungan tidak dapat disemak. Jangan anggap kandungan itu selamat.",
@@ -947,7 +947,7 @@
                 "Apakah yang perlu saya lakukan?",
 
             resultLimitation:
-    "Saringan pada peranti adalah terhad dan tidak dapat menentukan sama ada mesej atau laman web selamat. Gunakan alat semakan dalam talian yang dipercayai atau hubungi organisasi melalui maklumat hubungan rasmi yang telah disahkan sebelum mengambil tindakan.",
+                "Saringan pada peranti adalah terhad dan tidak dapat menentukan sama ada mesej atau laman web selamat. Gunakan alat semakan dalam talian yang dipercayai atau hubungi organisasi melalui maklumat hubungan rasmi yang telah disahkan sebelum mengambil tindakan.",
 
             officialContacts:
                 "📖 Cari Maklumat Hubungan Rasmi",
@@ -974,7 +974,7 @@
                 "Tanda amaran",
 
             noFindings:
-    "Saringan asas tidak dapat menentukan sama ada kandungan ini selamat. Semakan lanjut disarankan.",
+                "Saringan asas tidak dapat menentukan sama ada kandungan ini selamat. Semakan lanjut disarankan.",
 
             websiteAnalysis:
                 "Analisis pautan laman web",
