@@ -1,862 +1,1353 @@
 /* ==========================================
    SCAM SHIELD
-   Local Message Analysis Engine
-   Version: 1.0.0-dev.6
+   Investigation Interface Translations
+   Version: 1.0.0-dev.1
 
-   Integrated local URL analysis
-
-   No network requests
-   No external API
-   No message storage
+   English
+   Traditional Chinese
+   Simplified Chinese
+   Bahasa Melayu
    ========================================== */
 
 (function (global) {
 
-  "use strict";
+    "use strict";
 
-  const VERSION = "1.0.0-dev.6";
-  const MAX_LENGTH = 30000;
-  const MAX_URLS = 20;
+    const VERSION = "1.0.0-dev.1";
 
-  const severityWeight = {
-    low: 1,
-    medium: 2,
-    high: 3
-  };
+    const SUPPORTED_LANGUAGES = [
+        "en",
+        "zh-Hant",
+        "zh-Hans",
+        "ms"
+    ];
+
+    const translations = {
+
+        /* ==================================
+           ENGLISH
+           ================================== */
+
+        en: {
+
+            tagline: "STOP · THINK · VERIFY",
+            home: "Home",
+            language: "Language",
+
+            pageTitle: "🔍 Is This a Scam?",
+
+            introText:
+                "Received a suspicious message, email or website link?",
+
+            introInstruction:
+                "Copy and paste it below.",
+
+            developmentNotice:
+                "Development preview. Scam Shield detects common warning signs but cannot confirm that a message or website is safe.",
+
+            inputLabel:
+                "Message or website link",
+
+            inputPlaceholder:
+                "Paste your message or link here...",
+
+            inputHelp:
+                "You can also type or paste directly into the box.",
+
+            paste: "📋 Paste",
+            checkNow: "CHECK NOW",
+            clear: "Clear",
+
+            engineUnavailable:
+                "Analysis is unavailable. Please reload this page or use Emergency Help below.",
+
+            engineReady:
+                "Ready to check.",
+
+            privacyNotice:
+                "🔒 Scam Shield performs local analysis without sending your message to an external service.",
+
+            pasteSuccess:
+                "Content pasted successfully.",
+
+            pasteUnavailable:
+                "Automatic pasting is unavailable. Please paste directly into the box.",
+
+            clipboardEmpty:
+                "No text was found on the clipboard.",
+
+            inputEmpty:
+                "Please enter a message or website link.",
+
+            inputTooLong:
+                "The content is too long to check. Please shorten it and try again.",
+
+            inputCleared:
+                "Content cleared.",
+
+            analysisFailed:
+                "Unable to complete the analysis. Please verify the request independently.",
+
+            resultHeading:
+                "Your result",
+
+            suspiciousTitle:
+                "This looks suspicious",
+
+            suspiciousDescription:
+                "Warning signs commonly associated with scams were detected. Stop and verify before taking any action.",
+
+            cautionTitle:
+                "Please be careful",
+
+            cautionDescription:
+                "Potential warning signs were detected. Verify the request independently before responding.",
+
+            noIndicatorsTitle:
+                "No obvious warning signs found",
+
+            noIndicatorsDescription:
+                "The local check found no obvious warning signs. This does not mean the message or website is safe.",
+
+            inconclusiveTitle:
+                "Unable to check fully",
+
+            inconclusiveDescription:
+                "Some or all of the content could not be checked. Do not assume it is safe.",
+
+            whatToDo:
+                "What should I do?",
+
+            resultLimitation:
+    "Local screening is limited. It cannot determine whether a message or website is safe. Use trusted online investigation tools or independently verified official contacts before taking action.",
+            
+           officialContacts:
+                "📖 Find Official Contacts",
+
+            showDetails:
+                "Show Analysis Details",
+
+            analysisType:
+                "Analysis type",
+
+            typeURL:
+                "Website link",
+
+            typeMessage:
+                "Message",
+
+            typeMixed:
+                "Message and website links",
+
+            typeUnknown:
+                "Undetermined",
+
+            warningSigns:
+                "Warning signs",
+
+            noFindings:
+                "No obvious local warning signs were detected.",
+
+            websiteAnalysis:
+                "Website link analysis",
+
+            urlCoverage:
+                "{checked} of {total} detected links checked.",
+
+            noVisibleURLs:
+                "No recognisable website links were detected.",
+
+            linkNumber:
+                "Link {number}",
+
+            linkUnavailable:
+                "Unable to check this link.",
+
+            assumedHTTPS:
+                "HTTPS was assumed for this address.",
+
+            brandNotChecked:
+                "Official brand ownership was not checked.",
+
+            analysisCoverage:
+                "What was checked?",
+
+            localAnalysis:
+                "Local analysis",
+
+            senderIdentity:
+                "Sender identity",
+
+            hiddenLinks:
+                "Hidden link destinations",
+
+            onlineReputation:
+                "Online reputation",
+
+            notVerified:
+                "Not verified",
+
+            notChecked:
+                "Not checked",
+
+            completed:
+                "Completed",
+
+            incomplete:
+                "Incomplete",
+
+            unavailable:
+                "Unavailable",
+
+            technicalLimitation:
+                "Local analysis cannot verify the sender, website content, redirects or hidden hyperlink destinations.",
+
+            alreadyScammed:
+                "Already responded or sent money?",
+
+            emergencyDescription:
+                "If you have shared personal information, transferred money or given someone access to your device, take protective action now.",
+
+            emergencyHelp:
+                "🆘 Get Emergency Help",
+
+            developmentPreview:
+                "Development preview",
+
+            unknownFinding:
+                "A potential warning sign was detected.",
 
 
-  /* ==========================================
-     TEXT NORMALISATION
-     ========================================== */
+            /* Protective advice */
 
-  function normalise(text) {
+            advice_pause_and_verify:
+                "Stop and verify the request independently before taking action.",
 
-    return text
-      .normalize("NFKC")
-      .toLowerCase()
-      .replace(/[\u200B-\u200D\uFEFF]/g, "")
-      .replace(/[\u2018\u2019]/g, "'")
-      .replace(/[^\S\r\n]+/g, " ")
-      .trim();
+            advice_do_not_open_unverified_links:
+                "Do not open unverified website links.",
 
-  }
+            advice_do_not_share_sensitive_information:
+                "Do not disclose passwords, PINs, verification codes or sensitive personal information.",
+
+            advice_do_not_make_unverified_payments:
+                "Do not transfer money or make payments until the request has been independently verified.",
+
+            advice_do_not_grant_remote_access:
+                "Do not install remote access software or allow anyone to control your device.",
+
+            advice_contact_family_using_known_number:
+                "Contact your family member using a phone number you already know.",
+
+            advice_contact_organisation_independently:
+                "Contact the organisation using independently obtained official contact details.",
+
+            advice_seek_help_from_trusted_person:
+                "Discuss the request with someone you trust.",
+
+            advice_some_links_not_checked:
+                "Some links could not be checked. Do not assume they are safe.",
+
+            advice_no_safety_guarantee:
+                "A local check cannot guarantee safety.",
 
 
-  /* ==========================================
-     PROTECTIVE LANGUAGE CONTEXT
-     ========================================== */
+            /* Message findings */
 
-  // Suppress only narrowly recognised prohibitions. Ambiguous continuations
-  // retain the original finding; no general-purpose negation inference.
-  function isProtectiveContext(text, position, pattern, rule, language) {
-    const before = text.slice(0, position);
-    const after = text.slice(position + pattern.length);
-    const prefix = before.split(/[.!?;,:。！？；，：\r\n]/).pop();
-    // Inspect the entire remaining sentence, including commas and colons.
-    const tail = after.split(/[.!?;。！？；\r\n]/)[0].trim();
-    const exceptions = /\b(?:except|unless|but|however|only|otherwise|other than|provided|if|until|although|yet|instead|kecuali|melainkan|tetapi|namun|hanya|jika|sekiranya|selain|walaupun)\b|除非|除了|除外|以外|但是|但|不過|不过|然而|只有|只要|如果|若|否則|否则|可以|即可|僅|仅/u;
-    if (exceptions.test(prefix) || exceptions.test(tail)) return false;
+            finding_M01: "Urgent or pressuring language",
+            finding_M02: "Threats or threatened account restrictions",
+            finding_M03: "Claimed official authority",
+            finding_M04: "Request for personal information",
+            finding_M05: "Request for passwords or security codes",
+            finding_M06: "Request for payment or money transfer",
+            finding_M07: "Unusual payment method",
+            finding_M08: "Unrealistic investment promises",
+            finding_M09: "Prize or reward claim",
+            finding_M10: "Request for remote device access",
+            finding_M11: "Request for secrecy",
+            finding_M12: "Potentially suspicious website links",
+            finding_M13: "Possible family impersonation",
+            finding_M14: "Sensitive security-related keywords detected",
 
-    if (rule.id === "M11") {
-      // Secrecy about credentials is distinct from isolating a victim.
-      const credentialTail = {
-        en: /^(?:your |the )?(?:otp|password|pin|tac|verification code|security code)$/u,
-        "zh-Hant": /^(?:你的|您的)?(?:驗證碼|密碼|一次性密碼)$/u,
-        "zh-Hans": /^(?:你的|您的)?(?:验证码|密码|一次性密码)$/u,
-        ms: /^(?:kod otp|kata laluan|kod tac|nombor pin)(?: anda)?$/u
-      };
-      const secrecy = /^(?:do not tell anyone|don't tell anyone|不要告訴任何人|不要告诉任何人|jangan beritahu sesiapa)$/u;
-      return secrecy.test(pattern) && Boolean(credentialTail[language]?.test(tail));
+
+            /* Combined findings */
+
+            finding_C01: "Threat combined with urgency",
+            finding_C02: "Threat combined with a payment request",
+            finding_C03: "Prize combined with a payment request",
+            finding_C04: "Possible family impersonation combined with a payment request",
+            finding_C05: "Claimed authority combined with a request for security credentials",
+            finding_C06: "Payment request combined with a website link",
+            finding_C07: "Secrecy combined with a payment request",
+
+
+            /* URL findings */
+
+            finding_U01: "Invalid website address",
+            finding_U01_LENGTH: "Website address exceeds the checking limit",
+            finding_U01_CONTROL: "Website address contains unusual control characters",
+            finding_U02: "Unsupported website address format",
+            finding_U03: "Misleading information before the actual hostname",
+            finding_U04: "Possible brand impersonation",
+            finding_U05: "Trusted domain name embedded in another hostname",
+            finding_U06: "Possible imitation of a trusted hostname",
+            finding_U07: "Encoded internationalised domain name",
+            finding_U08: "Numerical IP address used instead of a domain",
+            finding_U09: "Unencrypted HTTP connection",
+            finding_U10: "Website link shortening service",
+            finding_U11: "Unusual or potentially misleading URL structure",
+            finding_U12: "Potentially suspicious words in the website address"
+
+        },
+
+
+        /* ==================================
+           TRADITIONAL CHINESE
+           ================================== */
+
+        "zh-Hant": {
+
+            tagline: "停一停 · 想一想 · 查一查",
+            home: "首頁",
+            language: "語言",
+
+            pageTitle: "🔍 這是詐騙嗎？",
+
+            introText:
+                "收到可疑訊息、電子郵件或網站連結？",
+
+            introInstruction:
+                "請複製並貼到下方。",
+
+            developmentNotice:
+                "開發測試版本。Scam Shield 可偵測常見的詐騙警訊，但無法確認訊息或網站是否安全。",
+
+            inputLabel:
+                "訊息或網站連結",
+
+            inputPlaceholder:
+                "請在此貼上訊息或連結……",
+
+            inputHelp:
+                "您也可以直接在方框內輸入或貼上文字。",
+
+            paste: "📋 貼上",
+            checkNow: "立即檢查",
+            clear: "清除",
+
+            engineUnavailable:
+                "目前無法進行分析。請重新載入此頁面，或使用下方的緊急求助功能。",
+
+            engineReady:
+                "已準備就緒。",
+
+            privacyNotice:
+                "🔒 Scam Shield 在您的裝置上進行分析，不會將您的訊息傳送至外部服務。",
+
+            pasteSuccess:
+                "已成功貼上內容。",
+
+            pasteUnavailable:
+                "無法自動貼上。請直接將內容貼到方框內。",
+
+            clipboardEmpty:
+                "剪貼簿內沒有文字。",
+
+            inputEmpty:
+                "請輸入訊息或網站連結。",
+
+            inputTooLong:
+                "內容過長，無法檢查。請縮短內容後再試。",
+
+            inputCleared:
+                "內容已清除。",
+
+            analysisFailed:
+                "無法完成分析。請透過其他可靠管道核實有關要求。",
+
+            resultHeading:
+                "檢查結果",
+
+            suspiciousTitle:
+                "這看起來很可疑",
+
+            suspiciousDescription:
+                "發現常見的詐騙警訊。請先停止行動，核實情況後再作決定。",
+
+            cautionTitle:
+                "請提高警惕",
+
+            cautionDescription:
+                "發現可能的警訊。請先透過可靠管道核實，再作回應。",
+
+            noIndicatorsTitle:
+                "未發現明顯警訊",
+
+            noIndicatorsDescription:
+                "本機檢查未發現明顯警訊，但這並不代表訊息或網站是安全的。",
+
+            inconclusiveTitle:
+                "無法完成全面檢查",
+
+            inconclusiveDescription:
+                "部分或全部內容無法檢查。請勿因此認為內容是安全的。",
+
+            whatToDo:
+                "我應該怎麼做？",
+
+            resultLimitation:
+    "本機篩查功能有限，無法判定訊息或網站是否安全。採取行動前，請使用可信的網上查證工具，或透過獨立核實的官方聯絡方式查證。",
+
+            officialContacts:
+                "📖 查找官方聯絡方式",
+
+            showDetails:
+                "顯示分析詳情",
+
+            analysisType:
+                "分析類型",
+
+            typeURL:
+                "網站連結",
+
+            typeMessage:
+                "訊息",
+
+            typeMixed:
+                "訊息及網站連結",
+
+            typeUnknown:
+                "無法確定",
+
+            warningSigns:
+                "警訊",
+
+            noFindings:
+                "本機檢查未發現明顯警訊。",
+
+            websiteAnalysis:
+                "網站連結分析",
+
+            urlCoverage:
+                "偵測到 {total} 個連結，已檢查 {checked} 個。",
+
+            noVisibleURLs:
+                "未偵測到可辨識的網站連結。",
+
+            linkNumber:
+                "連結 {number}",
+
+            linkUnavailable:
+                "無法檢查此連結。",
+
+            assumedHTTPS:
+                "此網址假設使用 HTTPS。",
+
+            brandNotChecked:
+                "未核實網站是否屬於官方品牌。",
+
+            analysisCoverage:
+                "檢查了哪些項目？",
+
+            localAnalysis:
+                "本機分析",
+
+            senderIdentity:
+                "發送者身分",
+
+            hiddenLinks:
+                "隱藏連結的實際目的地",
+
+            onlineReputation:
+                "網路信譽",
+
+            notVerified:
+                "未核實",
+
+            notChecked:
+                "未檢查",
+
+            completed:
+                "已完成",
+
+            incomplete:
+                "未完整完成",
+
+            unavailable:
+                "無法使用",
+
+            technicalLimitation:
+                "本機分析無法核實發送者身分、網站內容、重新導向或隱藏連結的實際目的地。",
+
+            alreadyScammed:
+                "已經回應對方或匯款？",
+
+            emergencyDescription:
+                "如果您已提供個人資料、轉帳或允許他人控制您的裝置，請立即採取防護措施。",
+
+            emergencyHelp:
+                "🆘 緊急求助",
+
+            developmentPreview:
+                "開發測試版本",
+
+            unknownFinding:
+                "發現可能的警訊。",
+
+
+            /* Protective advice */
+
+            advice_pause_and_verify:
+                "先停止行動，透過可靠管道核實對方的要求。",
+
+            advice_do_not_open_unverified_links:
+                "不要開啟未經核實的網站連結。",
+
+            advice_do_not_share_sensitive_information:
+                "不要透露密碼、PIN 碼、驗證碼或敏感個人資料。",
+
+            advice_do_not_make_unverified_payments:
+                "在獨立核實對方的要求之前，不要轉帳或付款。",
+
+            advice_do_not_grant_remote_access:
+                "不要安裝遠端控制軟體，也不要允許他人控制您的裝置。",
+
+            advice_contact_family_using_known_number:
+                "使用您原本已知的電話號碼聯絡家人。",
+
+            advice_contact_organisation_independently:
+                "透過自行查找的官方聯絡方式聯絡有關機構。",
+
+            advice_seek_help_from_trusted_person:
+                "與您信任的人商量。",
+
+            advice_some_links_not_checked:
+                "部分連結無法檢查，請勿認為它們是安全的。",
+
+            advice_no_safety_guarantee:
+                "本機檢查無法保證安全。",
+
+
+            /* Message findings */
+
+            finding_M01: "催促或施加壓力",
+            finding_M02: "威脅或聲稱將限制帳戶",
+            finding_M03: "聲稱具有官方身分",
+            finding_M04: "要求提供個人資料",
+            finding_M05: "要求提供密碼或驗證碼",
+            finding_M06: "要求付款或轉帳",
+            finding_M07: "不尋常的付款方式",
+            finding_M08: "不切實際的投資承諾",
+            finding_M09: "聲稱獲獎或可領取獎勵",
+            finding_M10: "要求遠端控制裝置",
+            finding_M11: "要求保密",
+            finding_M12: "可能可疑的網站連結",
+            finding_M13: "可能冒充家人",
+            finding_M14: "偵測到與安全相關的敏感關鍵詞",
+
+
+            /* Combined findings */
+
+            finding_C01: "威脅並催促立即行動",
+            finding_C02: "威脅並要求付款",
+            finding_C03: "聲稱獲獎並要求付款",
+            finding_C04: "可能冒充家人並要求付款",
+            finding_C05: "聲稱具有官方身分並要求提供安全憑證",
+            finding_C06: "要求付款並附上網站連結",
+            finding_C07: "要求保密並付款",
+
+
+            /* URL findings */
+
+            finding_U01: "無效的網址",
+            finding_U01_LENGTH: "網址超出檢查長度限制",
+            finding_U01_CONTROL: "網址包含不尋常的控制字元",
+            finding_U02: "不支援的網址格式",
+            finding_U03: "實際主機名稱之前包含誤導性資訊",
+            finding_U04: "可能冒充知名品牌",
+            finding_U05: "其他主機名稱中嵌入可信網域名稱",
+            finding_U06: "可能仿冒可信主機名稱",
+            finding_U07: "經編碼的國際化網域名稱",
+            finding_U08: "使用數字 IP 位址代替網域名稱",
+            finding_U09: "未加密的 HTTP 連線",
+            finding_U10: "縮短網址服務",
+            finding_U11: "不尋常或可能具有誤導性的網址結構",
+            finding_U12: "網址中包含可能可疑的字詞"
+
+        },
+
+
+        /* ==================================
+           SIMPLIFIED CHINESE
+           ================================== */
+
+        "zh-Hans": {
+
+            tagline: "停一停 · 想一想 · 查一查",
+            home: "首页",
+            language: "语言",
+
+            pageTitle: "🔍 这是诈骗吗？",
+
+            introText:
+                "收到可疑消息、电子邮件或网站链接？",
+
+            introInstruction:
+                "请复制并粘贴到下方。",
+
+            developmentNotice:
+                "开发测试版本。Scam Shield 可以检测常见的诈骗警示，但无法确认消息或网站是否安全。",
+
+            inputLabel:
+                "消息或网站链接",
+
+            inputPlaceholder:
+                "请在此粘贴消息或链接……",
+
+            inputHelp:
+                "您也可以直接在输入框内输入或粘贴文字。",
+
+            paste: "📋 粘贴",
+            checkNow: "立即检查",
+            clear: "清除",
+
+            engineUnavailable:
+                "目前无法进行分析。请重新加载此页面，或使用下方的紧急求助功能。",
+
+            engineReady:
+                "已准备就绪。",
+
+            privacyNotice:
+                "🔒 Scam Shield 在您的设备上进行分析，不会将您的消息发送至外部服务。",
+
+            pasteSuccess:
+                "已成功粘贴内容。",
+
+            pasteUnavailable:
+                "无法自动粘贴。请直接将内容粘贴到输入框内。",
+
+            clipboardEmpty:
+                "剪贴板内没有文字。",
+
+            inputEmpty:
+                "请输入消息或网站链接。",
+
+            inputTooLong:
+                "内容过长，无法检查。请缩短内容后重试。",
+
+            inputCleared:
+                "内容已清除。",
+
+            analysisFailed:
+                "无法完成分析。请通过其他可靠渠道核实有关要求。",
+
+            resultHeading:
+                "检查结果",
+
+            suspiciousTitle:
+                "这看起来很可疑",
+
+            suspiciousDescription:
+                "发现常见的诈骗警示。请先停止行动，核实情况后再作决定。",
+
+            cautionTitle:
+                "请提高警惕",
+
+            cautionDescription:
+                "发现可能的警示。请先通过可靠渠道核实，再作回应。",
+
+            noIndicatorsTitle:
+                "未发现明显警示",
+
+            noIndicatorsDescription:
+                "本地检查未发现明显警示，但这并不代表消息或网站是安全的。",
+
+            inconclusiveTitle:
+                "无法完成全面检查",
+
+            inconclusiveDescription:
+                "部分或全部内容无法检查。请勿因此认为内容是安全的。",
+
+            whatToDo:
+                "我应该怎么做？",
+
+           resultLimitation:
+    "本地筛查功能有限，无法判定消息或网站是否安全。采取行动前，请使用可信的在线查证工具，或通过独立核实的官方联系方式查证。",
+
+            officialContacts:
+                "📖 查找官方联系方式",
+
+            showDetails:
+                "显示分析详情",
+
+            analysisType:
+                "分析类型",
+
+            typeURL:
+                "网站链接",
+
+            typeMessage:
+                "消息",
+
+            typeMixed:
+                "消息及网站链接",
+
+            typeUnknown:
+                "无法确定",
+
+            warningSigns:
+                "警示",
+
+            noFindings:
+                "本地检查未发现明显警示。",
+
+            websiteAnalysis:
+                "网站链接分析",
+
+            urlCoverage:
+                "检测到 {total} 个链接，已检查 {checked} 个。",
+
+            noVisibleURLs:
+                "未检测到可识别的网站链接。",
+
+            linkNumber:
+                "链接 {number}",
+
+            linkUnavailable:
+                "无法检查此链接。",
+
+            assumedHTTPS:
+                "此网址假设使用 HTTPS。",
+
+            brandNotChecked:
+                "未核实网站是否属于官方品牌。",
+
+            analysisCoverage:
+                "检查了哪些项目？",
+
+            localAnalysis:
+                "本地分析",
+
+            senderIdentity:
+                "发送者身份",
+
+            hiddenLinks:
+                "隐藏链接的实际目标地址",
+
+            onlineReputation:
+                "网络信誉",
+
+            notVerified:
+                "未核实",
+
+            notChecked:
+                "未检查",
+
+            completed:
+                "已完成",
+
+            incomplete:
+                "未完整完成",
+
+            unavailable:
+                "无法使用",
+
+            technicalLimitation:
+                "本地分析无法核实发送者身份、网站内容、重定向或隐藏链接的实际目标地址。",
+
+            alreadyScammed:
+                "已经回应对方或转账？",
+
+            emergencyDescription:
+                "如果您已提供个人资料、转账或允许他人控制您的设备，请立即采取防护措施。",
+
+            emergencyHelp:
+                "🆘 紧急求助",
+
+            developmentPreview:
+                "开发测试版本",
+
+            unknownFinding:
+                "发现可能的警示。",
+
+
+            /* Protective advice */
+
+            advice_pause_and_verify:
+                "先停止行动，通过可靠渠道核实对方的要求。",
+
+            advice_do_not_open_unverified_links:
+                "不要打开未经核实的网站链接。",
+
+            advice_do_not_share_sensitive_information:
+                "不要透露密码、PIN 码、验证码或敏感个人资料。",
+
+            advice_do_not_make_unverified_payments:
+                "在独立核实对方的要求之前，不要转账或付款。",
+
+            advice_do_not_grant_remote_access:
+                "不要安装远程控制软件，也不要允许他人控制您的设备。",
+
+            advice_contact_family_using_known_number:
+                "使用您原本已知的电话号码联系家人。",
+
+            advice_contact_organisation_independently:
+                "通过自行查找的官方联系方式联系有关机构。",
+
+            advice_seek_help_from_trusted_person:
+                "与您信任的人商量。",
+
+            advice_some_links_not_checked:
+                "部分链接无法检查，请勿认为它们是安全的。",
+
+            advice_no_safety_guarantee:
+                "本地检查无法保证安全。",
+
+
+            /* Message findings */
+
+            finding_M01: "催促或施加压力",
+            finding_M02: "威胁或声称将限制账户",
+            finding_M03: "声称具有官方身份",
+            finding_M04: "要求提供个人资料",
+            finding_M05: "要求提供密码或验证码",
+            finding_M06: "要求付款或转账",
+            finding_M07: "不寻常的付款方式",
+            finding_M08: "不切实际的投资承诺",
+            finding_M09: "声称获奖或可领取奖励",
+            finding_M10: "要求远程控制设备",
+            finding_M11: "要求保密",
+            finding_M12: "可能可疑的网站链接",
+            finding_M13: "可能冒充家人",
+            finding_M14: "检测到与安全相关的敏感关键词",
+
+
+            /* Combined findings */
+
+            finding_C01: "威胁并催促立即行动",
+            finding_C02: "威胁并要求付款",
+            finding_C03: "声称获奖并要求付款",
+            finding_C04: "可能冒充家人并要求付款",
+            finding_C05: "声称具有官方身份并要求提供安全凭证",
+            finding_C06: "要求付款并附上网站链接",
+            finding_C07: "要求保密并付款",
+
+
+            /* URL findings */
+
+            finding_U01: "无效的网址",
+            finding_U01_LENGTH: "网址超出检查长度限制",
+            finding_U01_CONTROL: "网址包含不寻常的控制字符",
+            finding_U02: "不支持的网址格式",
+            finding_U03: "实际主机名称之前包含误导性信息",
+            finding_U04: "可能冒充知名品牌",
+            finding_U05: "其他主机名称中嵌入可信域名",
+            finding_U06: "可能仿冒可信主机名称",
+            finding_U07: "经编码的国际化域名",
+            finding_U08: "使用数字 IP 地址代替域名",
+            finding_U09: "未加密的 HTTP 连接",
+            finding_U10: "短网址服务",
+            finding_U11: "不寻常或可能具有误导性的网址结构",
+            finding_U12: "网址中包含可能可疑的词语"
+
+        },
+
+
+        /* ==================================
+           BAHASA MELAYU
+           ================================== */
+
+        ms: {
+
+            tagline: "BERHENTI · FIKIR · SEMAK",
+            home: "Utama",
+            language: "Bahasa",
+
+            pageTitle: "🔍 Adakah Ini Penipuan?",
+
+            introText:
+                "Menerima mesej, e-mel atau pautan laman web yang mencurigakan?",
+
+            introInstruction:
+                "Salin dan tampalkannya di bawah.",
+
+            developmentNotice:
+                "Versi ujian pembangunan. Scam Shield mengesan tanda amaran penipuan yang lazim tetapi tidak dapat mengesahkan bahawa mesej atau laman web itu selamat.",
+
+            inputLabel:
+                "Mesej atau pautan laman web",
+
+            inputPlaceholder:
+                "Tampal mesej atau pautan anda di sini...",
+
+            inputHelp:
+                "Anda juga boleh menaip atau menampal teks terus ke dalam kotak ini.",
+
+            paste: "📋 Tampal",
+            checkNow: "SEMAK SEKARANG",
+            clear: "Kosongkan",
+
+            engineUnavailable:
+                "Analisis tidak tersedia. Sila muat semula halaman ini atau gunakan Bantuan Kecemasan di bawah.",
+
+            engineReady:
+                "Sedia untuk semakan.",
+
+            privacyNotice:
+                "🔒 Scam Shield menjalankan analisis pada peranti anda tanpa menghantar mesej anda kepada perkhidmatan luar.",
+
+            pasteSuccess:
+                "Kandungan berjaya ditampal.",
+
+            pasteUnavailable:
+                "Fungsi tampal automatik tidak tersedia. Sila tampal terus ke dalam kotak.",
+
+            clipboardEmpty:
+                "Tiada teks dalam papan klip.",
+
+            inputEmpty:
+                "Sila masukkan mesej atau pautan laman web.",
+
+            inputTooLong:
+                "Kandungan terlalu panjang untuk disemak. Sila pendekkan kandungan dan cuba lagi.",
+
+            inputCleared:
+                "Kandungan telah dikosongkan.",
+
+            analysisFailed:
+                "Analisis tidak dapat diselesaikan. Sila sahkan permintaan melalui saluran yang dipercayai.",
+
+            resultHeading:
+                "Keputusan semakan",
+
+            suspiciousTitle:
+                "Ini kelihatan mencurigakan",
+
+            suspiciousDescription:
+                "Tanda amaran yang lazim dikaitkan dengan penipuan telah dikesan. Berhenti dan sahkan sebelum mengambil tindakan.",
+
+            cautionTitle:
+                "Sila berhati-hati",
+
+            cautionDescription:
+                "Kemungkinan tanda amaran telah dikesan. Sahkan permintaan melalui saluran yang dipercayai sebelum memberikan respons.",
+
+            noIndicatorsTitle:
+                "Tiada tanda amaran yang jelas dikesan",
+
+            noIndicatorsDescription:
+                "Semakan pada peranti tidak mengesan tanda amaran yang jelas. Ini tidak bermakna mesej atau laman web itu selamat.",
+
+            inconclusiveTitle:
+                "Pemeriksaan tidak dapat diselesaikan sepenuhnya",
+
+            inconclusiveDescription:
+                "Sebahagian atau semua kandungan tidak dapat disemak. Jangan anggap kandungan itu selamat.",
+
+            whatToDo:
+                "Apakah yang perlu saya lakukan?",
+
+            resultLimitation:
+    "Saringan pada peranti adalah terhad dan tidak dapat menentukan sama ada mesej atau laman web selamat. Gunakan alat semakan dalam talian yang dipercayai atau hubungi organisasi melalui maklumat hubungan rasmi yang telah disahkan sebelum mengambil tindakan.",
+
+            officialContacts:
+                "📖 Cari Maklumat Hubungan Rasmi",
+
+            showDetails:
+                "Papar Butiran Analisis",
+
+            analysisType:
+                "Jenis analisis",
+
+            typeURL:
+                "Pautan laman web",
+
+            typeMessage:
+                "Mesej",
+
+            typeMixed:
+                "Mesej dan pautan laman web",
+
+            typeUnknown:
+                "Tidak dapat ditentukan",
+
+            warningSigns:
+                "Tanda amaran",
+
+            noFindings:
+                "Tiada tanda amaran yang jelas dikesan melalui semakan pada peranti.",
+
+            websiteAnalysis:
+                "Analisis pautan laman web",
+
+            urlCoverage:
+                "{checked} daripada {total} pautan yang dikesan telah disemak.",
+
+            noVisibleURLs:
+                "Tiada pautan laman web yang dapat dikenal pasti.",
+
+            linkNumber:
+                "Pautan {number}",
+
+            linkUnavailable:
+                "Pautan ini tidak dapat disemak.",
+
+            assumedHTTPS:
+                "HTTPS diandaikan untuk alamat ini.",
+
+            brandNotChecked:
+                "Pemilikan rasmi jenama tidak disahkan.",
+
+            analysisCoverage:
+                "Apakah yang telah disemak?",
+
+            localAnalysis:
+                "Analisis pada peranti",
+
+            senderIdentity:
+                "Identiti penghantar",
+
+            hiddenLinks:
+                "Destinasi pautan tersembunyi",
+
+            onlineReputation:
+                "Reputasi dalam talian",
+
+            notVerified:
+                "Tidak disahkan",
+
+            notChecked:
+                "Tidak disemak",
+
+            completed:
+                "Selesai",
+
+            incomplete:
+                "Tidak lengkap",
+
+            unavailable:
+                "Tidak tersedia",
+
+            technicalLimitation:
+                "Analisis pada peranti tidak dapat mengesahkan penghantar, kandungan laman web, pengalihan alamat atau destinasi pautan tersembunyi.",
+
+            alreadyScammed:
+                "Sudah memberikan respons atau memindahkan wang?",
+
+            emergencyDescription:
+                "Jika anda telah berkongsi maklumat peribadi, memindahkan wang atau memberikan seseorang akses kepada peranti anda, ambil langkah perlindungan sekarang.",
+
+            emergencyHelp:
+                "🆘 Bantuan Kecemasan",
+
+            developmentPreview:
+                "Versi ujian pembangunan",
+
+            unknownFinding:
+                "Kemungkinan tanda amaran telah dikesan.",
+
+
+            /* Protective advice */
+
+            advice_pause_and_verify:
+                "Berhenti dan sahkan permintaan melalui saluran yang dipercayai sebelum mengambil tindakan.",
+
+            advice_do_not_open_unverified_links:
+                "Jangan buka pautan laman web yang belum disahkan.",
+
+            advice_do_not_share_sensitive_information:
+                "Jangan dedahkan kata laluan, PIN, kod pengesahan atau maklumat peribadi sensitif.",
+
+            advice_do_not_make_unverified_payments:
+                "Jangan pindahkan wang atau membuat bayaran sehingga permintaan itu disahkan secara bebas.",
+
+            advice_do_not_grant_remote_access:
+                "Jangan pasang perisian akses jauh atau benarkan sesiapa mengawal peranti anda.",
+
+            advice_contact_family_using_known_number:
+                "Hubungi ahli keluarga menggunakan nombor telefon yang sudah anda ketahui.",
+
+            advice_contact_organisation_independently:
+                "Hubungi organisasi melalui maklumat hubungan rasmi yang anda peroleh sendiri.",
+
+            advice_seek_help_from_trusted_person:
+                "Bincangkan permintaan itu dengan seseorang yang anda percayai.",
+
+            advice_some_links_not_checked:
+                "Sesetengah pautan tidak dapat disemak. Jangan anggap pautan tersebut selamat.",
+
+            advice_no_safety_guarantee:
+                "Semakan pada peranti tidak dapat menjamin keselamatan.",
+
+
+            /* Message findings */
+
+            finding_M01: "Bahasa yang mendesak atau memberi tekanan",
+            finding_M02: "Ancaman atau ugutan sekatan akaun",
+            finding_M03: "Dakwaan mempunyai kuasa rasmi",
+            finding_M04: "Permintaan maklumat peribadi",
+            finding_M05: "Permintaan kata laluan atau kod keselamatan",
+            finding_M06: "Permintaan bayaran atau pemindahan wang",
+            finding_M07: "Kaedah pembayaran luar biasa",
+            finding_M08: "Janji pelaburan yang tidak realistik",
+            finding_M09: "Dakwaan hadiah atau ganjaran",
+            finding_M10: "Permintaan akses jauh kepada peranti",
+            finding_M11: "Permintaan untuk merahsiakan sesuatu",
+            finding_M12: "Pautan laman web yang mungkin mencurigakan",
+            finding_M13: "Kemungkinan penyamaran sebagai ahli keluarga",
+            finding_M14: "Kata kunci sensitif berkaitan keselamatan dikesan",
+
+
+            /* Combined findings */
+
+            finding_C01: "Ancaman disertai desakan segera",
+            finding_C02: "Ancaman disertai permintaan bayaran",
+            finding_C03: "Dakwaan hadiah disertai permintaan bayaran",
+            finding_C04: "Kemungkinan penyamaran sebagai ahli keluarga disertai permintaan bayaran",
+            finding_C05: "Dakwaan kuasa rasmi disertai permintaan maklumat keselamatan",
+            finding_C06: "Permintaan bayaran disertai pautan laman web",
+            finding_C07: "Permintaan merahsiakan sesuatu disertai permintaan bayaran",
+
+
+            /* URL findings */
+
+            finding_U01: "Alamat laman web tidak sah",
+            finding_U01_LENGTH: "Alamat laman web melebihi had semakan",
+            finding_U01_CONTROL: "Alamat laman web mengandungi aksara kawalan luar biasa",
+            finding_U02: "Format alamat laman web tidak disokong",
+            finding_U03: "Maklumat mengelirukan sebelum nama hos sebenar",
+            finding_U04: "Kemungkinan penyamaran jenama",
+            finding_U05: "Nama domain dipercayai disisipkan dalam nama hos lain",
+            finding_U06: "Kemungkinan tiruan nama hos yang dipercayai",
+            finding_U07: "Nama domain antarabangsa yang dikodkan",
+            finding_U08: "Alamat IP berangka digunakan menggantikan nama domain",
+            finding_U09: "Sambungan HTTP tanpa penyulitan",
+            finding_U10: "Perkhidmatan pemendekan pautan laman web",
+            finding_U11: "Struktur URL luar biasa atau berpotensi mengelirukan",
+            finding_U12: "Perkataan yang mungkin mencurigakan dalam alamat laman web"
+
+        }
+
+    };
+
+
+    /* ======================================
+       LANGUAGE VALIDATION
+       ====================================== */
+
+    function normaliseLanguage(language) {
+
+        return SUPPORTED_LANGUAGES.includes(language)
+            ? language
+            : "en";
+
     }
-    if (!["M04", "M05", "M06", "M07", "M10"].includes(rule.id)) return false;
-    const negation = {
-      en: /(?:^|\s)(?:never|do not|don't)\s+$/u,
-      "zh-Hant": /(?:切勿|不要|請勿|不可|不得|禁止)\s*$/u,
-      "zh-Hans": /(?:切勿|不要|请勿|不可|不得|禁止)\s*$/u,
-      ms: /(?:^|\s)jangan\s+$/u
-    };
-    // Only allow a small set of harmless endings, not arbitrary prose.
-    const safeTail = {
-      en: /^(?:(?:with|to) (?:anyone|anybody|anyone else|anybody else)|ever)?$/u,
-      "zh-Hant": /^(?:(?:給|予)任何人)?$/u,
-      "zh-Hans": /^(?:(?:给|予)任何人)?$/u,
-      ms: /^(?:kepada sesiapa(?: pun)?|dengan sesiapa(?: pun)?)?$/u
-    };
-    return Boolean(negation[language]?.test(prefix) && safeTail[language]?.test(tail));
-  }
 
 
-  /* ==========================================
-     FIND RULE MATCHES
-     ========================================== */
+    /* ======================================
+       TRANSLATE TEXT
+       ====================================== */
 
-  function findMatches(text, rule) {
+    function translate(key, language = "en", values = {}) {
 
-    const languages = new Set();
+        const lang = normaliseLanguage(language);
 
-    let matched = false;
+        let result;
 
-    for (const [language, patterns] of
-      Object.entries(rule.patterns)) {
+        if (Object.hasOwn(translations[lang], key)) {
 
-      for (const rawPattern of patterns) {
+            result = translations[lang][key];
 
-        const pattern = normalise(rawPattern);
+        } else if (Object.hasOwn(translations.en, key)) {
 
-        if (!pattern) continue;
+            result = translations.en[key];
 
-        let start = 0;
+        } else {
 
-        while (start < text.length) {
+            result = key;
 
-          const position =
-            text.indexOf(pattern, start);
+        }
 
-          if (position === -1) break;
+        return result.replace(
+            /\{([a-zA-Z0-9_]+)\}/g,
+            (match, name) => {
 
-          const protectedMatch =
-            isProtectiveContext(
-              text,
-              position,
-              pattern,
-              rule,
-              language
+                return Object.hasOwn(values, name)
+                    ? String(values[name])
+                    : match;
+
+            }
+        );
+
+    }
+
+
+    /* ======================================
+       CLASSIFICATION TRANSLATION
+       ====================================== */
+
+    function classificationKeys(classification) {
+
+        switch (classification) {
+
+            case "suspicious":
+
+                return {
+                    title: "suspiciousTitle",
+                    description: "suspiciousDescription"
+                };
+
+            case "caution":
+
+                return {
+                    title: "cautionTitle",
+                    description: "cautionDescription"
+                };
+
+            case "no_local_indicators":
+
+                return {
+                    title: "noIndicatorsTitle",
+                    description: "noIndicatorsDescription"
+                };
+
+            default:
+
+                return {
+                    title: "inconclusiveTitle",
+                    description: "inconclusiveDescription"
+                };
+
+        }
+
+    }
+
+
+    /* ======================================
+       FINDING TRANSLATION
+       ====================================== */
+
+    function translateFinding(id, language = "en") {
+
+        const key = "finding_" + id;
+
+        if (!Object.hasOwn(translations.en, key)) {
+
+            return translate(
+                "unknownFinding",
+                language
             );
 
-          if (!protectedMatch) {
+        }
 
-            matched = true;
-            languages.add(language);
+        return translate(key, language);
 
-          }
+    }
 
-          start = position + pattern.length;
+
+    /* ======================================
+       ADVICE TRANSLATION
+       ====================================== */
+
+    function translateAdvice(id, language = "en") {
+
+        const key = "advice_" + id;
+
+        if (!Object.hasOwn(translations.en, key)) {
+
+            return translate(
+                "advice_pause_and_verify",
+                language
+            );
 
         }
 
-      }
+        return translate(key, language);
 
     }
 
-    if (!matched) return null;
 
-    return {
-      id: rule.id,
-      category: rule.category,
-      severity: rule.severity,
-      languages: Array.from(languages)
-    };
+    /* ======================================
+       APPLY STATIC PAGE TRANSLATIONS
+       ====================================== */
 
-  }
+    function applyLanguage(language, root = document) {
 
+        const lang = normaliseLanguage(language);
 
-  /* ==========================================
-     EXTRACT VISIBLE URLS
+        root.querySelectorAll("[data-i18n]")
+            .forEach(element => {
 
-     Original URLs are used temporarily for
-     local analysis only.
+                const key = element.dataset.i18n;
 
-     They are not included in the final result.
-     ========================================== */
+                element.textContent =
+                    translate(key, lang);
 
-  function extractURLs(message) {
+            });
 
-    // Explicit addresses take precedence over bare domains.
-    // Consume email addresses without treating their domains as links.
-    const pattern = /(?:https?:\/\/|www\.)[^\s<>"'，。！？；、]*|[\p{L}\p{N}._%+\-]+@(?:[\p{L}\p{N}-]+\.)+[\p{L}\p{N}-]+|(?<![\p{L}\p{N}_.@%+\-])(?:[\p{L}\p{N}-]+\.)+(?:xn--[a-z0-9-]+|[\p{L}]{2,63})(?![\p{L}\p{N}_@\-])(?::\d+)?(?:[/?#][^\s<>"'，。！？；、]*)?/giu;
+        root.querySelectorAll("[data-i18n-placeholder]")
+            .forEach(element => {
 
-    const matches = Array.from(message.matchAll(pattern), match => match[0])
-      .filter(value => /^https?:\/\//i.test(value) || !/^[^/?#]*@/.test(value));
+                const key =
+                    element.dataset.i18nPlaceholder;
 
-    const cleaned = matches.map(url => {
+                element.placeholder =
+                    translate(key, lang);
 
-      let value = /^www\.$/i.test(url) ? url : url.replace(/[.,;!?]+$/g, "");
+            });
 
-      // Remove unmatched closing brackets.
+        document.documentElement.lang = lang;
 
-      for (const [open, close] of [
-        ["(", ")"],
-        ["[", "]"],
-        ["{", "}"]
-      ]) {
+        document.title =
+            translate("pageTitle", lang)
+                .replace(/^🔍\s*/, "") +
+            " — Scam Shield";
 
-        while (value.endsWith(close)) {
+        return lang;
 
-          const opens =
-            value.split(open).length - 1;
+    }
 
-          const closes =
-            value.split(close).length - 1;
 
-          if (closes <= opens) break;
+    /* ======================================
+       PROTECT TRANSLATION DATA
+       ====================================== */
 
-          value = value.slice(0, -1);
+    Object.values(translations)
+        .forEach(dictionary => {
 
-        }
-
-      }
-
-      return value;
-
-    });
-
-    const unique = Array.from(
-      new Set(cleaned.filter(Boolean))
-    );
-
-    return {
-
-      urls: unique.slice(0, MAX_URLS),
-
-      total: unique.length,
-
-      truncated: unique.length > MAX_URLS
-
-    };
-
-  }
-  /* ==========================================
-     LOCAL URL ANALYSIS
-     ========================================== */
-
-  function analyseURLs(extracted) {
-
-    const engine = global.ScamShieldURL;
-
-    const results = [];
-
-    let checkedCount = 0;
-    let failedCount = 0;
-
-    const available = Boolean(
-      engine &&
-      typeof engine.analyze === "function"
-    );
-
-    for (let i = 0; i < extracted.urls.length; i++) {
-
-      if (!available) {
-
-        failedCount++;
-
-        results.push({
-          index: i + 1,
-          valid: false,
-          classification: "inconclusive",
-          reason: "url_engine_unavailable",
-          hostname: null,
-          findings: []
-        });
-
-        continue;
-
-      }
-
-      try {
-
-        const result =
-          engine.analyze(extracted.urls[i]);
-
-        if (
-          !result ||
-          !result.valid ||
-          ![
-            "suspicious_indicators",
-            "caution",
-            "no_local_indicators"
-          ].includes(result.classification)
-        ) {
-
-          failedCount++;
-
-          results.push({
-
-            index: i + 1,
-
-            valid: false,
-
-            classification: "inconclusive",
-
-            reason: "invalid_or_unsupported_url",
-
-            hostname: null,
-
-            findings: []
-
-          });
-
-          continue;
-
-        }
-
-        checkedCount++;
-
-        const classification =
-          result.classification ===
-            "suspicious_indicators"
-            ? "suspicious"
-            : result.classification;
-
-        results.push({
-
-          index: i + 1,
-
-          valid: true,
-
-          classification,
-
-          hostname: result.hostname,
-
-          protocol: result.protocol,
-
-          assumedHTTPS:
-            result.assumedHTTPS === true,
-
-          brandCheckPerformed:
-            result.brandCheckPerformed === true,
-
-          findings: Array.isArray(result.findings)
-            ? result.findings.map(finding => ({
-                id: finding.id,
-                severity: finding.severity
-              }))
-            : []
+            Object.freeze(dictionary);
 
         });
 
-      } catch (error) {
+    Object.freeze(translations);
+    Object.freeze(SUPPORTED_LANGUAGES);
 
-        failedCount++;
 
-        results.push({
+    /* ======================================
+       PUBLIC MODULE
+       ====================================== */
 
-          index: i + 1,
+    global.ScamShieldInvestigationI18n =
+        Object.freeze({
 
-          valid: false,
+            version: VERSION,
 
-          classification: "inconclusive",
+            supportedLanguages:
+                SUPPORTED_LANGUAGES,
 
-          reason: "url_analysis_failed",
+            translations,
 
-          hostname: null,
+            normaliseLanguage,
 
-          findings: []
+            translate,
+
+            classificationKeys,
+
+            translateFinding,
+
+            translateAdvice,
+
+            applyLanguage
 
         });
-
-      }
-
-    }
-
-    let status;
-
-    if (extracted.total === 0) {
-
-      status = "no_visible_urls";
-
-    } else if (!available) {
-
-      status = "unavailable";
-
-    } else if (
-      failedCount > 0 ||
-      extracted.truncated
-    ) {
-
-      status = "incomplete";
-
-    } else {
-
-      status = "completed";
-
-    }
-
-    return {
-
-      engineVersion:
-        available ? engine.version : null,
-
-      available,
-
-      status,
-
-      detectedCount: extracted.total,
-
-      checkedCount,
-
-      failedCount,
-
-      uncheckedCount:
-        extracted.total - checkedCount,
-
-      truncated: extracted.truncated,
-
-      results
-
-    };
-
-  }
-
-
-  /* ==========================================
-     CONTEXTUAL COMBINATIONS
-     ========================================== */
-
-  function applyCombinations(findings, urlCount) {
-
-    const ids = new Set(
-      findings.map(finding => finding.id)
-    );
-
-    const combinations = [];
-
-    function add(id, category) {
-
-      combinations.push({
-
-        id,
-        category,
-        severity: "high"
-
-      });
-
-    }
-
-    if (ids.has("M02") && ids.has("M01")) {
-
-      add("C01", "threat_and_urgency");
-
-    }
-
-    if (ids.has("M02") && ids.has("M06")) {
-
-      add("C02", "threat_and_payment");
-
-    }
-
-    if (ids.has("M09") && ids.has("M06")) {
-
-      add("C03", "prize_and_payment");
-
-    }
-
-    if (ids.has("M13") && ids.has("M06")) {
-
-      add("C04", "family_and_payment");
-
-    }
-
-    if (ids.has("M03") && ids.has("M05")) {
-
-      add("C05", "authority_and_credentials");
-
-    }
-
-if (ids.has("M06") && urlCount > 0) {
-
-  combinations.push({
-
-    id: "C06",
-    category: "payment_and_link",
-    severity: "low"
-
-  });
-
-}
-
-    if (ids.has("M11") && ids.has("M06")) {
-
-      add("C07", "secrecy_and_payment");
-
-    }
-
-    return combinations;
-
-  }
-
-
-  /* ==========================================
-     M12 — URL FINDINGS
-     ========================================== */
-
-  function createURLFinding(urlAnalysis) {
-
-    const suspiciousCount =
-      urlAnalysis.results.filter(
-        result =>
-          result.classification === "suspicious"
-      ).length;
-
-    const cautionCount =
-      urlAnalysis.results.filter(
-        result =>
-          result.classification === "caution"
-      ).length;
-
-    if (suspiciousCount === 0 &&
-        cautionCount === 0) {
-
-      return null;
-
-    }
-
-    return {
-
-      id: "M12",
-
-      category: "suspicious_links",
-
-      severity:
-        suspiciousCount > 0 ? "high" : "low",
-
-      suspiciousCount,
-
-      cautionCount
-
-    };
-
-  }
-
-
-  /* ==========================================
-     CLASSIFICATION
-     ========================================== */
-
-  function classify(findings) {
-
-    if (findings.some(
-      f => f.severity === "high"
-    )) {
-
-      return "suspicious";
-
-    }
-
-    const mediumCount = findings.filter(
-      f => f.severity === "medium"
-    ).length;
-
-    if (mediumCount >= 2) {
-
-      return "suspicious";
-
-    }
-
-    if (findings.length > 0) {
-
-      return "caution";
-
-    }
-
-    return "no_local_indicators";
-
-  }
-
-
-  function combinedClassification(
-    findings,
-    urlAnalysis
-  ) {
-
-    const classification = classify(findings);
-
-    // Never downgrade an existing warning.
-
-    if (
-      classification === "suspicious" ||
-      classification === "caution"
-    ) {
-
-      return classification;
-
-    }
-
-    if (
-      urlAnalysis.status === "unavailable" ||
-      urlAnalysis.status === "incomplete"
-    ) {
-
-      return "inconclusive";
-
-    }
-
-    return classification;
-
-  }
-
-
-  /* ==========================================
-     PROTECTIVE ADVICE
-     ========================================== */
-
-  function generateAdvice(findings, urlAnalysis) {
-
-    const ids = new Set(
-      findings.map(finding => finding.id)
-    );
-
-    const advice = new Set();
-
-    advice.add("pause_and_verify");
-
-    if (urlAnalysis.detectedCount > 0) {
-
-      advice.add(
-        "do_not_open_unverified_links"
-      );
-
-    }
-
-    if (ids.has("M04") || ids.has("M05")) {
-
-      advice.add(
-        "do_not_share_sensitive_information"
-      );
-
-    }
-
-    if (
-      ids.has("M06") ||
-      ids.has("M07") ||
-      ids.has("M08") ||
-      ids.has("M09")
-    ) {
-
-      advice.add(
-        "do_not_make_unverified_payments"
-      );
-
-    }
-
-    if (ids.has("M10")) {
-
-      advice.add(
-        "do_not_grant_remote_access"
-      );
-
-    }
-
-    if (ids.has("M13")) {
-
-      advice.add(
-        "contact_family_using_known_number"
-      );
-
-    }
-
-    if (ids.has("M03") || ids.has("M02")) {
-
-      advice.add(
-        "contact_organisation_independently"
-      );
-
-    }
-
-    if (ids.has("M11")) {
-
-      advice.add(
-        "seek_help_from_trusted_person"
-      );
-
-    }
-
-    if (
-      urlAnalysis.status === "unavailable" ||
-      urlAnalysis.status === "incomplete"
-    ) {
-
-      advice.add("some_links_not_checked");
-
-    }
-
-    advice.add("no_safety_guarantee");
-
-    return Array.from(advice);
-
-  }
-
-
-  /* ==========================================
-     INCONCLUSIVE RESULT
-     ========================================== */
-
-  function inconclusive(reason) {
-
-    return {
-
-      engineVersion: VERSION,
-
-      valid: false,
-
-      classification: "inconclusive",
-
-      reason,
-
-      findingCount: 0,
-
-      findings: [],
-
-      urlCount: 0,
-
-      urlAnalysisPerformed: false,
-
-      urlAnalysis: null,
-
-      senderVerified: false,
-
-      onlineReputation: "not_checked",
-
-      advice: [
-        "pause_and_verify",
-        "no_safety_guarantee"
-      ]
-
-    };
-
-  }
-
-
-  /* ==========================================
-     MAIN ANALYSIS FUNCTION
-     ========================================== */
-
-  function analyse(message) {
-
-    if (typeof message !== "string") {
-
-      return inconclusive("invalid_input");
-
-    }
-
-    if (message.length > MAX_LENGTH) {
-
-      return inconclusive("message_too_long");
-
-    }
-
-    const text = normalise(message);
-
-    if (!text) {
-
-      return inconclusive("empty_message");
-
-    }
-
-    const dictionary =
-      global.ScamShieldMessageRules;
-
-    if (
-      !dictionary ||
-      !Array.isArray(dictionary.rules)
-    ) {
-
-      return inconclusive("rules_unavailable");
-
-    }
-
-
-    const findings = [];
-
-    for (const rule of dictionary.rules) {
-
-      const finding = findMatches(text, rule);
-
-      if (finding) {
-
-        findings.push(finding);
-
-      }
-
-    }
-
-    const extracted = extractURLs(message);
-
-    const combinations = applyCombinations(
-      findings,
-      extracted.total
-    );
-
-    findings.push(...combinations);
-
-    const messageClassification =
-      classify(findings);
-
-    const urlAnalysis =
-      analyseURLs(extracted);
-
-    const urlFinding =
-      createURLFinding(urlAnalysis);
-
-    if (urlFinding) {
-
-      findings.push(urlFinding);
-
-    }
-
-    findings.sort((a, b) =>
-      severityWeight[b.severity] -
-      severityWeight[a.severity]
-    );
-
-    return {
-
-      engineVersion: VERSION,
-
-      rulesVersion: dictionary.version,
-
-      valid: true,
-
-      classification: combinedClassification(
-        findings,
-        urlAnalysis
-      ),
-
-      messageClassification,
-
-      findingCount: findings.length,
-
-      findings,
-
-      urlCount: extracted.total,
-
-      urlExtractionTruncated:
-        extracted.truncated,
-
-      urlAnalysisPerformed:
-        urlAnalysis.checkedCount > 0,
-
-      urlAnalysis,
-
-      senderVerified: false,
-
-      hiddenLinksChecked: false,
-
-      onlineReputation: "not_checked",
-
-      advice: generateAdvice(
-        findings,
-        urlAnalysis
-      )
-
-    };
-
-  }
-
-
-  /* ==========================================
-     PUBLIC MODULE
-     ========================================== */
-
-  global.ScamShieldMessageEngine = Object.freeze({
-
-    version: VERSION,
-
-    maxLength: MAX_LENGTH,
-
-    maxURLs: MAX_URLS,
-
-    analyse
-
-  });
 
 })(globalThis);
