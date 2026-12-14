@@ -1,7 +1,7 @@
 /* ==========================================
    SCAM SHIELD
    Local Message Analysis Engine
-   Version: 1.0.0-dev.8
+   Version: 1.0.0-dev.9
 
    Integrated local URL analysis
 
@@ -14,7 +14,7 @@
 
   "use strict";
 
-  const VERSION = "1.0.0-dev.8";
+  const VERSION = "1.0.0-dev.9";
   const MAX_LENGTH = 30000;
   const MAX_URLS = 20;
 
@@ -624,7 +624,11 @@ if (ids.has("M06") && urlCount > 0) {
 
     }
 
-    if (ids.has("M04") || ids.has("M05")) {
+    if (
+     ids.has("M04") ||
+     ids.has("M05") ||
+     ids.has("M14")
+   ) {
 
       advice.add(
         "do_not_share_sensitive_information"
@@ -786,6 +790,15 @@ if (ids.has("M06") && urlCount > 0) {
 
     }
 
+    // Avoid overlapping credential warnings.
+if (findings.some(f => f.id === "M05")) {
+  const index = findings.findIndex(f => f.id === "M14");
+
+  if (index !== -1) {
+    findings.splice(index, 1);
+  }
+}
+     
     const extracted = extractURLs(message);
 
     const combinations = applyCombinations(
