@@ -119,9 +119,9 @@
                 "What should I do?",
 
             resultLimitation:
-                "No local check can guarantee that a message or website is safe. Always verify important requests independently.",
-
-            officialContacts:
+    "Local screening is limited. It cannot determine whether a message or website is safe. Use trusted online investigation tools or independently verified official contacts before taking action.",
+            
+           officialContacts:
                 "📖 Find Official Contacts",
 
             showDetails:
@@ -266,6 +266,7 @@
             finding_M11: "Request for secrecy",
             finding_M12: "Potentially suspicious website links",
             finding_M13: "Possible family impersonation",
+            finding_M14: "Sensitive security-related keywords detected",
 
 
             /* Combined findings */
@@ -394,7 +395,7 @@
                 "我應該怎麼做？",
 
             resultLimitation:
-                "本機檢查無法保證訊息或網站的安全性。重要要求應透過可靠管道獨立核實。",
+    "本機篩查功能有限，無法判定訊息或網站是否安全。採取行動前，請使用可信的網上查證工具，或透過獨立核實的官方聯絡方式查證。",
 
             officialContacts:
                 "📖 查找官方聯絡方式",
@@ -541,6 +542,7 @@
             finding_M11: "要求保密",
             finding_M12: "可能可疑的網站連結",
             finding_M13: "可能冒充家人",
+            finding_M14: "偵測到與安全相關的敏感關鍵詞",
 
 
             /* Combined findings */
@@ -668,8 +670,8 @@
             whatToDo:
                 "我应该怎么做？",
 
-            resultLimitation:
-                "本地检查无法保证消息或网站的安全性。重要要求应通过可靠渠道独立核实。",
+           resultLimitation:
+    "本地筛查功能有限，无法判定消息或网站是否安全。采取行动前，请使用可信的在线查证工具，或通过独立核实的官方联系方式查证。",
 
             officialContacts:
                 "📖 查找官方联系方式",
@@ -816,6 +818,7 @@
             finding_M11: "要求保密",
             finding_M12: "可能可疑的网站链接",
             finding_M13: "可能冒充家人",
+            finding_M14: "检测到与安全相关的敏感关键词",
 
 
             /* Combined findings */
@@ -944,7 +947,7 @@
                 "Apakah yang perlu saya lakukan?",
 
             resultLimitation:
-                "Semakan pada peranti tidak dapat menjamin keselamatan mesej atau laman web. Sentiasa sahkan permintaan penting melalui saluran yang dipercayai.",
+    "Saringan pada peranti adalah terhad dan tidak dapat menentukan sama ada mesej atau laman web selamat. Gunakan alat semakan dalam talian yang dipercayai atau hubungi organisasi melalui maklumat hubungan rasmi yang telah disahkan sebelum mengambil tindakan.",
 
             officialContacts:
                 "📖 Cari Maklumat Hubungan Rasmi",
@@ -1091,6 +1094,7 @@
             finding_M11: "Permintaan untuk merahsiakan sesuatu",
             finding_M12: "Pautan laman web yang mungkin mencurigakan",
             finding_M13: "Kemungkinan penyamaran sebagai ahli keluarga",
+            finding_M14: "Kata kunci sensitif berkaitan keselamatan dikesan",
 
 
             /* Combined findings */
