@@ -1,7 +1,7 @@
 /* ==========================================
    SCAM SHIELD
    Multilingual Message Detection Rules
-   Version: 1.0.0-dev.2
+   Version: 1.0.0-dev.3
 
    Supported languages:
    English, Traditional Chinese,
@@ -238,19 +238,31 @@
       severity: "high",
 
       patterns: {
-        en: [
-          "send your otp",
-          "share your otp",
-          "provide your otp",
-          "send us your otp",
-          "send your password",
-          "provide your password",
-          "send your pin",
-          "send your security code",
-          "send your verification code",
-          "provide your tac",
-          "share your tac"
-        ],
+en: [
+  "send your otp",
+  "share your otp",
+  "provide your otp",
+  "send us your otp",
+  "send otp",
+  "give me your otp",
+  "tell me your otp",
+  "send your password",
+  "provide your password",
+  "send password",
+  "give me your password",
+  "give me the password",
+  "tell me your password",
+  "share your password",
+  "provide password",
+  "send your pin",
+  "send your security code",
+  "send your verification code",
+  "provide your tac",
+  "share your tac",
+  "send verification code",
+  "tell me your pin",
+  "send your login credentials"
+],
 
         "zh-Hant": [
           "提供驗證碼",
@@ -676,7 +688,7 @@
      ========================================== */
 
   global.ScamShieldMessageRules = {
-    version: "1.0.0-dev.2",
+    version: "1.0.0-dev.3",
 
     supportedLanguages: [
       "en",
