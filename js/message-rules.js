@@ -1,7 +1,7 @@
 /* ==========================================
    SCAM SHIELD
    Multilingual Message Detection Rules
-   Version: 1.0.0-dev.3
+   Version: 1.0.0-dev.4
 
    Supported languages:
    English, Traditional Chinese,
@@ -297,7 +297,60 @@ en: [
       }
     },
 
+/* M14 — Sensitive keyword indicators */
 
+{
+  id: "M14",
+  category: "sensitive_keywords",
+  severity: "low",
+
+  patterns: {
+    en: [
+      "password",
+      "passcode",
+      "otp",
+      "pin",
+      "tac",
+      "cvv",
+      "cvc",
+      "verification code",
+      "security code",
+      "login credentials",
+      "one-time password",
+      "recovery phrase",
+      "seed phrase",
+      "private key"
+    ],
+
+    "zh-Hant": [
+      "密碼",
+      "驗證碼",
+      "安全碼",
+      "登入憑證",
+      "助記詞",
+      "私鑰"
+    ],
+
+    "zh-Hans": [
+      "密码",
+      "验证码",
+      "安全码",
+      "登录凭证",
+      "助记词",
+      "私钥"
+    ],
+
+    ms: [
+      "kata laluan",
+      "kod pengesahan",
+      "kod keselamatan",
+      "nombor pin",
+      "kod tac",
+      "kod otp",
+      "kunci peribadi"
+    ]
+  }
+},
     /* M06 — Payment demands */
 
     {
@@ -688,7 +741,7 @@ en: [
      ========================================== */
 
   global.ScamShieldMessageRules = {
-    version: "1.0.0-dev.3",
+    version: "1.0.0-dev.4",
 
     supportedLanguages: [
       "en",
