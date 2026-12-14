@@ -1,7 +1,7 @@
 /* ==========================================
    SCAM SHIELD
    Local Message Analysis Engine
-   Version: 1.0.0-dev.7
+   Version: 1.0.0-dev.8
 
    Integrated local URL analysis
 
@@ -14,7 +14,7 @@
 
   "use strict";
 
-  const VERSION = "1.0.0-dev.7";
+  const VERSION = "1.0.0-dev.8";
   const MAX_LENGTH = 30000;
   const MAX_URLS = 20;
 
@@ -113,6 +113,23 @@
             text.indexOf(pattern, start);
 
           if (position === -1) break;
+
+          // M14: Match Latin-script keywords as complete words.
+if (
+  rule.id === "M14" &&
+  (language === "en" || language === "ms")
+) {
+  const before = text[position - 1] || "";
+  const after = text[position + pattern.length] || "";
+
+  if (
+    /[\p{L}\p{N}_]/u.test(before) ||
+    /[\p{L}\p{N}_]/u.test(after)
+  ) {
+    start = position + pattern.length;
+    continue;
+  }
+} 
 
           const protectedMatch =
             isProtectiveContext(
