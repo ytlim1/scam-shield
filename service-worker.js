@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "scam-shield-v0.3.0-dev.12";
+const CACHE_NAME = "scam-shield-v0.3.0-dev.13";
 
 const APP_FILES = [
   "./",
