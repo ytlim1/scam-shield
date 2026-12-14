@@ -1,7 +1,7 @@
 /* ==========================================
    SCAM SHIELD
    Unified Investigation Interface Controller
-   Version: 1.0.0-dev.1
+   Version: 1.0.0-dev.2
 
    Local analysis
    Four-language interface
@@ -14,7 +14,7 @@
 
     "use strict";
 
-    const VERSION = "1.0.0-dev.1";
+    const VERSION = "1.0.0-dev.2";
 
     const LANGUAGE_KEY = "scamShieldLanguage";
 
@@ -960,6 +960,8 @@
 
             renderCoverage(result);
 
+            const recommendation = document.getElementById("onlineRecommendation");
+            if (recommendation) recommendation.hidden = classification === "suspicious";
             elements.resultPanel.hidden = false;
 
             if (moveFocus) {
