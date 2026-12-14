@@ -649,20 +649,20 @@
             suspiciousDescription:
                 "发现常见的诈骗警示。请先停止行动，核实情况后再作决定。",
 
-            cautionTitle:
-                "请提高警惕",
+                        cautionTitle:
+                "发现可能的警示",
 
             cautionDescription:
                 "发现可能的警示。请先通过可靠渠道核实，再作回应。",
 
             noIndicatorsTitle:
-                "未发现明显警示",
+                "无法判定",
 
             noIndicatorsDescription:
-    "基本筛查无法判定此内容是否安全，建议进一步查证。",,
+                "基本筛查无法判定此内容是否安全，建议进一步查证。",
 
             inconclusiveTitle:
-                "无法完成全面检查",
+                "检查未完成",
 
             inconclusiveDescription:
                 "部分或全部内容无法检查。请勿因此认为内容是安全的。",
