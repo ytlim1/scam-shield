@@ -1,7 +1,7 @@
 /* ==========================================
    SCAM SHIELD
    Investigation Interface Translations
-   Version: 1.0.0-dev.3
+   Version: 1.0.0-dev.4
 
    English
    Traditional Chinese
@@ -13,7 +13,7 @@
 
     "use strict";
 
-    const VERSION = "1.0.0-dev.3";
+    const VERSION = "1.0.0-dev.4";
 
     const SUPPORTED_LANGUAGES = [
         "en",
@@ -29,6 +29,20 @@
            ================================== */
 
         en: {
+            onlineTitle: "Online investigation",
+            onlineRecommend: "This does not mean it is safe. Further online investigation is strongly recommended before taking action.",
+            onlineJump: "Open online investigation tools",
+            externalPrivacy: "Do not submit private links, passwords, security codes or personal information. External services have their own privacy policies.",
+            hostHelp: "For a single website address in the box above, copy its hostname, then paste it into a checker. A hostname check may miss dangerous individual pages.",
+            copyHost: "Copy hostname",
+            hostCopied: "Hostname copied.",
+            hostInvalid: "Enter one website address above first.",
+            hostManual: "Copy the displayed hostname manually.",
+            externalLimit: "A favourable result does not guarantee safety. Verify independently.",
+            offlineExternal: "Internet appears unavailable. Wait before taking risky action; use official contacts or emergency help.",
+            officialResources: "Official scam resources",
+            externalInstruction: "Open a service below and submit only information you have reviewed.",
+
 
             tagline: "STOP · THINK · VERIFY",
             home: "Home",
@@ -55,7 +69,7 @@
                 "You can also type or paste directly into the box.",
 
             paste: "📋 Paste",
-            checkNow: "CHECK NOW",
+            checkNow: "Basic Screening",
             clear: "Clear",
 
             engineUnavailable:
@@ -305,6 +319,20 @@
            ================================== */
 
         "zh-Hant": {
+            onlineTitle: "網上查證",
+            onlineRecommend: "這不代表安全。採取行動前，強烈建議進一步網上查證。",
+            onlineJump: "開啟網上查證工具",
+            externalPrivacy: "請勿提交私人連結、密碼、驗證碼或個人資料。外部服務有各自的私隱政策。",
+            hostHelp: "若上方只有一個網址，可複製其主機名稱，再貼到查證工具。僅查主機名稱可能漏掉危險網頁。",
+            copyHost: "複製主機名稱",
+            hostCopied: "已複製主機名稱。",
+            hostInvalid: "請先在上方輸入一個網址。",
+            hostManual: "請手動複製顯示的主機名稱。",
+            externalLimit: "查證結果良好也不保證安全。請獨立核實。",
+            offlineExternal: "目前似乎沒有網路。請暫緩有風險的行動，使用官方聯絡方式或緊急求助。",
+            officialResources: "官方防詐資源",
+            externalInstruction: "開啟下方服務，只提交您已檢閱的資料。",
+
 
             tagline: "停一停 · 想一想 · 查一查",
             home: "首頁",
@@ -331,7 +359,7 @@
                 "您也可以直接在方框內輸入或貼上文字。",
 
             paste: "📋 貼上",
-            checkNow: "立即檢查",
+            checkNow: "基本篩查",
             clear: "清除",
 
             engineUnavailable:
@@ -581,6 +609,20 @@
            ================================== */
 
         "zh-Hans": {
+            onlineTitle: "在线查证",
+            onlineRecommend: "这不代表安全。采取行动前，强烈建议进一步在线查证。",
+            onlineJump: "打开在线查证工具",
+            externalPrivacy: "请勿提交私人链接、密码、验证码或个人信息。外部服务有各自的隐私政策。",
+            hostHelp: "若上方只有一个网址，可复制其主机名，再粘贴到查证工具。仅查主机名可能漏掉危险网页。",
+            copyHost: "复制主机名",
+            hostCopied: "已复制主机名。",
+            hostInvalid: "请先在上方输入一个网址。",
+            hostManual: "请手动复制显示的主机名。",
+            externalLimit: "查证结果良好也不保证安全。请独立核实。",
+            offlineExternal: "目前似乎没有网络。请暂缓有风险的行动，使用官方联系方式或紧急求助。",
+            officialResources: "官方反诈资源",
+            externalInstruction: "打开下方服务，只提交您已检查的信息。",
+
 
             tagline: "停一停 · 想一想 · 查一查",
             home: "首页",
@@ -607,7 +649,7 @@
                 "您也可以直接在输入框内输入或粘贴文字。",
 
             paste: "📋 粘贴",
-            checkNow: "立即检查",
+            checkNow: "基本筛查",
             clear: "清除",
 
             engineUnavailable:
@@ -857,6 +899,20 @@
            ================================== */
 
         ms: {
+            onlineTitle: "Semakan dalam talian",
+            onlineRecommend: "Ini tidak bermakna ia selamat. Semakan lanjut dalam talian amat disarankan sebelum bertindak.",
+            onlineJump: "Buka alat semakan dalam talian",
+            externalPrivacy: "Jangan hantar pautan peribadi, kata laluan, kod keselamatan atau maklumat peribadi. Perkhidmatan luar mempunyai dasar privasi sendiri.",
+            hostHelp: "Jika kotak di atas mengandungi satu alamat laman web, salin nama hos dan tampal ke alat semakan. Semakan nama hos mungkin terlepas halaman berbahaya.",
+            copyHost: "Salin nama hos",
+            hostCopied: "Nama hos disalin.",
+            hostInvalid: "Masukkan satu alamat laman web di atas dahulu.",
+            hostManual: "Salin nama hos yang dipaparkan secara manual.",
+            externalLimit: "Keputusan yang baik tidak menjamin keselamatan. Sahkan secara bebas.",
+            offlineExternal: "Internet nampaknya tidak tersedia. Tangguhkan tindakan berisiko; gunakan hubungan rasmi atau bantuan kecemasan.",
+            officialResources: "Sumber rasmi penipuan",
+            externalInstruction: "Buka perkhidmatan di bawah dan hantar hanya maklumat yang telah anda semak.",
+
 
             tagline: "BERHENTI · FIKIR · SEMAK",
             home: "Utama",
@@ -883,7 +939,7 @@
                 "Anda juga boleh menaip atau menampal teks terus ke dalam kotak ini.",
 
             paste: "📋 Tampal",
-            checkNow: "SEMAK SEKARANG",
+            checkNow: "Saringan asas",
             clear: "Kosongkan",
 
             engineUnavailable:
