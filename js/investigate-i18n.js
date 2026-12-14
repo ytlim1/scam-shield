@@ -1,7 +1,7 @@
 /* ==========================================
    SCAM SHIELD
    Investigation Interface Translations
-   Version: 1.0.0-dev.1
+   Version: 1.0.0-dev.2
 
    English
    Traditional Chinese
@@ -13,7 +13,7 @@
 
     "use strict";
 
-    const VERSION = "1.0.0-dev.1";
+    const VERSION = "1.0.0-dev.2";
 
     const SUPPORTED_LANGUAGES = [
         "en",
@@ -107,7 +107,7 @@
                 "No obvious warning signs found",
 
             noIndicatorsDescription:
-                "The local check found no obvious warning signs. This does not mean the message or website is safe.",
+    "Basic screening cannot determine whether this content is safe. Further verification is recommended.",
 
             inconclusiveTitle:
                 "Unable to check fully",
@@ -146,7 +146,7 @@
                 "Warning signs",
 
             noFindings:
-                "No obvious local warning signs were detected.",
+    "Basic screening cannot determine whether this content is safe. Further verification is recommended.",
 
             websiteAnalysis:
                 "Website link analysis",
@@ -383,7 +383,7 @@
                 "未發現明顯警訊",
 
             noIndicatorsDescription:
-                "本機檢查未發現明顯警訊，但這並不代表訊息或網站是安全的。",
+    "基本篩查無法判定此內容是否安全，建議進一步查證。",
 
             inconclusiveTitle:
                 "無法完成全面檢查",
@@ -422,7 +422,7 @@
                 "警訊",
 
             noFindings:
-                "本機檢查未發現明顯警訊。",
+    "基本篩查無法判定此內容是否安全，建議進一步查證。",
 
             websiteAnalysis:
                 "網站連結分析",
@@ -659,7 +659,7 @@
                 "未发现明显警示",
 
             noIndicatorsDescription:
-                "本地检查未发现明显警示，但这并不代表消息或网站是安全的。",
+    "基本筛查无法判定此内容是否安全，建议进一步查证。",,
 
             inconclusiveTitle:
                 "无法完成全面检查",
@@ -698,7 +698,7 @@
                 "警示",
 
             noFindings:
-                "本地检查未发现明显警示。",
+    "基本筛查无法判定此内容是否安全，建议进一步查证。",
 
             websiteAnalysis:
                 "网站链接分析",
@@ -935,7 +935,7 @@
                 "Tiada tanda amaran yang jelas dikesan",
 
             noIndicatorsDescription:
-                "Semakan pada peranti tidak mengesan tanda amaran yang jelas. Ini tidak bermakna mesej atau laman web itu selamat.",
+    "Saringan asas tidak dapat menentukan sama ada kandungan ini selamat. Semakan lanjut disarankan.",
 
             inconclusiveTitle:
                 "Pemeriksaan tidak dapat diselesaikan sepenuhnya",
@@ -974,7 +974,7 @@
                 "Tanda amaran",
 
             noFindings:
-                "Tiada tanda amaran yang jelas dikesan melalui semakan pada peranti.",
+    "Saringan asas tidak dapat menentukan sama ada kandungan ini selamat. Semakan lanjut disarankan.",
 
             websiteAnalysis:
                 "Analisis pautan laman web",
