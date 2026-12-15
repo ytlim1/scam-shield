@@ -93,7 +93,7 @@ const emergencyTranslations = {
       "Contact details are not enabled in this development preview. Obtain official contact information independently.",
 
      
-    directoryLink: "Open Trusted Directory (new tab)",
+    directoryLink: "Open Official Contacts (new tab)",
 
     directoryAlternative:
       "If your bank is not listed, use its independently verified official contact channels.",
@@ -186,7 +186,7 @@ const emergencyTranslations = {
       "如果您的裝置可能已遭入侵，請使用另一部可信任的裝置。",
 
     dangerTitle:
-      "人身安全面臨即時危險？",
+      "您目前是否有人身危險？",
 
     dangerText:
       "請立即聯絡當地緊急救援服務，切勿等待 Scam Shield。",
@@ -240,7 +240,7 @@ const emergencyTranslations = {
     cash_by_post: "郵寄現金",
 
      
-   directoryLink: "開啟可信聯絡名錄（新分頁）",
+   directoryLink: "開啟官方聯絡資訊（新分頁）",
 
    directoryAlternative:
       "若您的銀行未列於名錄中，請使用經獨立核實的官方聯絡方式。",
@@ -336,7 +336,7 @@ const emergencyTranslations = {
       "如果您的设备可能已遭入侵，请使用另一台可信设备。",
 
     dangerTitle:
-      "人身安全面临即时危险？",
+      "您目前是否有人身危险？",
 
     dangerText:
       "请立即联系当地紧急救援服务，切勿等待 Scam Shield。",
@@ -390,7 +390,7 @@ const emergencyTranslations = {
     cash_by_post: "邮寄现金",
 
     
-   directoryLink: "打开可信联系名录（新标签页）",
+   directoryLink: "打开官方联系信息（新标签页）",
 
    directoryAlternative:
      "若您的银行未列于名录中，请使用经独立核实的官方联系方式。",
@@ -540,13 +540,13 @@ const emergencyTranslations = {
     cash_by_post: "Wang tunai melalui pos",
 
      
-    directoryLink: "Buka Direktori Dipercayai (tab baharu)",
+    directoryLink: "Buka Direktori Rasmi (tab baharu)",
 
     directoryAlternative:
-      "Jika bank anda tidak disenaraikan, gunakan saluran hubungan rasmi yang disahkan secara bebas.",
+      "Jika bank anda tidak disenaraikan, gunakan saluran rasmi yang telah anda sahkan sendiri.",
 
     contactPending:
-      "Maklumat hubungan belum diaktifkan dalam pratonton pembangunan ini. Dapatkan dan sahkan maklumat hubungan rasmi secara bebas.",
+      "Maklumat hubungan belum diaktifkan dalam pratonton pembangunan ini. Cari dan sahkan sendiri maklumat hubungan rasmi.",
 
     evidenceSafety:
       "Kumpulkan bukti hanya apabila selamat. Jangan tangguhkan tindakan perlindungan segera.",
