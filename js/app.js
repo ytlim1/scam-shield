@@ -68,48 +68,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
 
-  /* Investigation tools */
-
-  document.querySelectorAll("[data-tool]")
-    .forEach(button => {
-
-      button.addEventListener("click", () => {
-
-        const tool = button.dataset.tool;
-
-if (tool === "url" || tool === "message") {
-
-    window.location.href = "./investigate.html";
-
-} else {
-
-    alert(translate("featureUnavailable"));
-
-}
-
-      });
-
-    });
-
-
-  /* Unfinished navigation modules */
-
-  document.querySelectorAll("[data-placeholder]")
-    .forEach(link => {
-
-      link.addEventListener("click", event => {
-
-        event.preventDefault();
-
-        alert(translate("featureUnavailable"));
-
-      });
-
-    });
-
-
-
-
   console.log(
     "Scam Shield v0.3.0-dev — Home navigation initialised."
   );
