@@ -157,6 +157,33 @@
              INPUT SECTION
              ================================== -->
 
+<section class="emergency-section">
+
+            <h2 data-i18n="alreadyScammed">
+
+                Already responded or sent money?
+
+            </h2>
+
+            <p data-i18n="emergencyDescription">
+
+                If you have shared personal
+                information, transferred money
+                or given someone access to your
+                device, take protective action now.
+
+            </p>
+
+            <a href="./emergency.html"
+               class="button button-emergency"
+               data-i18n="emergencyHelp">
+
+                🆘 Get Emergency Help
+
+            </a>
+
+        </section>
+
         <section class="input-section">
 
             <form id="investigationForm"
@@ -460,46 +487,21 @@
              analysis scripts fail to load.
              ================================== -->
 
-        <section id="onlineTools" class="external-section" tabindex="-1"><h2  data-i18n="onlineTitle">Online investigation</h2><p class="external-warning" data-i18n="externalPrivacy">Do not submit private links, passwords, security codes or personal information. External services have their own privacy policies.</p><p id="externalOffline" hidden data-i18n="offlineExternal">Internet appears unavailable. Wait before taking risky action; use official contacts or emergency help.</p><p  data-i18n="hostHelp">For a single website address in the box above, copy its hostname, then paste it into a checker. A hostname check may miss dangerous individual pages.</p><output id="externalHost" dir="ltr"></output><button id="copyHost" type="button" class="button button-secondary" disabled data-i18n="copyHost">Copy hostname</button><p id="externalStatus" role="status" hidden></p><p  data-i18n="externalInstruction">Open a service below and submit only information you have reviewed.</p><a  class="button button-secondary" href="https://transparencyreport.google.com/safe-browsing/search" target="_blank" rel="noopener noreferrer">Google Safe Browsing</a><a  class="button button-secondary" href="https://www.virustotal.com/gui/home/url" target="_blank" rel="noopener noreferrer">VirusTotal</a><p  data-i18n="externalLimit">A favourable result does not guarantee safety. Verify independently.</p><h3  data-i18n="officialResources">Official scam resources</h3><a id="resourceAU" class="button button-secondary" href="https://www.scamwatch.gov.au/" target="_blank" rel="noopener noreferrer">Scamwatch — Australia</a><a id="resourceMY" class="button button-secondary" href="https://semakmule.rmp.gov.my/" target="_blank" rel="noopener noreferrer">Semak Mule — Malaysia</a><a class="button button-directory" href="./directory.html" data-i18n="officialContacts">Find Official Contacts</a></section>
+        <section id="onlineTools" class="external-section" tabindex="-1"><h2  data-i18n="onlineTitle">Online investigation</h2><p class="external-warning" data-i18n="externalPrivacy">Do not submit private links, passwords, security codes or personal information. External services have their own privacy policies.</p><p id="externalOffline" hidden data-i18n="offlineExternal">Internet appears unavailable. Wait before taking risky action; use official contacts or emergency help.</p><p  data-i18n="hostHelp">For a single website address in the box above, copy its hostname, then paste it into a checker. A hostname check may miss dangerous individual pages.</p><output id="externalHost" dir="ltr"></output><label><input type="checkbox" id="hostReview" disabled> <span data-i18n="hostReview">I checked that the hostname contains no private information.</span></label><p data-i18n="clipboardWarning">Copied text may remain in your clipboard or clipboard history.</p><button id="copyHost" type="button" class="button button-secondary" disabled data-i18n="copyHost">Copy hostname</button><p id="externalStatus" role="status" hidden></p><p  data-i18n="externalInstruction">Open a service below and submit only information you have reviewed.</p><p data-i18n="googleWarning">Google Safe Browsing checks known threats. No detected threat does not mean safe.</p><a  class="button button-secondary" href="https://transparencyreport.google.com/safe-browsing/search" target="_blank" rel="noopener noreferrer">Google Safe Browsing</a><p class="external-warning" data-i18n="vtWarning">VirusTotal submissions and results may be shared with others. Never submit private links or confidential information.</p><a  class="button button-secondary" href="https://www.virustotal.com/gui/home/url" target="_blank" rel="noopener noreferrer">VirusTotal</a><p  data-i18n="externalLimit">A favourable result does not guarantee safety. Verify independently.</p><h3  data-i18n="officialResources">Official scam resources</h3><p id="resourceAUDescription" data-i18n="scamwatchDescription" hidden>Learn about and report scams. Scamwatch does not investigate individual cases or recover money.</p><a id="resourceAU" class="button button-secondary" href="https://www.scamwatch.gov.au/" target="_blank" rel="noopener noreferrer">Scamwatch — Australia</a><p id="resourceMYDescription" data-i18n="semakDescription" hidden>Check reported scam accounts, phone numbers or companies. No matching record does not mean safe.</p><a id="resourceMY" class="button button-secondary" href="https://semakmule.rmp.gov.my/" target="_blank" rel="noopener noreferrer">Semak Mule — Malaysia</a><a class="button button-directory" href="./directory.html" data-i18n="officialContacts">Find Official Contacts</a></section>
         <section id="aiTools" class="external-section" hidden>
 <h2 data-ai="title"></h2><p class="external-warning" data-ai="limit"></p><p id="aiOffline" data-ai="offline" hidden></p>
 <button type="button" class="button button-secondary" id="aiChat" data-ai="chat"></button>
 <button type="button" class="button button-secondary" id="aiGem" data-ai="gem"></button>
 <div id="aiPanel" hidden><h3 id="aiProvider"></h3><p class="external-warning" data-ai="warning"></p>
-<label for="aiContent" data-ai="contentLabel"></label><textarea id="aiContent" rows="6" autocomplete="off" spellcheck="false" maxlength="30000"></textarea>
+<p id="aiProviderWarning" class="external-warning"></p><a id="aiPrivacyGuide" target="_blank" rel="noopener noreferrer" data-ai="privacyGuide"></a><p data-ai="clipboardWarning"></p><label for="aiContent" data-ai="contentLabel"></label><textarea id="aiContent" rows="6" autocomplete="off" spellcheck="false"></textarea>
 <button type="button" class="button button-secondary" id="aiMask" data-ai="mask"></button>
 <button type="button" class="button button-secondary" id="aiPreviewButton" data-ai="preview"></button>
 <div id="aiPreviewPanel" hidden><label for="aiPrompt" data-ai="promptLabel"></label><textarea id="aiPrompt" rows="9" readonly></textarea>
-<label class="ai-consent"><input type="checkbox" id="aiReview"> <span data-ai="review"></span></label>
+<p data-ai="manualConsent"></p><label class="ai-consent"><input type="checkbox" id="aiReview"> <span data-ai="review"></span></label>
 <button type="button" class="button button-primary" id="aiCopy" data-ai="copy" disabled></button>
 <button type="button" class="button button-secondary" id="aiOpen" data-ai="open" disabled></button></div>
 <p id="aiStatus" role="status"></p><button type="button" class="button button-secondary" id="aiCancel" data-ai="cancel"></button></div></section>
-<section class="emergency-section">
 
-            <h2 data-i18n="alreadyScammed">
-
-                Already responded or sent money?
-
-            </h2>
-
-            <p data-i18n="emergencyDescription">
-
-                If you have shared personal
-                information, transferred money
-                or given someone access to your
-                device, take protective action now.
-
-            </p>
-
-            <a href="./emergency.html"
-               class="button button-emergency"
-               data-i18n="emergencyHelp">
-
-                🆘 Get Emergency Help
-
-            </a>
-
-        </section>
 
 
         <!-- ==================================
