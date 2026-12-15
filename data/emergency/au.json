@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "country": "AU",
-  "content_status": "draft",
+  "content_status": "approved",
   "updated_at": "2026-12-15",
-  "verified_at": null,
-  "review_due_at": null,
+  "verified_at": "2026-12-15",
+  "review_due_at": "2027-03-15",
   "default_language": "en",
   "available_languages": [
     "en",
@@ -15,11 +15,11 @@
   "sources": {
     "scamwatch": {
       "name": "Scamwatch",
-      "url": "https://www.scamwatch.gov.au/"
+      "url": "https://www.scamwatch.gov.au/stop-check-protect/what-to-do-if-youve-been-scammed"
     },
     "acsc": {
       "name": "Australian Cyber Security Centre",
-      "url": "https://www.cyber.gov.au/contact-us"
+      "url": "https://www.cyber.gov.au/publication/personal-cyber-security-handbook/getting-help"
     },
     "idcare": {
       "name": "IDCARE",
@@ -27,7 +27,7 @@
     },
     "moneysmart": {
       "name": "ASIC Moneysmart",
-      "url": "https://moneysmart.gov.au/"
+      "url": "https://moneysmart.gov.au/check-and-report-scams/what-to-do-if-youve-been-scammed"
     },
     "aba": {
       "name": "Australian Banking Association",
@@ -35,7 +35,19 @@
     },
     "services-australia": {
       "name": "Services Australia",
-      "url": "https://www.servicesaustralia.gov.au/"
+      "url": "https://www.servicesaustralia.gov.au/help-if-scam-or-identity-theft-has-affected-you?context=60271"
+    },
+    "identity-protection": {
+      "name": "ASIC Moneysmart — Identity theft",
+      "url": "https://moneysmart.gov.au/online-safety/identity-theft"
+    },
+    "credit-ban": {
+      "name": "Office of the Australian Information Commissioner — Fraud and credit reports",
+      "url": "https://www.oaic.gov.au/privacy/your-privacy-rights/credit-reporting/fraud-and-your-credit-report"
+    },
+    "reportcyber": {
+      "name": "ReportCyber",
+      "url": "https://www.cyber.gov.au/submit-a-report?report_type=individual"
     }
   },
   "contacts": {
@@ -140,7 +152,7 @@
     "scamwatch": {
       "name": "Scamwatch",
       "website": "https://www.scamwatch.gov.au/",
-      "verification_status": "pending",
+      "verification_status": "verified",
       "source_ids": [
         "scamwatch"
       ],
@@ -162,8 +174,9 @@
     "reportcyber": {
       "name": "ReportCyber",
       "website": "https://www.cyber.gov.au/submit-a-report?report_type=individual",
-      "verification_status": "pending",
+      "verification_status": "verified",
       "source_ids": [
+        "reportcyber",
         "acsc"
       ],
       "translations": {
@@ -184,7 +197,7 @@
     "services-australia": {
       "name": "Services Australia",
       "website": "https://www.servicesaustralia.gov.au/help-if-scam-or-identity-theft-has-affected-you?context=60271",
-      "verification_status": "pending",
+      "verification_status": "verified",
       "source_ids": [
         "services-australia"
       ],
@@ -871,7 +884,9 @@
         "scamwatch",
         "idcare",
         "acsc",
-        "services-australia"
+        "services-australia",
+        "identity-protection",
+        "credit-ban"
       ],
       "translations": {
         "en": {
