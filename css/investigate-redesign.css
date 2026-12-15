@@ -1,0 +1,22 @@
+/* Stage 5F.4B: presentation only. */
+.ss-investigate .app-header {padding:16px max(16px,calc((100% - 760px)/2));}
+.ss-investigate .brand {display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:12px;align-items:center;}
+.ss-investigate .ss-brand-icon {grid-row:span 2;border-radius:12px;}
+.ss-investigate .brand-name,.ss-investigate .brand-tagline {color:white;}
+.ss-investigate .home-link {color:var(--ss-navy);}
+.ss-investigate .main-container {max-width:760px;}
+.ss-investigate .intro-section h1 {color:var(--ss-navy);font-size:clamp(1.5rem,5vw,1.75rem);}
+.ss-investigate :is(.input-section,.result-panel,.external-section,.emergency-section) {border-radius:var(--ss-radius);box-shadow:var(--ss-shadow);margin-block:16px;padding:clamp(16px,4vw,24px);}
+.ss-investigate .emergency-section {background:#fff1f1;border:2px solid var(--ss-danger);}
+.ss-investigate .emergency-section h2 {color:#8f1515;}
+.ss-investigate .button-directory {background:var(--ss-navy);color:white;}
+.ss-investigate .button-secondary {background:var(--ss-info-bg);color:var(--ss-navy);}
+.ss-investigate button:disabled {background:#e5e7eb;color:#4b5563;border-color:#cbd5e1;cursor:not-allowed;}
+.ss-investigate .privacy-notice {background:var(--ss-info-bg);color:var(--ss-text);border-radius:12px;padding:16px;}
+.ss-investigate .external-warning {background:var(--ss-warning-bg);color:var(--ss-warning);border-radius:12px;}
+.ss-investigate :is(#investigationInput,#aiContent,#aiPrompt) {font-size:1.0625rem;border:2px solid #8291a1;border-radius:12px;padding:12px;max-width:100%;}
+.ss-investigate #aiPrivacyGuide {display:inline-flex;align-items:center;min-height:48px;}
+.ss-investigate :is(label:has(#hostReview),.ai-consent) {display:flex;align-items:center;gap:12px;min-height:48px;margin-block:12px;}
+.ss-investigate :is(#hostReview,#aiReview) {width:24px;height:24px;flex:none;accent-color:var(--ss-teal-dark);}
+.ss-investigate .ss-nav img {width:24px;height:24px;}
+.ss-investigate .ss-nav a {font-size:.875rem;}

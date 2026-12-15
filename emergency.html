@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport"
         content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102a43">
+  <meta name="theme-color" content="#142B45">
 
   <title>Emergency Help — Scam Shield</title>
 
@@ -13,13 +13,15 @@
   <link rel="stylesheet" href="css/emergency.css">
 <link rel="stylesheet" href="css/navigation.css">
 <script defer src="js/i18n.js"></script>
+<link rel="stylesheet" href="css/design-system.css">
+<link rel="stylesheet" href="css/emergency-redesign.css">
 </head>
 
-<body>
+<body class="ss-redesign ss-emergency">
 
   <header class="topbar">
     <div class="brand">
-      <span class="brand-icon">🛡️</span>
+      <img class="brand-icon" src="assets/icons/icon-192.png" alt="" width="48" height="48">
       <div>
         <h1>SCAM SHIELD</h1>
         <p>STOP · THINK · VERIFY</p>
@@ -40,6 +42,38 @@
         Emergency Help
       </span>
     </h2>
+
+    <section class="emergency-urgent">
+
+      <h3 data-emergency-i18n="urgentTitle">
+        Money or banking information at risk?
+      </h3>
+
+      <p data-emergency-i18n="urgentText">
+        Contact your bank immediately using your official
+        banking app, the number on your bank card or an
+        independently verified official contact.
+      </p>
+
+      <p data-emergency-i18n="trustedDevice">
+        If your device may be compromised,
+        use another trusted device.
+      </p>
+
+    </section>
+
+    <section class="emergency-danger">
+
+      <h3 data-emergency-i18n="dangerTitle">
+        Immediate physical danger?
+      </h3>
+
+      <p data-emergency-i18n="dangerText">
+        Contact local emergency services immediately.
+        Do not wait for Scam Shield.
+      </p>
+
+    </section>
 
     <div class="development-notice" role="note">
 
@@ -111,38 +145,6 @@
    role="status">
   Language selection is initialising.
 </p>
-    <section class="emergency-urgent">
-
-      <h3 data-emergency-i18n="urgentTitle">
-        Money or banking information at risk?
-      </h3>
-
-      <p data-emergency-i18n="urgentText">
-        Contact your bank immediately using your official
-        banking app, the number on your bank card or an
-        independently verified official contact.
-      </p>
-
-      <p data-emergency-i18n="trustedDevice">
-        If your device may be compromised,
-        use another trusted device.
-      </p>
-
-    </section>
-
-    <section class="emergency-danger">
-
-      <h3 data-emergency-i18n="dangerTitle">
-        Immediate physical danger?
-      </h3>
-
-      <p data-emergency-i18n="dangerText">
-        Contact local emergency services immediately.
-        Do not wait for Scam Shield.
-      </p>
-
-    </section>
-
     <p id="connectionStatus"
        class="emergency-status"
        lang="en"
@@ -254,7 +256,7 @@
 <script src="js/emergency-content.js"></script>
 <script src="js/emergency.js"></script>
 
-<nav class="ss-nav" aria-label="Main navigation"><a href="./"><span aria-hidden="true">🏠</span><span data-ss-text="navHome">Home</span></a><a href="./investigate.html"><span aria-hidden="true">🔍</span><span data-ss-text="navInvestigate">Investigate</span></a><a href="./emergency.html" aria-current="page"><span aria-hidden="true">🆘</span><span data-ss-text="navEmergency">Help</span></a><a href="./directory.html"><span aria-hidden="true">📖</span><span data-ss-text="navContacts">Contacts</span></a></nav>
+<nav class="ss-nav" aria-label="Main navigation"><a href="./"><img class="ss-ui-icon" src="assets/ui/home.svg" alt="" width="24" height="24"><span data-ss-text="navHome">Home</span></a><a href="./investigate.html"><img class="ss-ui-icon" src="assets/ui/investigate.svg" alt="" width="24" height="24"><span data-ss-text="navInvestigate">Investigate</span></a><a href="./emergency.html" aria-current="page"><img class="ss-ui-icon" src="assets/ui/emergency.svg" alt="" width="24" height="24"><span data-ss-text="navEmergency">Help</span></a><a href="./directory.html"><img class="ss-ui-icon" src="assets/ui/contacts.svg" alt="" width="24" height="24"><span data-ss-text="navContacts">Contacts</span></a></nav>
 <script defer src="./js/update.js"></script>
 </body>
 </html>
