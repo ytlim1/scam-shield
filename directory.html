@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102a43">
 
-<title>Trusted Directory — Scam Shield</title>
+<title>Official Contacts — Scam Shield</title>
 
 <link rel="stylesheet" href="css/styles.css">
 
@@ -118,22 +118,22 @@
     <span class="brand-icon">🛡️</span>
     <div>
       <h1>SCAM SHIELD</h1>
-      <p>STOP · THINK · VERIFY</p>
+      <p data-dir="tag">STOP · THINK · VERIFY</p>
     </div>
   </div>
 </header>
 
 <main>
 
-  <a class="back-link" href="./">← Home</a>
+  <a class="back-link" data-dir="home" href="./">← Home</a>
 
-  <h2>Trusted Directory</h2>
+  <h2 data-dir="title">Official Contacts</h2>
 
 
 <div class="development-notice" role="note">
-  <strong>⚠️ Development Preview</strong>
-  <p>
-    Trusted Directory is available for testing.
+  <strong data-dir="preview">⚠️ Development Preview</strong>
+  <p data-dir="notice">
+    Official Contacts is available for testing.
     Contact information is undergoing verification
     and review. Independently verify contact details
     through official sources before use.
@@ -143,9 +143,8 @@
 
   <section class="welcome">
     <h2 id="directoryCountry">Australia</h2>
-    <p>
-      Find official banking websites
-      and contact numbers.
+    <p data-dir="description">
+      Find official contacts for banks and other organisations.
     </p>
   </section>
 
@@ -155,8 +154,8 @@
     id="searchInput"
     class="directory-search"
     type="search"
-    placeholder="Search banks..."
-    aria-label="Search banks"
+    placeholder="Search organisations"
+    aria-label="Search organisations"
     disabled
   >
 
@@ -172,12 +171,168 @@
 
 
 <footer>
-  <p>SCAM SHIELD · STOP · THINK · VERIFY</p>
-  <p>Directory Development Preview</p>
+  <p id="directoryFooter">SCAM SHIELD · STOP · THINK · VERIFY</p>
+  <p data-dir="footer">Directory Development Preview</p>
   <p>v0.3.0-dev</p>
 </footer>
 
 <script>
+const directoryText = {
+  "en": {
+    "title": "Official Contacts",
+    "home": "← Home",
+    "tag": "STOP · THINK · VERIFY",
+    "preview": "⚠️ Development Preview",
+    "notice": "Official Contacts is available for testing. Contact information is undergoing verification and review. Independently verify contact details through official sources before use. Offline information may not be up to date.",
+    "description": "Find official contacts for banks and other organisations",
+    "AU": "🇦🇺 Australia",
+    "MY": "🇲🇾 Malaysia",
+    "search": "Search organisations",
+    "loading": "Loading directory...",
+    "footer": "Directory Development Preview",
+    "fraud": "Fraud reporting",
+    "personal_banking_fraud": "Personal banking fraud",
+    "card_fraud": "Card fraud",
+    "customer_service": "Customer service",
+    "offline": "Offline — showing saved directory information. Contact details may have changed.",
+    "copied": "Copied: {number}",
+    "copyFail": "Unable to copy automatically. Please select the number manually.",
+    "count": "{count} organisation(s) found",
+    "none": "No matching organisations.",
+    "review": "⚠️ Contact details need to be verified again. Direct links are disabled.",
+    "website": "Official website",
+    "websiteMissing": "Website unavailable",
+    "contact": "Contact",
+    "call": "Call {name} {number}",
+    "copy": "Copy",
+    "copyLabel": "Copy {number}",
+    "details": "Verification details",
+    "verified": "Recorded verification date: {date}",
+    "next": "Next review: {date}",
+    "missing": "Not available",
+    "source": "View verification source ↗",
+    "sourceMissing": "Verification source unavailable",
+    "error": "Unable to load the {country} directory. Please try again online."
+  },
+  "zh-Hant": {
+    "title": "官方聯絡資訊",
+    "home": "← 首頁",
+    "tag": "停一停 · 想一想 · 查一查",
+    "preview": "⚠️ 開發預覽版",
+    "notice": "官方聯絡資訊目前供測試使用。聯絡資訊仍在核實及審查中。使用前請透過官方來源自行核實。離線資訊可能不是最新的。",
+    "description": "查找銀行及其他機構的官方聯絡方式",
+    "AU": "🇦🇺 澳洲",
+    "MY": "🇲🇾 馬來西亞",
+    "search": "搜尋機構",
+    "loading": "正在載入聯絡資訊…",
+    "footer": "聯絡資訊開發預覽版",
+    "fraud": "詐騙通報",
+    "personal_banking_fraud": "個人銀行業務詐騙",
+    "card_fraud": "銀行卡詐騙",
+    "customer_service": "客戶服務",
+    "offline": "離線中 — 顯示已儲存的聯絡資訊，聯絡方式可能已變更。",
+    "copied": "已複製：{number}",
+    "copyFail": "無法自動複製，請手動選取號碼。",
+    "count": "找到 {count} 個機構",
+    "none": "找不到符合的機構。",
+    "review": "⚠️ 聯絡資訊需要重新核實。直接連結已停用。",
+    "website": "官方網站",
+    "websiteMissing": "網站未提供",
+    "contact": "聯絡方式",
+    "call": "致電 {name} {number}",
+    "copy": "複製",
+    "copyLabel": "複製 {number}",
+    "details": "核實詳情",
+    "verified": "記錄的核實日期：{date}",
+    "next": "下次審查：{date}",
+    "missing": "未提供",
+    "source": "查看核實來源 ↗",
+    "sourceMissing": "未提供核實來源",
+    "error": "無法載入 {country} 的聯絡資訊。請連網後再試。"
+  },
+  "zh-Hans": {
+    "title": "官方联系信息",
+    "home": "← 首页",
+    "tag": "停一停 · 想一想 · 查一查",
+    "preview": "⚠️ 开发预览版",
+    "notice": "官方联系信息目前供测试使用。联系信息仍在核实及审核中。使用前请通过官方来源自行核实。离线信息可能不是最新的。",
+    "description": "查找银行及其他机构的官方联系方式",
+    "AU": "🇦🇺 澳大利亚",
+    "MY": "🇲🇾 马来西亚",
+    "search": "搜索机构",
+    "loading": "正在加载联系信息…",
+    "footer": "联系信息开发预览版",
+    "fraud": "诈骗举报",
+    "personal_banking_fraud": "个人银行业务诈骗",
+    "card_fraud": "银行卡诈骗",
+    "customer_service": "客户服务",
+    "offline": "离线中 — 显示已保存的联系信息，联系方式可能已变更。",
+    "copied": "已复制：{number}",
+    "copyFail": "无法自动复制，请手动选择号码。",
+    "count": "找到 {count} 个机构",
+    "none": "找不到匹配的机构。",
+    "review": "⚠️ 联系信息需要重新核实。直接链接已停用。",
+    "website": "官方网站",
+    "websiteMissing": "网站未提供",
+    "contact": "联系方式",
+    "call": "拨打 {name} {number}",
+    "copy": "复制",
+    "copyLabel": "复制 {number}",
+    "details": "核实详情",
+    "verified": "记录的核实日期：{date}",
+    "next": "下次审核：{date}",
+    "missing": "未提供",
+    "source": "查看核实来源 ↗",
+    "sourceMissing": "未提供核实来源",
+    "error": "无法加载 {country} 的联系信息。请联网后重试。"
+  },
+  "ms": {
+    "title": "Direktori Rasmi",
+    "home": "← Utama",
+    "tag": "BERHENTI · FIKIR · SEMAK",
+    "preview": "⚠️ Pratonton pembangunan",
+    "notice": "Direktori Rasmi tersedia untuk ujian. Maklumat hubungan masih dalam proses pengesahan dan semakan. Sahkan sendiri melalui sumber rasmi sebelum digunakan. Maklumat luar talian mungkin tidak terkini.",
+    "description": "Cari maklumat hubungan rasmi bank dan organisasi lain",
+    "AU": "🇦🇺 Australia",
+    "MY": "🇲🇾 Malaysia",
+    "search": "Cari organisasi",
+    "loading": "Memuatkan direktori…",
+    "footer": "Pratonton pembangunan direktori",
+    "fraud": "Laporan penipuan",
+    "personal_banking_fraud": "Penipuan perbankan peribadi",
+    "card_fraud": "Penipuan kad",
+    "customer_service": "Khidmat pelanggan",
+    "offline": "Luar talian — memaparkan maklumat direktori yang disimpan. Maklumat hubungan mungkin telah berubah.",
+    "copied": "Disalin: {number}",
+    "copyFail": "Tidak dapat menyalin secara automatik. Sila pilih nombor secara manual.",
+    "count": "{count} organisasi ditemui",
+    "none": "Tiada organisasi yang sepadan.",
+    "review": "⚠️ Maklumat hubungan perlu disahkan semula. Pautan langsung dinyahaktifkan.",
+    "website": "Laman web rasmi",
+    "websiteMissing": "Laman web tidak tersedia",
+    "contact": "Maklumat hubungan",
+    "call": "Hubungi {name} {number}",
+    "copy": "Salin",
+    "copyLabel": "Salin {number}",
+    "details": "Butiran pengesahan",
+    "verified": "Tarikh pengesahan direkodkan: {date}",
+    "next": "Semakan seterusnya: {date}",
+    "missing": "Tidak tersedia",
+    "source": "Lihat sumber pengesahan ↗",
+    "sourceMissing": "Sumber pengesahan tidak tersedia",
+    "error": "Tidak dapat memuatkan direktori {country}. Sila cuba lagi apabila dalam talian."
+  }
+};
+let directoryLanguage = "en";
+try { const saved = localStorage.getItem("scamShieldLanguage"); if (Object.hasOwn(directoryText, saved)) directoryLanguage = saved; } catch {}
+function dt(key, values = {}) {
+  return (directoryText[directoryLanguage][key] || directoryText.en[key]).replace(/\{(\w+)\}/g, (_, name) => String(values[name] ?? ""));
+}
+document.documentElement.lang = directoryLanguage;
+document.title = dt("title") + " — Scam Shield";
+document.querySelectorAll("[data-dir]").forEach(el => el.textContent = dt(el.dataset.dir));
+document.getElementById("directoryFooter").textContent = "SCAM SHIELD · " + dt("tag");
+
 
 const countries = {
   AU: {
@@ -208,7 +363,7 @@ const country = countries[selectedCountry];
 
 document.getElementById(
   "directoryCountry"
-).textContent = country.name;
+).textContent = dt(selectedCountry);
 
 let organisations = [];
 
@@ -227,12 +382,10 @@ const actionStatus =
 const connectionStatus =
   document.getElementById("connectionStatus");
 
-const contactLabels = {
-  fraud: "Fraud reporting",
-  personal_banking_fraud: "Personal banking fraud",
-  card_fraud: "Card fraud",
-  customer_service: "Customer service"
-};
+const contactLabels = Object.fromEntries(["fraud", "personal_banking_fraud", "card_fraud", "customer_service"].map(key => [key, dt(key)]));
+searchInput.placeholder = dt("search") + "…";
+searchInput.setAttribute("aria-label", dt("search"));
+resultCount.textContent = dt("loading");
 
 function createElement(tag, text, className) {
   const element = document.createElement(tag);
@@ -253,7 +406,7 @@ function updateConnectionStatus() {
   connectionStatus.textContent =
     navigator.onLine
       ? ""
-      : "Offline — showing saved directory information. Contact details may have changed.";
+      : dt("offline");
 
 }
 
@@ -342,12 +495,12 @@ async function copyNumber(number) {
     await navigator.clipboard.writeText(number);
 
     actionStatus.textContent =
-      "Copied: " + number;
+      dt("copied", {number});
 
   } catch {
 
     actionStatus.textContent =
-      "Unable to copy automatically. Please select the number manually.";
+      dt("copyFail");
 
   }
 
@@ -373,14 +526,14 @@ function renderDirectory() {
   results.replaceChildren();
 
   resultCount.textContent =
-    filtered.length + " organisation(s) found";
+    dt("count", {count: filtered.length});
 
   if (filtered.length === 0) {
 
     results.appendChild(
       createElement(
         "p",
-        "No matching organisations."
+        dt("none")
       )
     );
 
@@ -405,7 +558,7 @@ function renderDirectory() {
       card.appendChild(
         createElement(
           "p",
-          "⚠️ Contact details require reverification. Direct links are disabled.",
+          dt("review"),
           "review-warning"
         )
       );
@@ -415,7 +568,7 @@ function renderDirectory() {
     card.appendChild(
       createElement(
         "div",
-        "Official website",
+        dt("website"),
         "contact-label"
       )
     );
@@ -443,7 +596,7 @@ function renderDirectory() {
           "p",
           website
             ? website.hostname
-            : "Website unavailable"
+            : dt("websiteMissing")
         )
       );
 
@@ -456,7 +609,7 @@ function renderDirectory() {
       card.appendChild(
         createElement(
           "div",
-          contactLabels[contact.type] || "Contact",
+          (Object.hasOwn(contactLabels, contact.type) ? contactLabels[contact.type] : dt("contact")),
           "contact-label"
         )
       );
@@ -477,14 +630,14 @@ function renderDirectory() {
 
         phone.setAttribute(
           "aria-label",
-          "Call " + org.name + " " + contact.number
+          dt("call", {name: org.name, number: contact.number})
         );
 
         row.appendChild(phone);
 
         const copy = createElement(
           "button",
-          "Copy",
+          dt("copy"),
           "copy-button"
         );
 
@@ -492,7 +645,7 @@ function renderDirectory() {
 
         copy.setAttribute(
           "aria-label",
-          "Copy " + contact.number
+          dt("copyLabel", {number: contact.number})
         );
 
         copy.addEventListener(
@@ -525,23 +678,21 @@ function renderDirectory() {
     details.appendChild(
       createElement(
         "summary",
-        "Verification details"
+        dt("details")
       )
     );
 
     details.appendChild(
       createElement(
         "p",
-        "Recorded verification date: " +
-        (org.verified_at || "Not available")
+        dt("verified", {date: org.verified_at || dt("missing")})
       )
     );
 
     details.appendChild(
       createElement(
         "p",
-        "Next review: " +
-        (org.review_due_at || "Not available")
+        dt("next", {date: org.review_due_at || dt("missing")})
       )
     );
 
@@ -551,7 +702,7 @@ function renderDirectory() {
 
       const sourceLink = createElement(
         "a",
-        "View verification source ↗",
+        dt("source"),
         "contact-link"
       );
 
@@ -566,7 +717,7 @@ function renderDirectory() {
       details.appendChild(
         createElement(
           "p",
-          "Verification source unavailable"
+          dt("sourceMissing")
         )
       );
 
@@ -614,9 +765,7 @@ async function loadDirectory() {
     searchInput.disabled = true;
 
     resultCount.textContent =
-      "Unable to load the " +
-      country.name +
-      " directory. Please try again online.";
+      dt("error", {country: dt(selectedCountry)});
 
     console.error(error);
 
