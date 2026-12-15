@@ -1,84 +1,503 @@
-
 {
   "schema_version": 1,
   "country": "AU",
-  "updated_at": "2026-12-10",
+  "updated_at": "2026-12-15",
+  "status": "draft",
   "organisations": [
     {
       "id": "au-anz",
       "category": "banking",
       "name": "ANZ",
-      "aliases": ["Australia and New Zealand Banking Group"],
+      "aliases": [
+        "Australia and New Zealand Banking Group"
+      ],
       "website": "https://www.anz.com.au/",
       "contacts": [
         {
           "type": "personal_banking_fraud",
           "number": "13 33 50",
           "dial": "133350",
-          "international_number": "+61396838833"
+          "verification_status": "association_supported"
         },
         {
           "type": "card_fraud",
           "number": "13 22 73",
           "dial": "132273",
-          "international_number": "+61396839999"
+          "verification_status": "association_supported"
         }
       ],
-      "source": "https://www.anz.com.au/security/report-scams-fraud/",
-      "verified_at": "2026-12-10",
-      "review_due_at": "2027-03-10"
+      "source": "https://www.ausbanking.org.au/what-to-do-if-youve-been-scammed/",
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "partial",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
     },
     {
       "id": "au-nab",
       "category": "banking",
       "name": "NAB",
-      "aliases": ["National Australia Bank"],
+      "aliases": [
+        "National Australia Bank"
+      ],
       "website": "https://www.nab.com.au/",
       "contacts": [
         {
-          "type": "personal_banking_fraud",
+          "type": "fraud",
           "number": "13 22 65",
           "dial": "132265",
-          "international_number": "+61386419083"
+          "verification_status": "association_supported"
         }
       ],
-      "source": "https://www.nab.com.au/about-us/security/report-fraud-scams",
-      "verified_at": "2026-12-10",
-      "review_due_at": "2027-03-10"
+      "source": "https://www.ausbanking.org.au/what-to-do-if-youve-been-scammed/",
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "partial",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
     },
     {
       "id": "au-ing",
       "category": "banking",
       "name": "ING",
-      "aliases": ["ING Bank", "ING Australia"],
+      "aliases": [
+        "ING Bank",
+        "ING Australia"
+      ],
       "website": "https://www.ing.com.au/",
       "contacts": [
         {
           "type": "fraud",
           "number": "1800 052 743",
-          "dial": "1800052743"
+          "dial": "1800052743",
+          "verification_status": "association_supported"
         }
       ],
-      "source": "https://www.ing.com.au/security.html",
-      "verified_at": "2026-12-10",
-      "review_due_at": "2027-03-10"
+      "source": "https://www.ausbanking.org.au/what-to-do-if-youve-been-scammed/",
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "partial",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
     },
     {
       "id": "au-bendigo",
       "category": "banking",
       "name": "Bendigo Bank",
-      "aliases": ["Bendigo"],
+      "aliases": [
+        "Bendigo"
+      ],
       "website": "https://www.bendigobank.com.au/",
       "contacts": [
         {
-          "type": "fraud",
+          "type": "customer_service",
           "number": "1300 236 344",
-          "dial": "1300236344"
+          "dial": "1300236344",
+          "verification_status": "association_supported"
         }
       ],
-      "source": "https://www.bendigobank.com.au/security/report-suspicious-activity/",
-      "verified_at": "2026-12-10",
-      "review_due_at": "2027-03-10"
+      "source": "https://www.ausbanking.org.au/what-to-do-if-youve-been-scammed/",
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "partial",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "au-cba",
+      "category": "banking",
+      "name": "Commonwealth Bank",
+      "aliases": [
+        "CBA",
+        "CommBank",
+        "Commonwealth Bank of Australia"
+      ],
+      "website": "https://commbank.com.au/",
+      "contacts": [
+        {
+          "type": "fraud",
+          "number": "13 2221",
+          "dial": "132221",
+          "verification_status": "association_supported"
+        }
+      ],
+      "source": "https://www.ausbanking.org.au/what-to-do-if-youve-been-scammed/",
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "partial",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "au-westpac",
+      "category": "banking",
+      "name": "Westpac",
+      "aliases": [],
+      "website": "https://westpac.com.au/",
+      "contacts": [
+        {
+          "type": "fraud",
+          "number": "1300 364 294",
+          "dial": "1300364294",
+          "verification_status": "association_supported"
+        }
+      ],
+      "source": "https://www.ausbanking.org.au/what-to-do-if-youve-been-scammed/",
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "partial",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "au-bankwest",
+      "category": "banking",
+      "name": "Bankwest",
+      "aliases": [],
+      "website": "https://bankwest.com.au/",
+      "contacts": [
+        {
+          "type": "fraud",
+          "number": "13 17 19",
+          "dial": "131719",
+          "verification_status": "association_supported"
+        }
+      ],
+      "source": "https://www.ausbanking.org.au/what-to-do-if-youve-been-scammed/",
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "partial",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "au-macquarie",
+      "category": "banking",
+      "name": "Macquarie Bank",
+      "aliases": [
+        "Macquarie"
+      ],
+      "website": "https://macquarie.com.au/",
+      "contacts": [
+        {
+          "type": "fraud",
+          "number": "02 8550 5666",
+          "dial": "0285505666",
+          "verification_status": "association_supported"
+        }
+      ],
+      "source": "https://www.ausbanking.org.au/what-to-do-if-youve-been-scammed/",
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "partial",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "au-boq",
+      "category": "banking",
+      "name": "Bank of Queensland",
+      "aliases": [
+        "BOQ"
+      ],
+      "website": "https://boq.com.au/",
+      "contacts": [
+        {
+          "type": "fraud",
+          "number": "1300 55 72 72",
+          "dial": "1300557272",
+          "verification_status": "association_supported"
+        }
+      ],
+      "source": "https://www.ausbanking.org.au/what-to-do-if-youve-been-scammed/",
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "partial",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "au-suncorp",
+      "category": "banking",
+      "name": "Suncorp Bank",
+      "aliases": [
+        "Suncorp"
+      ],
+      "website": "https://suncorpbank.com.au/",
+      "contacts": [
+        {
+          "type": "fraud",
+          "number": "13 11 75",
+          "dial": "131175",
+          "verification_status": "association_supported"
+        }
+      ],
+      "source": "https://www.ausbanking.org.au/what-to-do-if-youve-been-scammed/",
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "partial",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "au-stgeorge",
+      "category": "banking",
+      "name": "St.George",
+      "aliases": [
+        "St George"
+      ],
+      "website": "https://stgeorge.com.au/",
+      "contacts": [
+        {
+          "type": "fraud",
+          "number": "13 33 30",
+          "dial": "133330",
+          "verification_status": "association_supported"
+        }
+      ],
+      "source": "https://www.ausbanking.org.au/what-to-do-if-youve-been-scammed/",
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "partial",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "au-hsbc",
+      "category": "banking",
+      "name": "HSBC Australia",
+      "aliases": [
+        "HSBC"
+      ],
+      "website": "https://hsbc.com.au/",
+      "contacts": [],
+      "source": null,
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "unverified",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "au-scamwatch",
+      "category": "assistance",
+      "name": "Scamwatch",
+      "aliases": [
+        "National Anti-Scam Centre"
+      ],
+      "website": "https://scamwatch.gov.au/",
+      "contacts": [],
+      "source": "https://www.ausbanking.org.au/for-customers/scams/",
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "partial",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "au-acsc",
+      "category": "assistance",
+      "name": "Australian Cyber Security Centre",
+      "aliases": [
+        "ACSC",
+        "ReportCyber"
+      ],
+      "website": "https://cyber.gov.au/",
+      "contacts": [
+        {
+          "type": "customer_service",
+          "number": "1300 292 371",
+          "dial": "1300292371",
+          "verification_status": "association_supported"
+        }
+      ],
+      "source": "https://www.ausbanking.org.au/for-customers/scams/",
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "partial",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "au-idcare",
+      "category": "assistance",
+      "name": "IDCARE",
+      "aliases": [
+        "Identity support"
+      ],
+      "website": "https://idcare.org/",
+      "contacts": [
+        {
+          "type": "customer_service",
+          "number": "1800 595 160",
+          "dial": "1800595160",
+          "verification_status": "association_supported"
+        }
+      ],
+      "source": "https://www.ausbanking.org.au/for-customers/scams/",
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "partial",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "au-ato",
+      "category": "assistance",
+      "name": "Australian Taxation Office",
+      "aliases": [
+        "ATO",
+        "Tax office"
+      ],
+      "website": "https://ato.gov.au/",
+      "contacts": [],
+      "source": null,
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "unverified",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "au-services-australia",
+      "category": "assistance",
+      "name": "Services Australia",
+      "aliases": [],
+      "website": "https://servicesaustralia.gov.au/",
+      "contacts": [],
+      "source": null,
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "unverified",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "au-asic",
+      "category": "assistance",
+      "name": "ASIC / Moneysmart",
+      "aliases": [
+        "ASIC",
+        "Australian Securities and Investments Commission"
+      ],
+      "website": "https://moneysmart.gov.au/",
+      "contacts": [],
+      "source": null,
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "unverified",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "au-home-affairs",
+      "category": "assistance",
+      "name": "Department of Home Affairs",
+      "aliases": [
+        "Immigration",
+        "Visa",
+        "DHA"
+      ],
+      "website": "https://homeaffairs.gov.au/",
+      "contacts": [],
+      "source": null,
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "unverified",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "au-medicare",
+      "category": "assistance",
+      "name": "Medicare",
+      "aliases": [],
+      "website": "https://servicesaustralia.gov.au/medicare/",
+      "contacts": [],
+      "source": null,
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "unverified",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "au-mygov",
+      "category": "assistance",
+      "name": "myGov",
+      "aliases": [],
+      "website": "https://my.gov.au/",
+      "contacts": [],
+      "source": null,
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "unverified",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "au-centrelink",
+      "category": "assistance",
+      "name": "Centrelink",
+      "aliases": [],
+      "website": "https://servicesaustralia.gov.au/centrelink/",
+      "contacts": [],
+      "source": null,
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "unverified",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "au-australia-post",
+      "category": "assistance",
+      "name": "Australia Post",
+      "aliases": [
+        "AusPost",
+        "Post office"
+      ],
+      "website": "https://auspost.com.au/",
+      "contacts": [],
+      "source": null,
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "unverified",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "au-vicroads",
+      "category": "assistance",
+      "name": "VicRoads",
+      "aliases": [
+        "Vehicle registration",
+        "Licence"
+      ],
+      "website": "https://vicroads.vic.gov.au/",
+      "contacts": [],
+      "source": null,
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "unverified",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "au-afp",
+      "category": "assistance",
+      "name": "Australian Federal Police",
+      "aliases": [
+        "AFP"
+      ],
+      "website": "https://afp.gov.au/",
+      "contacts": [],
+      "source": null,
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "unverified",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
     }
   ]
 }
