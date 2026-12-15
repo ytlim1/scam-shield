@@ -1,4 +1,4 @@
-/* Scam Shield AI handover — 1.0.0-dev.2 */
+/* Scam Shield AI handover — 1.0.0-dev.3 */
 (() => {
   'use strict';
   function mask(s) {
@@ -39,8 +39,8 @@
     function buttons() { copy.disabled = open.disabled = !provider || !review.checked || !prompt.value || $('aiPreviewPanel').hidden; }
     function invalidate(key = '') { revision++; prompt.value = ''; review.checked = false; $('aiPreviewPanel').hidden = true; buttons(); say(key); }
     function close() { invalidate(); content.value = ''; provider = ''; panel.hidden = true; $('aiProvider').textContent = ''; }
-    function translate() { root.querySelectorAll('[data-ai]').forEach(el => { el.textContent = t(el.dataset.ai); }); $('aiOffline').hidden = navigator.onLine !== false; say(statusKey); }
-    function select(p) { close(); provider = p; $('aiProvider').textContent = p === 'chat' ? 'ChatGPT' : 'Gemini'; content.value = source.value.slice(0,30000); panel.hidden = false; content.focus(); }
+    function translate() { root.querySelectorAll('[data-ai]').forEach(el => { el.textContent = t(el.dataset.ai); }); $('aiOffline').hidden = navigator.onLine !== false; $('aiProviderWarning').textContent = provider ? t(provider === 'chat' ? 'chatPrivacy' : 'gemPrivacy') : ''; say(statusKey); }
+    function select(p) { close(); provider = p; $('aiProvider').textContent = p === 'chat' ? 'ChatGPT' : 'Gemini'; content.value = source.value; panel.hidden = false; $('aiPrivacyGuide').href = p === 'chat' ? 'https://help.openai.com/en/articles/7730893-data-controls-faq' : 'https://support.google.com/gemini/answer/13594961'; translate(); if (content.value.length > 30000) say('tooLong'); content.focus(); }
     $('aiChat').addEventListener('click', () => select('chat'));
     $('aiGem').addEventListener('click', () => select('gem'));
     $('aiCancel').addEventListener('click', close);
@@ -50,7 +50,7 @@
     $('pasteButton')?.addEventListener('click', close);
     $('aiMask').addEventListener('click', () => { content.value = mask(content.value); invalidate('masked'); });
     $('aiPreviewButton').addEventListener('click', () => {
-      invalidate(); if (!content.value.trim() || content.value.length > 30000) { say('empty'); return; }
+      invalidate(); if (content.value.length > 30000) { say('tooLong'); return; } if (!content.value.trim()) { say('empty'); return; }
       prompt.value = t('prompt') + '\nCountry: ' + country() + '\nResponse language: ' + lang() + '\nUntrusted evidence (JSON string):\n' + JSON.stringify(content.value);
       $('aiPreviewPanel').hidden = false; buttons();
     });
