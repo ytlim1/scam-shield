@@ -1,7 +1,7 @@
 /* ==========================================
    SCAM SHIELD
    Investigation Interface Translations
-   Version: 1.0.0-dev.4
+   Version: 1.0.0-dev.6
 
    English
    Traditional Chinese
@@ -13,7 +13,7 @@
 
     "use strict";
 
-    const VERSION = "1.0.0-dev.4";
+    const VERSION = "1.0.0-dev.6";
 
     const SUPPORTED_LANGUAGES = [
         "en",
@@ -29,6 +29,13 @@
            ================================== */
 
         en: {
+            hostReview: "I checked that the hostname contains no private information.",
+            clipboardWarning: "Copied text may remain in your clipboard or clipboard history.",
+            vtWarning: "VirusTotal submissions and results may be shared with others. Never submit private links or confidential information.",
+            googleWarning: "Google Safe Browsing checks known threats. No detected threat does not mean safe.",
+            scamwatchDescription: "Learn about and report scams. Scamwatch does not investigate individual cases or recover money.",
+            semakDescription: "Check reported scam accounts, phone numbers or companies. No matching record does not mean safe.",
+            privacyGuide: "Privacy guidance",
             onlineTitle: "Online investigation",
             onlineRecommend: "This does not mean it is safe. Further online investigation is strongly recommended before taking action.",
             onlineJump: "Open online investigation tools",
@@ -319,6 +326,13 @@
            ================================== */
 
         "zh-Hant": {
+            hostReview: "我已確認主機名稱不含私人資料。",
+            clipboardWarning: "複製的文字可能留在剪貼簿或其歷史記錄中。",
+            vtWarning: "VirusTotal 的提交資料及結果可能與他人分享。切勿提交私人連結或機密資料。",
+            googleWarning: "Google Safe Browsing 檢查已知威脅。未發現威脅不代表安全。",
+            scamwatchDescription: "了解及通報詐騙。Scamwatch 不調查個別案件或追回款項。",
+            semakDescription: "查詢已通報的詐騙帳戶、電話號碼或公司。沒有符合記錄不代表安全。",
+            privacyGuide: "私隱指引",
             onlineTitle: "網上查證",
             onlineRecommend: "這不代表安全。採取行動前，強烈建議進一步網上查證。",
             onlineJump: "開啟網上查證工具",
@@ -609,6 +623,13 @@
            ================================== */
 
         "zh-Hans": {
+            hostReview: "我已确认主机名不含个人信息。",
+            clipboardWarning: "复制的文字可能留在剪贴板或其历史记录中。",
+            vtWarning: "VirusTotal 的提交信息及结果可能与他人共享。切勿提交私人链接或机密信息。",
+            googleWarning: "Google Safe Browsing 检查已知威胁。未发现威胁不代表安全。",
+            scamwatchDescription: "了解及举报诈骗。Scamwatch 不调查个别案件或追回款项。",
+            semakDescription: "查询已举报的诈骗账户、电话号码或公司。没有匹配记录不代表安全。",
+            privacyGuide: "隐私指南",
             onlineTitle: "在线查证",
             onlineRecommend: "这不代表安全。采取行动前，强烈建议进一步在线查证。",
             onlineJump: "打开在线查证工具",
@@ -899,6 +920,13 @@
            ================================== */
 
         ms: {
+            hostReview: "Saya telah menyemak bahawa nama hos tidak mengandungi maklumat peribadi.",
+            clipboardWarning: "Teks yang disalin mungkin kekal dalam papan klip atau sejarahnya.",
+            vtWarning: "Maklumat dan hasil imbasan VirusTotal mungkin dikongsi dengan pihak lain. Jangan hantar pautan peribadi atau maklumat sulit.",
+            googleWarning: "Google Safe Browsing menyemak ancaman yang diketahui. Tiada ancaman dikesan tidak bermakna selamat.",
+            scamwatchDescription: "Ketahui dan laporkan penipuan. Scamwatch tidak menyiasat kes individu atau mendapatkan semula wang.",
+            semakDescription: "Semak akaun, nombor telefon atau syarikat yang dilaporkan. Tiada rekod sepadan tidak bermakna selamat.",
+            privacyGuide: "Panduan privasi",
             onlineTitle: "Semakan dalam talian",
             onlineRecommend: "Ini tidak bermakna ia selamat. Semakan lanjut dalam talian amat disarankan sebelum bertindak.",
             onlineJump: "Buka alat semakan dalam talian",
