@@ -398,3 +398,13 @@ select:focus-visible {
 }
 
 /* End of Scam Shield stylesheet */
+
+/* Stage 4B home */
+.ss-home-main{max-width:620px;margin:20px auto;}
+.ss-card{display:flex;align-items:center;gap:16px;padding:20px;margin:12px 0;min-height:104px;border-radius:14px;background:#176b87;color:white;text-decoration:none;}
+.ss-card.ss-urgent{background:#a92323;}
+.ss-card:last-of-type{background:#176b57;}
+.ss-card>span{font-size:32px;}
+.ss-card strong{display:block;font-size:23px;line-height:1.25;}
+.ss-card small{display:block;font-size:16px;line-height:1.4;margin-top:6px;}
+.ss-summary{text-align:center;line-height:1.6;}
