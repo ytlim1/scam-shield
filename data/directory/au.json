@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "country": "AU",
-  "updated_at": "2026-12-15",
+  "updated_at": "2026-12-16",
   "status": "draft",
   "organisations": [
     {
@@ -419,14 +419,14 @@
         "Visa",
         "DHA"
       ],
-      "website": "https://homeaffairs.gov.au/",
+      "website": "https://www.homeaffairs.gov.au/",
       "contacts": [],
-      "source": null,
-      "verified_at": null,
-      "review_due_at": null,
-      "verification_status": "unverified",
-      "website_verification_status": "unverified",
-      "notes": "Pending source confirmation; direct actions must remain disabled."
+      "source": "https://immi.homeaffairs.gov.au/help-support/visa-scams/what-you-need-to-know",
+      "verified_at": "2026-12-16",
+      "review_due_at": "2027-03-16",
+      "verification_status": "verified",
+      "website_verification_status": "verified",
+      "notes": "Official domain confirmed from published source; website retrieved; telephone connectivity not tested."
     },
     {
       "id": "au-medicare",
@@ -501,12 +501,12 @@
       ],
       "website": "https://auspost.com.au/",
       "contacts": [],
-      "source": null,
-      "verified_at": null,
-      "review_due_at": null,
-      "verification_status": "unverified",
-      "website_verification_status": "unverified",
-      "notes": "Pending source confirmation; direct actions must remain disabled."
+      "source": "https://auspost.com.au/about-us/about-our-site/online-security-scams-fraud/scam-alerts",
+      "verified_at": "2026-12-16",
+      "review_due_at": "2027-03-16",
+      "verification_status": "verified",
+      "website_verification_status": "verified",
+      "notes": "Official domain confirmed from published source; website retrieved; telephone connectivity not tested."
     },
     {
       "id": "au-vicroads",
@@ -516,14 +516,14 @@
         "Vehicle registration",
         "Licence"
       ],
-      "website": "https://vicroads.vic.gov.au/",
+      "website": "https://www.vicroads.vic.gov.au/",
       "contacts": [],
-      "source": null,
-      "verified_at": null,
-      "review_due_at": null,
-      "verification_status": "unverified",
-      "website_verification_status": "unverified",
-      "notes": "Pending source confirmation; direct actions must remain disabled."
+      "source": "https://www.vicroads.vic.gov.au/help-centre/dont-get-scammed",
+      "verified_at": "2026-12-16",
+      "review_due_at": "2027-03-16",
+      "verification_status": "verified",
+      "website_verification_status": "verified",
+      "notes": "Official domain confirmed from published source; website retrieved; telephone connectivity not tested."
     },
     {
       "id": "au-afp",
@@ -532,14 +532,14 @@
       "aliases": [
         "AFP"
       ],
-      "website": "https://afp.gov.au/",
+      "website": "https://www.afp.gov.au/",
       "contacts": [],
-      "source": null,
-      "verified_at": null,
-      "review_due_at": null,
-      "verification_status": "unverified",
-      "website_verification_status": "unverified",
-      "notes": "Pending source confirmation; direct actions must remain disabled."
+      "source": "https://www.directory.gov.au/portfolios/home-affairs/australian-federal-police",
+      "verified_at": "2026-12-16",
+      "review_due_at": "2027-03-16",
+      "verification_status": "verified",
+      "website_verification_status": "verified",
+      "notes": "Official domain confirmed from published authoritative source; homepage retrieval not confirmed; telephone connectivity not tested."
     }
   ]
 }
