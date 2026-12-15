@@ -304,14 +304,21 @@
         "NSRC",
         "997"
       ],
-      "website": "https://malaysia.gov.my/en/topics/hotline-nsrc-997/",
-      "contacts": [],
-      "source": "https://www.bnm.gov.my/financial-consumers/scams-and-fraud/",
-      "verified_at": null,
-      "review_due_at": null,
-      "verification_status": "unverified",
-      "website_verification_status": "unverified",
-      "notes": "Pending source confirmation; direct actions must remain disabled."
+      "website": "https://rmp2u.rmp.gov.my/content/besmartstayalert-letsfightscammertogether-postings-pilihan-nsrc-997-talian-harapan-mangsa-scam",
+      "contacts": [
+        {
+          "type": "fraud",
+          "number": "997",
+          "dial": "997",
+          "verification_status": "verified"
+        }
+      ],
+      "source": "https://rmp2u.rmp.gov.my/content/besmartstayalert-letsfightscammertogether-postings-pilihan-nsrc-997-talian-harapan-mangsa-scam",
+      "verified_at": "2026-12-15",
+      "review_due_at": "2027-03-15",
+      "verification_status": "verified",
+      "website_verification_status": "verified",
+      "notes": "Official published contact checked; telephone connectivity not tested."
     },
     {
       "id": "my-pdrm",
@@ -371,14 +378,21 @@
       "aliases": [
         "CyberSecurity Malaysia"
       ],
-      "website": "https://cybersecurity.my/",
-      "contacts": [],
-      "source": null,
-      "verified_at": null,
-      "review_due_at": null,
-      "verification_status": "unverified",
-      "website_verification_status": "unverified",
-      "notes": "Pending source confirmation; direct actions must remain disabled."
+      "website": "https://www.cybersecurity.my/portal-main/services/cyber999-overview",
+      "contacts": [
+        {
+          "type": "customer_service",
+          "number": "1 300 88 2999",
+          "dial": "1300882999",
+          "verification_status": "verified"
+        }
+      ],
+      "source": "https://www.cybersecurity.my/portal-main/services/cyber999-overview",
+      "verified_at": "2026-12-15",
+      "review_due_at": "2027-03-15",
+      "verification_status": "verified",
+      "website_verification_status": "verified",
+      "notes": "Official published contact checked; telephone connectivity not tested."
     },
     {
       "id": "my-lhdn",
