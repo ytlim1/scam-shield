@@ -1,8 +1,8 @@
-
 {
   "schema_version": 1,
   "country": "MY",
-  "updated_at": "2026-12-10",
+  "updated_at": "2026-12-15",
+  "status": "draft",
   "organisations": [
     {
       "id": "my-maybank",
@@ -19,18 +19,15 @@
           "type": "fraud",
           "number": "03-5891 4744",
           "dial": "0358914744",
-          "international_number": "+60358914744"
-        },
-        {
-          "type": "customer_service",
-          "number": "1300 88 6688",
-          "dial": "1300886688",
-          "international_number": "+60378443696"
+          "verification_status": "association_supported"
         }
       ],
-      "source": "https://www.maybank2u.com.my/maybank2u/malaysia/en/personal/about_us/contact-us.page?=MYSG",
-      "verified_at": "2026-12-10",
-      "review_due_at": "2027-03-10"
+      "source": "https://www.abm.org.my/safe-online-banking/directory/",
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "partial",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
     },
     {
       "id": "my-cimb",
@@ -47,12 +44,482 @@
           "type": "fraud",
           "number": "03-6204 7788",
           "dial": "0362047788",
-          "international_number": "+60362047788"
+          "verification_status": "association_supported"
         }
       ],
-      "source": "https://www.cimb.com.my/en/personal/help-support/security-and-fraud/security-and-fraud-awareness/reporting-instructions-personal.html",
-      "verified_at": "2026-12-10",
-      "review_due_at": "2027-03-10"
+      "source": "https://www.abm.org.my/safe-online-banking/directory/",
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "partial",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "my-public-bank",
+      "category": "banking",
+      "name": "Public Bank",
+      "aliases": [
+        "PBe"
+      ],
+      "website": "https://pbebank.com/",
+      "contacts": [
+        {
+          "type": "fraud",
+          "number": "03-2177 3555",
+          "dial": "0321773555",
+          "verification_status": "association_supported"
+        }
+      ],
+      "source": "https://www.abm.org.my/safe-online-banking/directory/",
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "partial",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "my-rhb",
+      "category": "banking",
+      "name": "RHB Bank",
+      "aliases": [
+        "RHB"
+      ],
+      "website": "https://rhbgroup.com/",
+      "contacts": [
+        {
+          "type": "fraud",
+          "number": "03-9206 8118",
+          "dial": "0392068118",
+          "verification_status": "association_supported"
+        }
+      ],
+      "source": "https://www.abm.org.my/safe-online-banking/directory/",
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "partial",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "my-hong-leong",
+      "category": "banking",
+      "name": "Hong Leong Bank",
+      "aliases": [
+        "HLB"
+      ],
+      "website": "https://hlb.com.my/",
+      "contacts": [
+        {
+          "type": "fraud",
+          "number": "03-7626 8899",
+          "dial": "0376268899",
+          "verification_status": "association_supported"
+        }
+      ],
+      "source": "https://www.abm.org.my/safe-online-banking/directory/",
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "partial",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "my-ambank",
+      "category": "banking",
+      "name": "AmBank",
+      "aliases": [],
+      "website": "https://ambankgroup.com/",
+      "contacts": [
+        {
+          "type": "fraud",
+          "number": "03-2178 8888",
+          "dial": "0321788888",
+          "verification_status": "association_supported"
+        }
+      ],
+      "source": "https://www.abm.org.my/safe-online-banking/directory/",
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "partial",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "my-bank-islam",
+      "category": "banking",
+      "name": "Bank Islam",
+      "aliases": [
+        "BIMB"
+      ],
+      "website": "https://bankislam.com/",
+      "contacts": [],
+      "source": null,
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "unverified",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "my-bsn",
+      "category": "banking",
+      "name": "Bank Simpanan Nasional",
+      "aliases": [
+        "BSN"
+      ],
+      "website": "https://bsn.com.my/",
+      "contacts": [],
+      "source": null,
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "unverified",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "my-alliance",
+      "category": "banking",
+      "name": "Alliance Bank",
+      "aliases": [],
+      "website": "https://alliancebank.com.my/",
+      "contacts": [
+        {
+          "type": "fraud",
+          "number": "03-5516 9800",
+          "dial": "0355169800",
+          "verification_status": "association_supported"
+        }
+      ],
+      "source": "https://www.abm.org.my/safe-online-banking/directory/",
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "partial",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "my-affin",
+      "category": "banking",
+      "name": "Affin Bank",
+      "aliases": [
+        "AFFIN"
+      ],
+      "website": "https://affinalways.com/",
+      "contacts": [
+        {
+          "type": "fraud",
+          "number": "03-8230 2222",
+          "dial": "0382302222",
+          "verification_status": "association_supported"
+        }
+      ],
+      "source": "https://www.abm.org.my/safe-online-banking/directory/",
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "partial",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "my-uob",
+      "category": "banking",
+      "name": "UOB Malaysia",
+      "aliases": [
+        "United Overseas Bank"
+      ],
+      "website": "https://uob.com.my/",
+      "contacts": [
+        {
+          "type": "fraud",
+          "number": "03-2612 8100",
+          "dial": "0326128100",
+          "verification_status": "association_supported"
+        }
+      ],
+      "source": "https://www.abm.org.my/safe-online-banking/directory/",
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "partial",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "my-hsbc",
+      "category": "banking",
+      "name": "HSBC Malaysia",
+      "aliases": [
+        "HSBC"
+      ],
+      "website": "https://hsbc.com.my/",
+      "contacts": [
+        {
+          "type": "fraud",
+          "number": "1300-88-1388",
+          "dial": "1300881388",
+          "verification_status": "association_supported"
+        }
+      ],
+      "source": "https://www.abm.org.my/safe-online-banking/directory/",
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "partial",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "my-ocbc",
+      "category": "banking",
+      "name": "OCBC Malaysia",
+      "aliases": [
+        "OCBC"
+      ],
+      "website": "https://ocbc.com.my/",
+      "contacts": [
+        {
+          "type": "fraud",
+          "number": "03-8317 5000",
+          "dial": "0383175000",
+          "verification_status": "association_supported"
+        }
+      ],
+      "source": "https://www.abm.org.my/safe-online-banking/directory/",
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "partial",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "my-nsrc",
+      "category": "assistance",
+      "name": "National Scam Response Centre",
+      "aliases": [
+        "NSRC",
+        "997"
+      ],
+      "website": "https://malaysia.gov.my/en/topics/hotline-nsrc-997/",
+      "contacts": [
+        {
+          "type": "customer_service",
+          "number": "997",
+          "dial": "997",
+          "verification_status": "official_source_supported"
+        }
+      ],
+      "source": "https://www.bnm.gov.my/financial-consumers/scams-and-fraud/",
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "partial",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "my-pdrm",
+      "category": "assistance",
+      "name": "Royal Malaysia Police",
+      "aliases": [
+        "PDRM",
+        "Polis Diraja Malaysia"
+      ],
+      "website": "https://rmp.gov.my/",
+      "contacts": [],
+      "source": null,
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "unverified",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "my-semak-mule",
+      "category": "assistance",
+      "name": "Semak Mule",
+      "aliases": [
+        "CCID",
+        "Check mule account"
+      ],
+      "website": "https://semakmule.rmp.gov.my/",
+      "contacts": [],
+      "source": null,
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "unverified",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "my-bnm",
+      "category": "assistance",
+      "name": "Bank Negara Malaysia",
+      "aliases": [
+        "BNM",
+        "Central bank"
+      ],
+      "website": "https://bnm.gov.my/",
+      "contacts": [],
+      "source": "https://www.bnm.gov.my/financial-consumers/scams-and-fraud/",
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "partial",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "my-cyber999",
+      "category": "assistance",
+      "name": "Cyber999",
+      "aliases": [
+        "CyberSecurity Malaysia"
+      ],
+      "website": "https://cybersecurity.my/",
+      "contacts": [],
+      "source": null,
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "unverified",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "my-lhdn",
+      "category": "assistance",
+      "name": "LHDN / HASiL",
+      "aliases": [
+        "LHDN",
+        "Inland Revenue Board",
+        "Tax"
+      ],
+      "website": "https://hasil.gov.my/",
+      "contacts": [],
+      "source": null,
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "unverified",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "my-mcmc",
+      "category": "assistance",
+      "name": "Malaysian Communications and Multimedia Commission",
+      "aliases": [
+        "MCMC",
+        "SKMM"
+      ],
+      "website": "https://mcmc.gov.my/",
+      "contacts": [],
+      "source": null,
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "unverified",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "my-immigration",
+      "category": "assistance",
+      "name": "Immigration Department of Malaysia",
+      "aliases": [
+        "Imigresen",
+        "Passport",
+        "Visa",
+        "JIM"
+      ],
+      "website": "https://imi.gov.my/",
+      "contacts": [],
+      "source": null,
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "unverified",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "my-jpj",
+      "category": "assistance",
+      "name": "Road Transport Department",
+      "aliases": [
+        "JPJ",
+        "MyJPJ",
+        "Jabatan Pengangkutan Jalan"
+      ],
+      "website": "https://jpj.gov.my/",
+      "contacts": [],
+      "source": null,
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "unverified",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "my-jpn",
+      "category": "assistance",
+      "name": "National Registration Department",
+      "aliases": [
+        "JPN",
+        "MyKad",
+        "IC",
+        "Jabatan Pendaftaran Negara"
+      ],
+      "website": "https://jpn.gov.my/",
+      "contacts": [],
+      "source": null,
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "unverified",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "my-epf",
+      "category": "assistance",
+      "name": "Employees Provident Fund",
+      "aliases": [
+        "EPF",
+        "KWSP"
+      ],
+      "website": "https://kwsp.gov.my/",
+      "contacts": [],
+      "source": null,
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "unverified",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "my-socso",
+      "category": "assistance",
+      "name": "Social Security Organisation",
+      "aliases": [
+        "SOCSO",
+        "PERKESO"
+      ],
+      "website": "https://perkeso.gov.my/",
+      "contacts": [],
+      "source": null,
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "unverified",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+    },
+    {
+      "id": "my-pos-malaysia",
+      "category": "assistance",
+      "name": "Pos Malaysia",
+      "aliases": [
+        "Pos Laju"
+      ],
+      "website": "https://pos.com.my/",
+      "contacts": [],
+      "source": null,
+      "verified_at": null,
+      "review_due_at": null,
+      "verification_status": "unverified",
+      "website_verification_status": "unverified",
+      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
     }
   ]
 }
