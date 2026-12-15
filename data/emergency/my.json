@@ -15,7 +15,7 @@
   "sources": {
     "government": {
       "name": "Government of Malaysia",
-      "url": "https://www.malaysia.gov.my/en/topics/hotline-nsrc-997"
+      "url": "https://www.malaysia.gov.my/en/categories/safety-and-community/public-safety/mers-999-emergency-line"
     },
     "bnm": {
       "name": "Bank Negara Malaysia",
@@ -27,11 +27,11 @@
     },
     "pdrm": {
       "name": "Polis Diraja Malaysia",
-      "url": "https://www.rmp.gov.my/"
+      "url": "https://rmp2u.rmp.gov.my/content/besmartstayalert-letsfightscammertogether-postings-pilihan-nsrc-997-talian-harapan-mangsa-scam"
     },
     "cybersecurity": {
       "name": "CyberSecurity Malaysia",
-      "url": "https://www.cybersecurity.my/"
+      "url": "https://www.cybersecurity.my/portal-main/services/cyber999-overview"
     },
     "abm": {
       "name": "Association of Banks in Malaysia",
@@ -43,7 +43,7 @@
       "name": "Emergency Services",
       "number": "999",
       "dial": "999",
-      "verification_status": "pending",
+      "verification_status": "verified",
       "source_ids": [
         "government",
         "pdrm"
@@ -93,7 +93,7 @@
       "name": "National Scam Response Centre (NSRC)",
       "number": "997",
       "dial": "997",
-      "verification_status": "pending",
+      "verification_status": "verified",
       "source_ids": [
         "government",
         "bnm",
@@ -124,7 +124,7 @@
       "number": "1 300 88 2999",
       "dial": "1300882999",
       "website": "https://www.cybersecurity.my/portal-main/services/cyber999-overview",
-      "verification_status": "pending",
+      "verification_status": "verified",
       "source_ids": [
         "cybersecurity"
       ],
