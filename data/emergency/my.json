@@ -291,7 +291,7 @@
         },
         "ms": {
           "title": "Menerima mesej atau panggilan mencurigakan",
-          "summary": "Hentikan komunikasi dan buat pengesahan sendiri.",
+          "summary": "Hentikan komunikasi dan semak sendiri melalui saluran rasmi.",
           "actions": [
             "Tamatkan perbualan.",
             "Sahkan organisasi melalui saluran hubungan rasmi yang diperoleh sendiri.",
@@ -340,7 +340,7 @@
           "actions": [
             "Close the suspicious webpage.",
             "Check whether you entered information, downloaded files or granted permissions.",
-            "If you suspect your device is compromised, disconnect it from the internet and select the scenario about suspicious software or device access.",
+            "If you suspect your device is compromised, disconnect it from the internet and select the scenario “Installed suspicious software or let someone access my device”.",
             "Otherwise, update the device and perform appropriate security checks."
           ],
           "avoid": [
@@ -363,7 +363,7 @@
           "actions": [
             "關閉可疑網頁。",
             "檢查是否曾輸入資料、下載檔案或授予權限。",
-            "如懷疑裝置遭入侵，請中斷網路連線，並選擇有關可疑軟體或裝置存取權限的緊急指引。",
+            "如懷疑裝置遭入侵，請中斷網路連線，並選擇「已安裝可疑軟體或讓他人存取我的裝置」。",
             "否則，請更新裝置並進行適當的安全檢查。"
           ],
           "avoid": [
@@ -386,7 +386,7 @@
           "actions": [
             "关闭可疑网页。",
             "检查是否曾输入信息、下载文件或授予权限。",
-            "如怀疑设备被入侵，请断开网络连接，并选择有关可疑软件或设备访问权限的紧急指引。",
+            "如怀疑设备被入侵，请断开网络连接，并选择“已安装可疑软件或让他人访问我的设备”。",
             "否则，请更新设备并进行适当的安全检查。"
           ],
           "avoid": [
@@ -409,7 +409,7 @@
           "actions": [
             "Tutup halaman web mencurigakan.",
             "Semak sama ada anda telah memasukkan maklumat, memuat turun fail atau memberikan kebenaran akses.",
-            "Jika peranti disyaki terjejas, putuskan sambungan internet dan pilih situasi berkaitan perisian mencurigakan atau akses peranti.",
+            "Jika peranti disyaki terjejas, putuskan sambungan internet dan pilih situasi “Memasang perisian mencurigakan atau membenarkan orang lain mengakses peranti saya”.",
             "Jika tidak, kemas kini peranti dan lakukan pemeriksaan keselamatan yang sesuai."
           ],
           "avoid": [
@@ -454,8 +454,8 @@
             "Contact your bank immediately if banking access is affected.",
             "Secure the affected account using a trusted device.",
             "Change compromised passwords and any reused passwords.",
-            "Revoke unfamiliar sessions and review recovery settings.",
-            "Secure authentication methods and enable multi-factor authentication where available.",
+            "Sign out of devices or login sessions you do not recognise, and review your account recovery settings.",
+            "Secure your login verification methods and enable extra login protection (such as two-step verification), if available.",
             "Secure your email account if compromised and check mail forwarding rules.",
             "If you cannot sign in, use the provider’s official account recovery process."
           ],
@@ -481,8 +481,8 @@
             "如銀行帳戶的存取安全受到影響，請立即聯絡銀行。",
             "使用可信任的裝置保護受影響的帳戶。",
             "更改已外洩的密碼及其他重複使用的密碼。",
-            "終止不熟悉的登入工作階段，並檢查帳戶復原設定。",
-            "保護身分驗證方式，並在有提供的情況下啟用多因素驗證。",
+            "登出您不認識的裝置或登入工作階段，並檢查帳戶復原設定。",
+            "保護您的登入驗證方式，並在可用時啟用額外的登入保護（例如兩步驟驗證）。",
             "如電郵帳戶遭入侵，請保護該帳戶並檢查郵件轉寄規則。",
             "如無法登入，請使用服務提供者的官方帳戶復原程序。"
           ],
@@ -508,8 +508,8 @@
             "如银行账户的访问安全受到影响，请立即联系银行。",
             "使用可信设备保护受影响的账户。",
             "更改已泄露的密码及其他重复使用的密码。",
-            "终止不熟悉的登录会话，并检查账户恢复设置。",
-            "保护身份验证方式，并在有提供的情况下启用多因素认证。",
+            "退出您不认识的设备或登录会话，并检查账户恢复设置。",
+            "保护您的登录验证方式，并在可用时启用额外的登录保护（例如两步验证）。",
             "如电子邮件账户被入侵，请保护该账户并检查邮件转发规则。",
             "如无法登录，请使用服务提供商的官方账户恢复流程。"
           ],
@@ -535,8 +535,8 @@
             "Hubungi bank anda dengan segera jika akses perbankan terjejas.",
             "Lindungi akaun yang terjejas menggunakan peranti yang dipercayai.",
             "Tukar kata laluan yang terjejas dan kata laluan lain yang digunakan semula.",
-            "Tamatkan sesi log masuk yang tidak dikenali dan semak tetapan pemulihan akaun.",
-            "Lindungi kaedah pengesahan dan aktifkan pengesahan berbilang faktor jika tersedia.",
+            "Log keluar daripada peranti atau sesi log masuk yang tidak anda kenali dan semak tetapan pemulihan akaun.",
+            "Lindungi kaedah pengesahan log masuk anda dan aktifkan perlindungan tambahan seperti pengesahan dua langkah, jika tersedia.",
             "Lindungi akaun e-mel jika terjejas dan semak peraturan pemajuan e-mel.",
             "Jika tidak dapat log masuk, gunakan proses pemulihan akaun rasmi penyedia perkhidmatan."
           ],
@@ -583,7 +583,7 @@
           "actions": [
             "Contact your bank using an independently verified official channel.",
             "Ask the bank to protect affected accounts and cards.",
-            "Use the bank's official emergency locking or Kill Switch function if supported and your device is trusted.",
+            "Use your bank's official emergency account locking function (Kill Switch) if supported and you are using a trusted device.",
             "Review recent transactions.",
             "Contact NSRC if online financial fraud has occurred."
           ],
@@ -607,7 +607,7 @@
           "actions": [
             "透過自行核實的官方管道聯絡銀行。",
             "要求銀行保護受影響的帳戶及銀行卡。",
-            "如銀行支援官方緊急鎖定或 Kill Switch 功能，且您的裝置可信任，請使用該功能。",
+            "如銀行提供官方緊急鎖定銀行帳戶功能（Kill Switch），且您使用的是可信任的裝置，請使用該功能。",
             "檢查近期交易紀錄。",
             "如已發生網路金融詐騙，請聯絡 NSRC。"
           ],
@@ -631,7 +631,7 @@
           "actions": [
             "通过自行核实的官方渠道联系银行。",
             "要求银行保护受影响的账户及银行卡。",
-            "如银行支持官方紧急锁定或 Kill Switch 功能，且您的设备可信，请使用该功能。",
+            "如银行提供官方紧急锁定银行账户功能（Kill Switch），且您使用的是可信设备，请使用该功能。",
             "检查近期交易记录。",
             "如已发生网络金融诈骗，请联系 NSRC。"
           ],
@@ -655,7 +655,7 @@
           "actions": [
             "Hubungi bank melalui saluran rasmi yang telah anda sahkan sendiri.",
             "Minta bank melindungi akaun dan kad yang terjejas.",
-            "Gunakan fungsi penguncian kecemasan rasmi atau Kill Switch bank jika tersedia dan peranti anda dipercayai.",
+            "Gunakan fungsi kunci akaun kecemasan rasmi bank (Kill Switch) jika tersedia dan anda menggunakan peranti yang dipercayai.",
             "Semak transaksi terkini.",
             "Hubungi NSRC jika penipuan kewangan dalam talian telah berlaku."
           ],
@@ -698,7 +698,7 @@
       ],
       "translations": {
         "en": {
-          "title": "Transferred money to a scammer",
+          "title": "Paid money to a scammer",
           "summary": "Stop payments and seek immediate financial assistance.",
           "actions": [
             "Stop making further payments.",
@@ -734,7 +734,7 @@
           }
         },
         "zh-Hant": {
-          "title": "已向詐騙者支付款項",
+          "title": "已向詐騙者付款",
           "summary": "停止付款，並立即尋求金融方面的協助。",
           "actions": [
             "停止任何進一步的付款。",
@@ -770,7 +770,7 @@
           }
         },
         "zh-Hans": {
-          "title": "已向诈骗者支付款项",
+          "title": "已向诈骗者付款",
           "summary": "停止付款，并立即寻求金融方面的协助。",
           "actions": [
             "停止任何进一步的付款。",
@@ -806,7 +806,7 @@
           }
         },
         "ms": {
-          "title": "Telah membuat pembayaran kepada penipu",
+          "title": "Telah membuat bayaran kepada penipu",
           "summary": "Hentikan pembayaran dan dapatkan bantuan kewangan dengan segera.",
           "actions": [
             "Hentikan sebarang pembayaran lanjut.",
@@ -974,10 +974,10 @@
       ],
       "translations": {
         "en": {
-          "title": "Installed suspicious software or granted device access",
+          "title": "Installed suspicious software or let someone access my device",
           "summary": "Disconnect the affected device and use a trusted device.",
           "actions": [
-            "Disconnect the affected device from the internet.",
+            "Disconnect the device from the internet. Turn off Wi-Fi and mobile data, and unplug the network cable if connected.",
             "Switch to another trusted device.",
             "Contact your bank immediately if a scammer gained remote access or financial access may be compromised.",
             "Secure affected accounts using the trusted device.",
@@ -1001,10 +1001,10 @@
           ]
         },
         "zh-Hant": {
-          "title": "已安裝可疑軟體或授予裝置存取權限",
+          "title": "已安裝可疑軟體或讓他人存取我的裝置",
           "summary": "中斷受影響裝置的網路連線，並使用可信任的裝置。",
           "actions": [
-            "將受影響的裝置與網路斷開。",
+            "中斷裝置的網路連線。關閉 Wi-Fi 和行動數據，並拔除網路線（如有連接）。",
             "改用另一部可信任的裝置。",
             "如詐騙者曾取得遠端存取權限，或金融帳戶可能遭入侵，請立即聯絡銀行。",
             "使用可信任的裝置保護受影響的帳戶。",
@@ -1028,10 +1028,10 @@
           ]
         },
         "zh-Hans": {
-          "title": "已安装可疑软件或授予设备访问权限",
+          "title": "已安装可疑软件或让他人访问我的设备",
           "summary": "断开受影响设备的网络连接，并使用可信设备。",
           "actions": [
-            "将受影响的设备与网络断开。",
+            "断开设备的网络连接。关闭 Wi-Fi 和移动数据，并拔掉网线（如有连接）。",
             "改用另一台可信设备。",
             "如诈骗者曾获得远程访问权限，或金融账户可能被入侵，请立即联系银行。",
             "使用可信设备保护受影响的账户。",
@@ -1055,10 +1055,10 @@
           ]
         },
         "ms": {
-          "title": "Telah memasang perisian mencurigakan atau memberikan akses kepada peranti",
+          "title": "Memasang perisian mencurigakan atau membenarkan orang lain mengakses peranti saya",
           "summary": "Putuskan sambungan internet peranti yang terjejas dan gunakan peranti yang dipercayai.",
           "actions": [
-            "Putuskan sambungan internet pada peranti yang terjejas.",
+            "Putuskan sambungan internet peranti. Matikan Wi-Fi dan data mudah alih, serta cabut kabel rangkaian jika disambungkan.",
             "Beralih kepada peranti lain yang dipercayai.",
             "Hubungi bank dengan segera jika penipu mendapat akses jarak jauh atau akses kewangan mungkin terjejas.",
             "Lindungi akaun yang terjejas menggunakan peranti yang dipercayai.",
