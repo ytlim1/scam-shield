@@ -1,14 +1,30 @@
-/* Scam Shield AI handover — 1.0.0-dev.1 */
+/* Scam Shield AI handover — 1.0.0-dev.2 */
 (() => {
   'use strict';
   function mask(s) {
-    return s.replace(/https?:\/\/[^\s<>"']+/gi, raw => {
-      try { const u = new URL(raw); return u.protocol + '//' + u.hostname + (u.port ? ':' + u.port : '') + (u.pathname !== '/' || u.search || u.hash || u.username || u.password ? '/[REDACTED]' : ''); }
-      catch { return '[REDACTED LINK]'; }
-    }).replace(/[\w.+-]+@[\w.-]+\.[a-z]{2,}/gi, '[REDACTED]')
-      .replace(/(?:\+?\d[\d ()-]{5,}\d)/g, '[REDACTED]')
-      .replace(/((?:password|passcode|otp|pin|tac|cvv|kata laluan|kod pengesahan|密碼|密码|驗證碼|验证码)\s*[:：=]\s*)[^\s,;]+/gi, '$1[REDACTED]')
-      .replace(/\b\d{4,6}\b/g, '[REDACTED]');
+    // Best-effort redaction, not anonymisation. Preserve ordinary domains
+    // for investigation, but remove URL credentials, paths and tokens.
+    const redact = '[REDACTED]';
+    return s
+      .replace(/(?:https?:\/\/|www\.)[^\s<>"'，。；]+/giu, raw => {
+        try {
+          const u = new URL(/^www\./i.test(raw) ? 'https://' + raw : raw);
+          return u.protocol + '//' + u.hostname +
+            (u.pathname !== '/' || u.search || u.hash || u.username || u.password || u.port ? '/[REDACTED]' : '');
+        } catch { return '[REDACTED LINK]'; }
+      })
+      // Bare domains with paths or query strings.
+      .replace(/\b(?:[a-z0-9-]+\.)+[a-z]{2,63}[/?#][^\s<>"'，。；]*/gi, raw => raw.split(/[/?#]/)[0] + '/[REDACTED]')
+      .replace(/[\w.+-]+@[\w.-]+\.[a-z]{2,}/gi, redact)
+      // Explicitly labelled secrets and identifiers, before numeric masking.
+      .replace(/((?:\b(?:password|passcode|pin|otp|tac|cvv|cvc|verification code|security code|passport(?: number| no\.?)?|mykad|ic number|nric|bsb|(?:bank )?account number|card number|tax file number|tfn|medicare number|kata laluan|kod pengesahan|kod keselamatan|nombor (?:akaun|kad|pasport|mykad|kad pengenalan))\b|密碼|密码|驗證碼|验证码|安全碼|安全码|護照號碼|护照号码|身分證號碼|身份证号码|銀行帳號|银行账号|卡號|卡号)[ \t]*(?:[:：=]|\bis\b|\badalah\b|為|为|是)[ \t]*)(?:"[^"\r\n]*"|'[^'\r\n]*'|[^\s,;，；。]+)/giu, '$1[REDACTED]')
+      // Malaysian MyKad, Australian BSB and common passport-like IDs.
+      .replace(/\b\d{6}-\d{2}-\d{4}\b/g, redact)
+      .replace(/\b\d{3}-\d{3}\b/g, redact)
+      .replace(/\b[A-Z]{1,2}\d{7,8}\b/gi, redact)
+      // Phone, card, account and other long numeric sequences.
+      .replace(/(?:\+?\d[\d ()-]{5,}\d)/g, redact)
+      .replace(/\b\d{4,6}\b/g, redact);
   }
   function init() {
     const $ = id => document.getElementById(id), dict = globalThis.ScamShieldAIText;
