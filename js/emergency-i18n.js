@@ -24,7 +24,7 @@ const emergencyTranslations = {
 
 
     previewText:
-      "Emergency instructions and translations are available for testing but have not completed official-source verification and review. Do not rely on Scam Shield as your sole source of emergency assistance.",
+      "This development preview provides guidance. Verify contact information independently and do not rely on Scam Shield as your sole source of emergency assistance.",
 
     urgentTitle:
       "Money or banking information at risk?",
@@ -90,7 +90,7 @@ const emergencyTranslations = {
     cash_by_post: "Cash by post",
 
     contactPending:
-      "Contact details are not enabled in this development preview. Obtain official contact information independently.",
+      "Direct contact actions are unavailable or due for review. Obtain current contact information from official sources.",
 
      
     directoryLink: "Open Official Contacts (new tab)",
@@ -174,7 +174,7 @@ const emergencyTranslations = {
 
 
     previewText:
-      "緊急指引及翻譯現已開放測試，但尚未完成官方來源核實及審查。請勿將 Scam Shield 作為唯一的緊急求助資訊來源。",
+      "此開發預覽版提供緊急指引。請自行核實聯絡資訊，切勿將 Scam Shield 作為唯一的緊急求助資訊來源。",
 
     urgentTitle:
       "金錢或銀行資料可能面臨風險？",
@@ -246,7 +246,7 @@ const emergencyTranslations = {
       "若您的銀行未列於名錄中，請使用經獨立核實的官方聯絡方式。",
 
     contactPending:
-      "此開發預覽版尚未啟用聯絡資訊。請自行核實官方聯絡方式。",
+      "目前無法直接使用聯絡資訊，或資訊需要重新審查。請透過官方來源取得最新聯絡方式。",
 
     evidenceSafety:
       "只在安全的情況下收集證據。切勿因此延誤緊急防護行動。",
@@ -324,7 +324,7 @@ const emergencyTranslations = {
 
 
     previewText:
-      "紧急指引及翻译现已开放测试，但尚未完成官方来源核实及审查。请勿将 Scam Shield 作为唯一的紧急求助信息来源。",
+      "此开发预览版提供紧急指引。请自行核实联系信息，切勿将 Scam Shield 作为唯一的紧急求助信息来源。",
 
     urgentTitle:
       "资金或银行资料可能面临风险？",
@@ -396,7 +396,7 @@ const emergencyTranslations = {
      "若您的银行未列于名录中，请使用经独立核实的官方联系方式。",
  
     contactPending:
-      "此开发预览版尚未启用联系信息。请自行核实官方联系方式。",
+      "目前无法直接使用联系信息，或信息需要重新审核。请通过官方来源获取最新联系方式。",
 
     evidenceSafety:
       "只在安全的情况下收集证据。切勿因此延误紧急防护行动。",
@@ -474,7 +474,7 @@ const emergencyTranslations = {
 
 
     previewText:
-      "Panduan kecemasan dan terjemahan tersedia untuk ujian, tetapi pengesahan berdasarkan sumber rasmi dan semakan belum selesai. Jangan bergantung pada Scam Shield sebagai satu-satunya sumber bantuan kecemasan anda.",
+      "Pratonton pembangunan ini menyediakan panduan kecemasan. Sahkan maklumat hubungan secara bebas dan jangan bergantung pada Scam Shield sebagai satu-satunya sumber bantuan kecemasan anda.",
 
     urgentTitle:
       "Wang atau maklumat perbankan berisiko?",
@@ -546,7 +546,7 @@ const emergencyTranslations = {
       "Jika bank anda tidak disenaraikan, gunakan saluran rasmi yang telah anda sahkan sendiri.",
 
     contactPending:
-      "Maklumat hubungan belum diaktifkan dalam pratonton pembangunan ini. Cari dan sahkan sendiri maklumat hubungan rasmi.",
+      "Tindakan hubungan langsung tidak tersedia atau perlu disemak semula. Dapatkan maklumat hubungan terkini daripada sumber rasmi.",
 
     evidenceSafety:
       "Kumpulkan bukti hanya apabila selamat. Jangan tangguhkan tindakan perlindungan segera.",

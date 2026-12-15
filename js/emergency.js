@@ -1252,16 +1252,69 @@ function createContactSection(scenario) {
 
     } else {
 
-      // Unverified emergency contact details
-      // remain disabled during development.
+      // Only approved, current, source-backed contacts receive direct actions.
+      // Dates are evaluated in UTC, consistent with the Trusted Directory.
+      const today = new Date().toISOString().slice(0, 10);
+      const approved =
+        currentDataset.content_status === "approved" &&
+        validDate(currentDataset.verified_at) &&
+        validDate(currentDataset.review_due_at) &&
+        currentDataset.verified_at <= today &&
+        currentDataset.review_due_at > today &&
+        currentDataset.review_due_at > currentDataset.verified_at &&
+        contact.verification_status === "verified" &&
+        validReferences(contact.source_ids, currentDataset.sources);
 
-      card.appendChild(
-        createElement(
-          "p",
-          tr("contactPending"),
-          "emergency-contact-pending"
-        )
-      );
+      let hasAction = false;
+
+      if (approved) {
+
+        const number = contact.number;
+        const dial = contact.dial;
+
+        if (
+          validText(number) &&
+          validText(dial) &&
+          /^\+?\d{3,15}$/.test(dial) &&
+          number.replace(/[\s()-]/g, "") === dial
+        ) {
+
+          const phoneLink = createElement(
+            "a",
+            "☎ " + number,
+            "emergency-directory-link"
+          );
+          phoneLink.href = "tel:" + dial;
+          card.appendChild(phoneLink);
+          hasAction = true;
+        }
+
+        if (validHttps(contact.website)) {
+
+          const url = new URL(contact.website);
+          const websiteLink = createElement(
+            "a",
+            url.hostname + " ↗",
+            "emergency-directory-link"
+          );
+          websiteLink.href = url.href;
+          websiteLink.target = "_blank";
+          websiteLink.rel = "noopener noreferrer";
+          card.appendChild(websiteLink);
+          hasAction = true;
+        }
+      }
+
+      if (!hasAction) {
+
+        card.appendChild(
+          createElement(
+            "p",
+            tr("contactPending"),
+            "emergency-contact-pending"
+          )
+        );
+      }
     }
 
     section.appendChild(card);
