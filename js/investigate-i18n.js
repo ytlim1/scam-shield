@@ -69,7 +69,7 @@
                 "You can also type or paste directly into the box.",
 
             paste: "📋 Paste",
-            checkNow: "Basic Screening",
+            checkNow: "Basic Check",
             clear: "Clear",
 
             engineUnavailable:
@@ -121,7 +121,7 @@
                 "Unable to determine",
 
             noIndicatorsDescription:
-                "Basic screening cannot determine whether this content is safe. Further verification is recommended.",
+                "A basic check cannot determine whether this content is safe. Further verification is recommended.",
 
             inconclusiveTitle:
                 "Screening incomplete",
@@ -133,7 +133,7 @@
                 "What should I do?",
 
             resultLimitation:
-                "Local screening is limited. It cannot determine whether a message or website is safe. Use trusted online investigation tools or independently verified official contacts before taking action.",
+                "A check on your device has limitations. It cannot determine whether a message or website is safe. Use trusted online investigation tools or independently verified official contacts before taking action.",
             
            officialContacts:
                 "📖 Find Official Contacts",
@@ -160,7 +160,7 @@
                 "Warning signs",
 
             noFindings:
-                "Basic screening cannot determine whether this content is safe. Further verification is recommended.",
+                "A basic check cannot determine whether this content is safe. Further verification is recommended.",
 
             websiteAnalysis:
                 "Website link analysis",
@@ -359,7 +359,7 @@
                 "您也可以直接在方框內輸入或貼上文字。",
 
             paste: "📋 貼上",
-            checkNow: "基本篩查",
+            checkNow: "初步檢查",
             clear: "清除",
 
             engineUnavailable:
@@ -411,7 +411,7 @@
                 "無法判定",
 
             noIndicatorsDescription:
-                "基本篩查無法判定此內容是否安全，建議進一步查證。",
+                "初步檢查無法判定此內容是否安全，建議進一步查證。",
 
             inconclusiveTitle:
                 "檢查未完成",
@@ -423,7 +423,7 @@
                 "我應該怎麼做？",
 
             resultLimitation:
-                "本機篩查功能有限，無法判定訊息或網站是否安全。採取行動前，請使用可信的網上查證工具，或透過獨立核實的官方聯絡方式查證。",
+                "本機檢查功能有限，無法判定訊息或網站是否安全。採取行動前，請使用可信的網上查證工具，或透過獨立核實的官方聯絡方式查證。",
 
             officialContacts:
                 "📖 查找官方聯絡方式",
@@ -450,7 +450,7 @@
                 "警訊",
 
             noFindings:
-                "基本篩查無法判定此內容是否安全，建議進一步查證。",
+                "初步檢查無法判定此內容是否安全，建議進一步查證。",
 
             websiteAnalysis:
                 "網站連結分析",
@@ -498,7 +498,7 @@
                 "已完成",
 
             incomplete:
-                "未完整完成",
+                "尚未完成",
 
             unavailable:
                 "無法使用",
@@ -649,7 +649,7 @@
                 "您也可以直接在输入框内输入或粘贴文字。",
 
             paste: "📋 粘贴",
-            checkNow: "基本筛查",
+            checkNow: "初步检查",
             clear: "清除",
 
             engineUnavailable:
@@ -701,7 +701,7 @@
                 "无法判定",
 
             noIndicatorsDescription:
-                "基本筛查无法判定此内容是否安全，建议进一步查证。",
+                "初步检查无法判定此内容是否安全，建议进一步查证。",
 
             inconclusiveTitle:
                 "检查未完成",
@@ -713,7 +713,7 @@
                 "我应该怎么做？",
 
             resultLimitation:
-                "本地筛查功能有限，无法判定消息或网站是否安全。采取行动前，请使用可信的在线查证工具，或通过独立核实的官方联系方式查证。",
+                "本地检查功能有限，无法判定消息或网站是否安全。采取行动前，请使用可信的在线查证工具，或通过独立核实的官方联系方式查证。",
 
             officialContacts:
                 "📖 查找官方联系方式",
@@ -740,7 +740,7 @@
                 "警示",
 
             noFindings:
-                "基本筛查无法判定此内容是否安全，建议进一步查证。",
+                "初步检查无法判定此内容是否安全，建议进一步查证。",
 
             websiteAnalysis:
                 "网站链接分析",
@@ -788,7 +788,7 @@
                 "已完成",
 
             incomplete:
-                "未完整完成",
+                "尚未完成",
 
             unavailable:
                 "无法使用",
@@ -908,9 +908,9 @@
             hostCopied: "Nama hos disalin.",
             hostInvalid: "Masukkan satu alamat laman web di atas dahulu.",
             hostManual: "Salin nama hos yang dipaparkan secara manual.",
-            externalLimit: "Keputusan yang baik tidak menjamin keselamatan. Sahkan secara bebas.",
+            externalLimit: "Keputusan yang baik tidak menjamin keselamatan. Sahkan sendiri melalui sumber rasmi.",
             offlineExternal: "Internet nampaknya tidak tersedia. Tangguhkan tindakan berisiko; gunakan hubungan rasmi atau bantuan kecemasan.",
-            officialResources: "Sumber rasmi penipuan",
+            officialResources: "Sumber rasmi pencegahan penipuan",
             externalInstruction: "Buka perkhidmatan di bawah dan hantar hanya maklumat yang telah anda semak.",
 
 
@@ -939,7 +939,7 @@
                 "Anda juga boleh menaip atau menampal teks terus ke dalam kotak ini.",
 
             paste: "📋 Tampal",
-            checkNow: "Saringan asas",
+            checkNow: "Semakan asas",
             clear: "Kosongkan",
 
             engineUnavailable:
@@ -991,7 +991,7 @@
                 "Tidak dapat dipastikan",
 
             noIndicatorsDescription:
-                "Saringan asas tidak dapat menentukan sama ada kandungan ini selamat. Semakan lanjut disarankan.",
+                "Semakan asas tidak dapat menentukan sama ada kandungan ini selamat. Semakan lanjut disarankan.",
 
             inconclusiveTitle:
                 "Pemeriksaan tidak lengkap",
@@ -1003,7 +1003,7 @@
                 "Apakah yang perlu saya lakukan?",
 
             resultLimitation:
-                "Saringan pada peranti adalah terhad dan tidak dapat menentukan sama ada mesej atau laman web selamat. Gunakan alat semakan dalam talian yang dipercayai atau hubungi organisasi melalui maklumat hubungan rasmi yang telah disahkan sebelum mengambil tindakan.",
+                "Semakan pada peranti adalah terhad dan tidak dapat menentukan sama ada mesej atau laman web selamat. Gunakan alat semakan dalam talian yang dipercayai atau hubungi organisasi melalui maklumat hubungan rasmi yang telah disahkan sebelum mengambil tindakan.",
 
             officialContacts:
                 "📖 Cari Maklumat Hubungan Rasmi",
@@ -1030,7 +1030,7 @@
                 "Tanda amaran",
 
             noFindings:
-                "Saringan asas tidak dapat menentukan sama ada kandungan ini selamat. Semakan lanjut disarankan.",
+                "Semakan asas tidak dapat menentukan sama ada kandungan ini selamat. Semakan lanjut disarankan.",
 
             websiteAnalysis:
                 "Analisis pautan laman web",
@@ -1114,7 +1114,7 @@
                 "Jangan dedahkan kata laluan, PIN, kod pengesahan atau maklumat peribadi sensitif.",
 
             advice_do_not_make_unverified_payments:
-                "Jangan pindahkan wang atau membuat bayaran sehingga permintaan itu disahkan secara bebas.",
+                "Jangan pindahkan wang atau membuat bayaran sehingga anda mengesahkan sendiri permintaan itu melalui saluran rasmi.",
 
             advice_do_not_grant_remote_access:
                 "Jangan pasang perisian akses jauh atau benarkan sesiapa mengawal peranti anda.",
