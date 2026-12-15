@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "country": "MY",
-  "updated_at": "2026-12-15",
+  "updated_at": "2026-12-16",
   "status": "draft",
   "organisations": [
     {
@@ -151,14 +151,21 @@
       "aliases": [
         "BIMB"
       ],
-      "website": "https://bankislam.com/",
-      "contacts": [],
-      "source": null,
-      "verified_at": null,
-      "review_due_at": null,
-      "verification_status": "unverified",
-      "website_verification_status": "unverified",
-      "notes": "Pending source confirmation; direct actions must remain disabled."
+      "website": "https://www.bankislam.com/",
+      "contacts": [
+        {
+          "type": "fraud",
+          "number": "03-2690 0900",
+          "dial": "0326900900",
+          "verification_status": "verified"
+        }
+      ],
+      "source": "https://www.bnm.gov.my/directories/financial-service-providers-fsp-directory/bank-islam-malaysia-berhad/",
+      "verified_at": "2026-12-16",
+      "review_due_at": "2027-03-16",
+      "verification_status": "verified",
+      "website_verification_status": "verified",
+      "notes": "Official domain confirmed from published authoritative source; homepage retrieval not confirmed; telephone connectivity not tested. Bank Islam fraud-response contact also confirmed in its published FAQ: https://www.bankislam.com/wp-content/uploads/FAQ-GO-3.pdf"
     },
     {
       "id": "my-bsn",
@@ -328,14 +335,14 @@
         "PDRM",
         "Polis Diraja Malaysia"
       ],
-      "website": "https://rmp.gov.my/",
+      "website": "https://www.rmp.gov.my/",
       "contacts": [],
-      "source": null,
-      "verified_at": null,
-      "review_due_at": null,
-      "verification_status": "unverified",
-      "website_verification_status": "unverified",
-      "notes": "Pending source confirmation; direct actions must remain disabled."
+      "source": "https://www.rmp.gov.my/",
+      "verified_at": "2026-12-16",
+      "review_due_at": "2027-03-16",
+      "verification_status": "verified",
+      "website_verification_status": "verified",
+      "notes": "Official domain confirmed from published source; website retrieved; telephone connectivity not tested."
     },
     {
       "id": "my-semak-mule",
@@ -347,12 +354,12 @@
       ],
       "website": "https://semakmule.rmp.gov.my/",
       "contacts": [],
-      "source": null,
-      "verified_at": null,
-      "review_due_at": null,
-      "verification_status": "unverified",
-      "website_verification_status": "unverified",
-      "notes": "Pending source confirmation; direct actions must remain disabled."
+      "source": "https://www.rmp.gov.my/content/keratan-akhbar-pilihan-portal-semak-mule-catat-37-juta-pelawat?lang=en",
+      "verified_at": "2026-12-16",
+      "review_due_at": "2027-03-16",
+      "verification_status": "verified",
+      "website_verification_status": "verified",
+      "notes": "Official domain explicitly confirmed by PDRM; portal title retrieved but functionality not tested; telephone connectivity not tested."
     },
     {
       "id": "my-bnm",
@@ -362,14 +369,14 @@
         "BNM",
         "Central bank"
       ],
-      "website": "https://bnm.gov.my/",
+      "website": "https://www.bnm.gov.my/",
       "contacts": [],
-      "source": "https://www.bnm.gov.my/financial-consumers/scams-and-fraud/",
-      "verified_at": null,
-      "review_due_at": null,
-      "verification_status": "unverified",
-      "website_verification_status": "unverified",
-      "notes": "Pending source confirmation; direct actions must remain disabled."
+      "source": "https://www.bnm.gov.my/financial-consumers/scams-and-fraud/beware-of-fake-bnm-content/fake-bnm-related-website/",
+      "verified_at": "2026-12-16",
+      "review_due_at": "2027-03-16",
+      "verification_status": "verified",
+      "website_verification_status": "verified",
+      "notes": "Official domain confirmed from published source; website retrieved; telephone connectivity not tested."
     },
     {
       "id": "my-cyber999",
@@ -403,14 +410,14 @@
         "Inland Revenue Board",
         "Tax"
       ],
-      "website": "https://hasil.gov.my/",
+      "website": "https://www.hasil.gov.my/",
       "contacts": [],
-      "source": null,
-      "verified_at": null,
-      "review_due_at": null,
-      "verification_status": "unverified",
-      "website_verification_status": "unverified",
-      "notes": "Pending source confirmation; direct actions must remain disabled."
+      "source": "https://www.hasil.gov.my/",
+      "verified_at": "2026-12-16",
+      "review_due_at": "2027-03-16",
+      "verification_status": "verified",
+      "website_verification_status": "verified",
+      "notes": "Official domain confirmed from published source; website retrieved; telephone connectivity not tested."
     },
     {
       "id": "my-mcmc",
@@ -420,14 +427,14 @@
         "MCMC",
         "SKMM"
       ],
-      "website": "https://mcmc.gov.my/",
+      "website": "https://www.mcmc.gov.my/",
       "contacts": [],
-      "source": null,
-      "verified_at": null,
-      "review_due_at": null,
-      "verification_status": "unverified",
-      "website_verification_status": "unverified",
-      "notes": "Pending source confirmation; direct actions must remain disabled."
+      "source": "https://www.mcmc.gov.my/skmmgovmy/media/General/pdf/Guidelines-on-The-Purchase-Usage-and-Possession-of-Cellular-Booster-or-Repeater.pdf",
+      "verified_at": "2026-12-16",
+      "review_due_at": "2027-03-16",
+      "verification_status": "verified",
+      "website_verification_status": "verified",
+      "notes": "Official domain confirmed from published authoritative source; homepage retrieval not confirmed; telephone connectivity not tested."
     },
     {
       "id": "my-immigration",
@@ -439,14 +446,14 @@
         "Visa",
         "JIM"
       ],
-      "website": "https://imi.gov.my/",
+      "website": "https://www.imi.gov.my/",
       "contacts": [],
-      "source": null,
-      "verified_at": null,
-      "review_due_at": null,
-      "verification_status": "unverified",
-      "website_verification_status": "unverified",
-      "notes": "Pending source confirmation; direct actions must remain disabled."
+      "source": "https://www.imi.gov.my/",
+      "verified_at": "2026-12-16",
+      "review_due_at": "2027-03-16",
+      "verification_status": "verified",
+      "website_verification_status": "verified",
+      "notes": "Official domain confirmed from published source; website retrieved; telephone connectivity not tested."
     },
     {
       "id": "my-jpj",
@@ -457,14 +464,14 @@
         "MyJPJ",
         "Jabatan Pengangkutan Jalan"
       ],
-      "website": "https://jpj.gov.my/",
+      "website": "https://www.jpj.gov.my/en/home/",
       "contacts": [],
-      "source": null,
-      "verified_at": null,
-      "review_due_at": null,
-      "verification_status": "unverified",
-      "website_verification_status": "unverified",
-      "notes": "Pending source confirmation; direct actions must remain disabled."
+      "source": "https://www.jpj.gov.my/en/home/",
+      "verified_at": "2026-12-16",
+      "review_due_at": "2027-03-16",
+      "verification_status": "verified",
+      "website_verification_status": "verified",
+      "notes": "Official domain confirmed from published source; website retrieved; telephone connectivity not tested."
     },
     {
       "id": "my-jpn",
@@ -476,14 +483,14 @@
         "IC",
         "Jabatan Pendaftaran Negara"
       ],
-      "website": "https://jpn.gov.my/",
+      "website": "https://www.jpn.gov.my/",
       "contacts": [],
-      "source": null,
-      "verified_at": null,
-      "review_due_at": null,
-      "verification_status": "unverified",
-      "website_verification_status": "unverified",
-      "notes": "Pending source confirmation; direct actions must remain disabled."
+      "source": "https://www.jpn.gov.my/",
+      "verified_at": "2026-12-16",
+      "review_due_at": "2027-03-16",
+      "verification_status": "verified",
+      "website_verification_status": "verified",
+      "notes": "Official domain confirmed from published source; website retrieved; telephone connectivity not tested."
     },
     {
       "id": "my-epf",
@@ -493,14 +500,14 @@
         "EPF",
         "KWSP"
       ],
-      "website": "https://kwsp.gov.my/",
+      "website": "https://www.kwsp.gov.my/en/",
       "contacts": [],
-      "source": null,
-      "verified_at": null,
-      "review_due_at": null,
-      "verification_status": "unverified",
-      "website_verification_status": "unverified",
-      "notes": "Pending source confirmation; direct actions must remain disabled."
+      "source": "https://www.kwsp.gov.my/en/corporate/news-highlights/scam-alerts",
+      "verified_at": "2026-12-16",
+      "review_due_at": "2027-03-16",
+      "verification_status": "verified",
+      "website_verification_status": "verified",
+      "notes": "Official domain confirmed from published source; website retrieved; telephone connectivity not tested."
     },
     {
       "id": "my-socso",
@@ -510,14 +517,14 @@
         "SOCSO",
         "PERKESO"
       ],
-      "website": "https://perkeso.gov.my/",
+      "website": "https://www.perkeso.gov.my/",
       "contacts": [],
-      "source": null,
-      "verified_at": null,
-      "review_due_at": null,
-      "verification_status": "unverified",
-      "website_verification_status": "unverified",
-      "notes": "Pending source confirmation; direct actions must remain disabled."
+      "source": "https://www.perkeso.gov.my/images/imej/panduan_online/SOCSO%20job%20portal.pdf",
+      "verified_at": "2026-12-16",
+      "review_due_at": "2027-03-16",
+      "verification_status": "verified",
+      "website_verification_status": "verified",
+      "notes": "Official domain confirmed from published authoritative source; homepage retrieval not confirmed; telephone connectivity not tested."
     },
     {
       "id": "my-pos-malaysia",
@@ -526,14 +533,14 @@
       "aliases": [
         "Pos Laju"
       ],
-      "website": "https://pos.com.my/",
+      "website": "https://www.pos.com.my/",
       "contacts": [],
-      "source": null,
-      "verified_at": null,
-      "review_due_at": null,
-      "verification_status": "unverified",
-      "website_verification_status": "unverified",
-      "notes": "Pending source confirmation; direct actions must remain disabled."
+      "source": "https://assets.pos.com.my/pos-shop/media/wysiwyg/TnC_Kempen_Senang_Menang_-_Final.pdf",
+      "verified_at": "2026-12-16",
+      "review_due_at": "2027-03-16",
+      "verification_status": "verified",
+      "website_verification_status": "verified",
+      "notes": "Official domain confirmed from published authoritative source; homepage retrieval not confirmed; telephone connectivity not tested."
     }
   ]
 }
