@@ -88,7 +88,7 @@ const translations = {
 
     devNoticeTitle: "⚠️ 開發預覽版 — v0.3.0-dev",
 
-    devNoticeText: "本機訊息及網址分析、緊急求助及可信聯絡名錄已可供測試。本機分析可偵測常見警訊，但無法確認訊息或網站是否安全。緊急指引、翻譯及聯絡資料仍在核實及審查中。請勿將 Scam Shield 作為唯一的緊急求助來源。其他調查工具、警報及教育功能仍在開發中。",
+    devNoticeText: "本機訊息及網址分析、緊急求助及官方聯絡資訊已可供測試。本機分析可偵測常見警訊，但無法確認訊息或網站是否安全。緊急指引、翻譯及聯絡資料仍在核實及審查中。請勿將 Scam Shield 作為唯一的緊急求助來源。其他調查工具、警報及教育功能仍在開發中。",
     featureUnavailable: "此功能仍在開發中。",
 
     emergencyUnavailable: "如果您無法使用緊急求助功能，且已向疑似詐騙者轉帳，請立即透過自行核實的官方聯絡方式聯絡您的銀行。",
@@ -136,7 +136,7 @@ const translations = {
 
     devNoticeTitle: "⚠️ 开发预览版 — v0.3.0-dev",
 
-    devNoticeText: "本地消息及网址分析、紧急求助及可信联系名录已可供测试。本地分析可以检测常见警示，但无法确认消息或网站是否安全。紧急指引、翻译及联系资料仍在核实和审查中。请勿将 Scam Shield 作为唯一的紧急求助来源。其他调查工具、警报及教育功能仍在开发中。",
+    devNoticeText: "本地消息及网址分析、紧急求助及官方联系信息已可供测试。本地分析可以检测常见警示，但无法确认消息或网站是否安全。紧急指引、翻译及联系资料仍在核实和审查中。请勿将 Scam Shield 作为唯一的紧急求助来源。其他调查工具、警报及教育功能仍在开发中。",
     featureUnavailable: "此功能仍在开发中。",
 
     emergencyUnavailable: "如果您无法使用紧急求助功能，且已向疑似诈骗者转账，请立即通过自行核实的官方联系方式联系您的银行。",
@@ -184,7 +184,7 @@ const translations = {
 
     devNoticeTitle: "⚠️ Pratonton Pembangunan — v0.3.0-dev",
 
-    devNoticeText: "Analisis mesej dan URL pada peranti, Bantuan Kecemasan dan Direktori Dipercayai tersedia untuk ujian. Analisis pada peranti mengesan tanda amaran yang lazim tetapi tidak dapat mengesahkan bahawa mesej atau laman web itu selamat. Panduan kecemasan, terjemahan dan maklumat hubungan masih dalam proses pengesahan dan semakan. Jangan bergantung pada Scam Shield sebagai satu-satunya sumber bantuan kecemasan. Alat penyiasatan lain, amaran dan ciri pendidikan masih dalam pembangunan.",
+    devNoticeText: "Analisis mesej dan URL pada peranti, Bantuan Kecemasan dan Direktori Rasmi tersedia untuk ujian. Analisis pada peranti mengesan tanda amaran yang lazim tetapi tidak dapat mengesahkan bahawa mesej atau laman web itu selamat. Panduan kecemasan, terjemahan dan maklumat hubungan masih dalam proses pengesahan dan semakan. Jangan bergantung pada Scam Shield sebagai satu-satunya sumber bantuan kecemasan. Alat penyiasatan lain, amaran dan ciri pendidikan masih dalam pembangunan.",
     featureUnavailable: "Fungsi ini masih dalam pembangunan.",
 
     emergencyUnavailable: "Jika anda tidak dapat mengakses Bantuan Kecemasan dan telah memindahkan wang kepada individu yang disyaki penipu, hubungi bank anda dengan segera melalui saluran rasmi yang telah anda sahkan sendiri.",
@@ -256,7 +256,7 @@ const ssStrings = {
     "emergencyTitle": "I've Been Scammed",
     "emergencyText": "Get immediate help",
     "directoryTitle": "Official Contacts",
-    "directoryDescription": "Find official banking contacts",
+    "directoryDescription": "Find official contacts for banks and other organisations",
     "footerText": "Free · Privacy-first",
     "offlineText": "Essential features work offline",
     "devNoticeTitle": "Development preview",
@@ -275,7 +275,7 @@ const ssStrings = {
     "emergencyTitle": "我受騙了",
     "emergencyText": "立即尋求協助",
     "directoryTitle": "官方聯絡資訊",
-    "directoryDescription": "查找銀行官方聯絡方式",
+    "directoryDescription": "查找銀行及其他機構的官方聯絡方式",
     "footerText": "免費 · 重視私隱",
     "offlineText": "基本功能可離線使用",
     "devNoticeTitle": "開發預覽版",
@@ -294,7 +294,7 @@ const ssStrings = {
     "emergencyTitle": "我被骗了",
     "emergencyText": "立即寻求帮助",
     "directoryTitle": "官方联系信息",
-    "directoryDescription": "查找银行官方联系方式",
+    "directoryDescription": "查找银行及其他机构的官方联系方式",
     "footerText": "免费 · 重视隐私",
     "offlineText": "基本功能可离线使用",
     "devNoticeTitle": "开发预览版",
@@ -312,12 +312,12 @@ const ssStrings = {
     "investigateDescription": "Semak mesej atau pautan mencurigakan",
     "emergencyTitle": "Saya Telah Ditipu",
     "emergencyText": "Dapatkan bantuan segera",
-    "directoryTitle": "Hubungan Rasmi",
-    "directoryDescription": "Cari maklumat hubungan rasmi bank",
+    "directoryTitle": "Direktori Rasmi",
+    "directoryDescription": "Cari maklumat hubungan rasmi bank dan organisasi lain",
     "footerText": "Percuma · Utamakan privasi",
     "offlineText": "Fungsi asas tersedia di luar talian",
     "devNoticeTitle": "Pratonton pembangunan",
-    "devNoticeText": "Tiada semakan membuktikan keselamatan. Panduan kecemasan dan maklumat hubungan masih disemak. Sahkan sendiri.",
+    "devNoticeText": "Tiada semakan yang dapat menjamin keselamatan. Panduan kecemasan dan maklumat hubungan masih disemak. Sahkan sendiri.",
     "navLabel": "Navigasi utama",
     "countryLabel": "Negara",
     "languageLabel": "Bahasa"
