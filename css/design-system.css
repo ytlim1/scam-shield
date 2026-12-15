@@ -1,0 +1,56 @@
+/* Scam Shield — Stage 5F.3B shared foundation, draft 1.
+   Load after page-specific CSS. Activate only with class ss-redesign on body.
+   Page-specific status colours and visibility rules remain untouched. */
+:root {
+  --ss-navy: #142b45;
+  --ss-teal: #007f86;
+  --ss-teal-dark: #00656b;
+  --ss-bg: #f5f7fa;
+  --ss-surface: #ffffff;
+  --ss-text: #172b4d;
+  --ss-muted: #526674;
+  --ss-border: #c4ccd4;
+  --ss-danger: #b91c1c;
+  --ss-warning: #92400e;
+  --ss-warning-bg: #fff7e6;
+  --ss-info-bg: #eaf3fa;
+  --ss-radius: 16px;
+  --ss-control-radius: 12px;
+  --ss-space: 16px;
+  --ss-touch: 48px;
+  --ss-shadow: 0 2px 8px rgba(20,43,69,.08);
+  --ss-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "PingFang SC", "Microsoft JhengHei", "Microsoft YaHei", sans-serif;
+}
+body.ss-redesign {
+  background: var(--ss-bg);
+  color: var(--ss-text);
+  font-family: var(--ss-font);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.ss-redesign :is(.topbar,.app-header) {
+  background: var(--ss-navy);
+  color: white;
+  font-family: var(--ss-font);
+}
+.ss-redesign :is(button,select,input,textarea) { font-family: inherit; }
+.ss-redesign :is(button,select,textarea,input:not([type=checkbox]):not([type=radio]):not([type=hidden])) { font-size: 1rem; }
+.ss-redesign :is(button,select,.button) { min-height: var(--ss-touch); border-radius: var(--ss-control-radius); }
+.ss-redesign :is(button,.button) { white-space: normal; overflow-wrap: anywhere; }
+.ss-redesign :is(a,button,input,select,textarea,summary):focus-visible { outline: 3px solid var(--ss-teal-dark); outline-offset: 3px; }
+.ss-redesign :is(.topbar,.app-header) :focus-visible { outline-color: white; }
+.ss-redesign :is(.button-primary,.ss-primary) { background: var(--ss-teal); color: white; }
+.ss-redesign :is(.button-primary,.ss-primary):hover:not(:disabled) { background: var(--ss-teal-dark); }
+.ss-redesign :is(.button-emergency,.ss-danger) { background: var(--ss-danger); color: white; }
+.ss-redesign .ss-surface { background: var(--ss-surface); border: 1px solid var(--ss-border); border-radius: var(--ss-radius); padding: var(--ss-space); box-shadow: var(--ss-shadow); }
+.ss-redesign .ss-info { background: var(--ss-info-bg); color: var(--ss-text); border-radius: var(--ss-control-radius); padding: var(--ss-space); }
+.ss-redesign .ss-caution { background: var(--ss-warning-bg); color: var(--ss-warning); border-radius: var(--ss-control-radius); padding: var(--ss-space); }
+.ss-redesign .ss-nav { font-family: var(--ss-font); border-top-color: var(--ss-border); }
+.ss-redesign .ss-nav a { color: var(--ss-navy); }
+.ss-redesign .ss-nav a[aria-current=page] { background: var(--ss-info-bg); color: var(--ss-navy); }
+.ss-redesign .ss-nav a:nth-child(3) { color: var(--ss-danger); }
+.ss-redesign [hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .ss-redesign *, .ss-redesign *::before, .ss-redesign *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

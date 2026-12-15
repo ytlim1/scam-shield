@@ -1,0 +1,21 @@
+/* Stage 5F.4A — Home only; existing controllers unchanged. */
+.ss-home.ss-redesign .topbar {padding:18px max(16px,calc((100% - 900px)/2));}
+.ss-home .brand-icon {width:48px;height:48px;border-radius:12px;flex:none;}
+.ss-home .settings {width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}
+.ss-home .settings select {width:100%;min-width:0;}
+.ss-home .ss-home-main {width:min(calc(100% - 32px),620px);margin:16px auto;}
+.ss-home .ss-hero {overflow:hidden;border-radius:var(--ss-radius);background:var(--ss-info-bg);}
+.ss-home .ss-hero img {display:block;width:100%;height:auto;}
+.ss-home .ss-card {background:white;color:var(--ss-navy);border:1px solid var(--ss-border);box-shadow:var(--ss-shadow);padding:18px;gap:14px;}
+.ss-home .ss-card:last-of-type {background:white;}
+.ss-home .ss-card.ss-urgent {background:#fff1f1;color:#8f1515;border:2px solid var(--ss-danger);}
+.ss-home .ss-card .ss-ui-icon {flex:none;width:36px;height:36px;}
+.ss-home .ss-card div {min-width:0;flex:1;}
+.ss-home .ss-card strong {font-size:1.25rem;}
+.ss-home .ss-card small {font-size:1.0625rem;}
+.ss-home .ss-card::after {content:'›';font-size:1.75rem;flex:none;}
+.ss-home .ss-nav .ss-ui-icon {width:24px;height:24px;}
+.ss-home .ss-nav a {font-size:.875rem;}
+.ss-home .development-notice {font-size:1rem;}
+.ss-home .ss-summary {color:var(--ss-muted);}
+@media(min-width:760px){.ss-home .settings {width:auto;min-width:320px;}}

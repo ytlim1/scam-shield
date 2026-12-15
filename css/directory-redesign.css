@@ -1,0 +1,20 @@
+/* Stage 5F.4C — directory presentation only */
+.ss-directory .brand-icon { width:48px; height:48px; border-radius:12px; flex:none; }
+.ss-directory main { width:min(calc(100% - 32px),720px); margin:16px auto; }
+.ss-directory .back-link { display:inline-flex; align-items:center; min-height:48px; color:var(--ss-teal-dark); }
+.ss-directory main > h2 { font-size:1.75rem; line-height:1.25; }
+.ss-directory .welcome { background:var(--ss-info-bg); color:var(--ss-text); border-radius:var(--ss-radius); padding:16px; }
+.ss-directory .welcome h2 { color:var(--ss-navy); }
+.ss-directory .development-notice { font-size:1rem; }
+.ss-directory .directory-search { min-height:52px; font-size:1.0625rem; background:white; color:var(--ss-text); border:2px solid var(--ss-muted); border-radius:var(--ss-control-radius); }
+.ss-directory .bank-card { border:1px solid var(--ss-border); border-radius:var(--ss-radius); box-shadow:var(--ss-shadow); padding:18px; }
+.ss-directory .bank-card h3 { font-size:1.25rem; color:var(--ss-navy); line-height:1.35; }
+.ss-directory .bank-card a { color:var(--ss-teal-dark); text-underline-offset:3px; }
+.ss-directory .contact-number { font-size:1.375rem; font-variant-numeric:tabular-nums; color:var(--ss-navy); }
+.ss-directory .contact-label, .ss-directory .bank-card details { font-size:1rem; color:var(--ss-muted); }
+.ss-directory .contact-link { min-height:48px; max-width:100%; overflow-wrap:anywhere; }
+.ss-directory .copy-button { min-height:48px; background:var(--ss-info-bg); color:var(--ss-navy); border:1px solid var(--ss-border); font-size:1rem; }
+.ss-directory .review-warning { background:var(--ss-warning-bg); color:var(--ss-warning); border-left:4px solid var(--ss-warning); border-radius:8px; padding:12px; font-size:1rem; }
+.ss-directory .bank-card summary { min-height:48px; padding:10px 0; cursor:pointer; }
+.ss-directory :is(#resultCount,#actionStatus,#connectionStatus) { font-size:1rem; color:var(--ss-muted); }
+.ss-directory .ss-nav .ss-ui-icon { width:24px; height:24px; }

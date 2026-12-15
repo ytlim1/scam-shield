@@ -1,0 +1,28 @@
+/* Stage 5F.4D — emergency presentation only */
+.ss-emergency .brand-icon { width:48px; height:48px; border-radius:12px; flex:none; }
+.ss-emergency main { width:min(calc(100% - 32px),720px); margin:16px auto; }
+.ss-emergency .emergency-back { display:inline-flex; align-items:center; min-height:48px; color:var(--ss-teal-dark); }
+.ss-emergency main > h2 { font-size:1.75rem; line-height:1.25; }
+.ss-emergency :is(.emergency-urgent,.emergency-danger) { background:#fff0ee; color:#742018; border:1px solid #e7b5af; border-left:5px solid var(--ss-danger); border-radius:var(--ss-radius); padding:16px; margin:12px 0; }
+.ss-emergency :is(.emergency-urgent,.emergency-danger) h3 { color:var(--ss-danger); font-size:1.25rem; line-height:1.35; margin:0 0 8px; }
+.ss-emergency :is(.emergency-urgent,.emergency-danger) p { margin:8px 0; }
+.ss-emergency :is(.development-notice,.emergency-language-notice,.emergency-review,.emergency-fallback) { background:var(--ss-warning-bg); color:var(--ss-warning); border-radius:var(--ss-control-radius); font-size:1rem; }
+.ss-emergency .emergency-settings { background:white; padding:16px; border:1px solid var(--ss-border); border-radius:var(--ss-radius); }
+.ss-emergency .emergency-settings select { border:2px solid var(--ss-muted); min-height:48px; }
+.ss-emergency .scenario-card { border-radius:var(--ss-radius); box-shadow:var(--ss-shadow); min-height:88px; }
+.ss-emergency .scenario-title { font-size:1.125rem; color:var(--ss-navy); }
+.ss-emergency .scenario-priority { font-size:1rem; }
+.ss-emergency #detailPanel { border-radius:var(--ss-radius); box-shadow:var(--ss-shadow); padding:16px; }
+.ss-emergency .emergency-detail-section { border-radius:var(--ss-control-radius); padding:14px; }
+.ss-emergency .emergency-checklist label { min-height:48px; }
+.ss-emergency .emergency-checklist input { accent-color:var(--ss-teal-dark); }
+.ss-emergency .emergency-checklist span { font-size:1.0625rem; }
+.ss-emergency :is(.emergency-progress,.emergency-progress-note,.emergency-contact-pending,.emergency-directory-note,#connectionStatus) { font-size:1rem; }
+.ss-emergency .emergency-contact-card { background:var(--ss-info-bg); border-radius:var(--ss-control-radius); }
+.ss-emergency .emergency-contact-card a { color:var(--ss-teal-dark); overflow-wrap:anywhere; }
+.ss-emergency .emergency-contact-card a.emergency-directory-link { color:white; background:var(--ss-teal-dark); }
+.ss-emergency .emergency-related-button { background:var(--ss-info-bg); color:var(--ss-navy); font-size:1rem; }
+.ss-emergency .emergency-payment-result { background:var(--ss-info-bg); }
+.ss-emergency .emergency-expandable summary { min-height:48px; }
+.ss-emergency .ss-nav .ss-ui-icon { width:24px; height:24px; }
+@media(max-width:480px) { .ss-emergency .emergency-settings { grid-template-columns:1fr; } .ss-emergency #detailPanel { padding:12px; } }

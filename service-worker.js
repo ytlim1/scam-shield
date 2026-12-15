@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "scam-shield-v0.3.0-dev.26";
+const CACHE_NAME = "scam-shield-v0.3.0-dev.27";
 
 const APP_FILES = [
   "./",
@@ -40,7 +40,21 @@ const APP_FILES = [
 "./js/ai-investigation-i18n.js",
 "./js/ai-investigation.js",
 "./css/navigation.css",
-"./js/update.js"
+"./js/update.js",
+  "./assets/images/lighthouse.webp",
+  "./assets/ui/clipboard.svg",
+  "./assets/ui/contacts.svg",
+  "./assets/ui/emergency.svg",
+  "./assets/ui/home.svg",
+  "./assets/ui/investigate.svg",
+  "./assets/ui/privacy.svg",
+  "./assets/ui/shield.svg",
+  "./assets/ui/warning.svg",
+  "./css/design-system.css",
+  "./css/directory-redesign.css",
+  "./css/emergency-redesign.css",
+  "./css/home-redesign.css",
+  "./css/investigate-redesign.css"
 ];
 
 const APP_URLS = APP_FILES.map(
