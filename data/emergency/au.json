@@ -1,13 +1,17 @@
-
 {
   "schema_version": 1,
   "country": "AU",
   "content_status": "draft",
-  "updated_at": "2026-12-10",
+  "updated_at": "2026-12-15",
   "verified_at": null,
   "review_due_at": null,
   "default_language": "en",
-  "available_languages": ["en", "zh-Hant", "zh-Hans", "ms"],
+  "available_languages": [
+    "en",
+    "zh-Hant",
+    "zh-Hans",
+    "ms"
+  ],
   "sources": {
     "scamwatch": {
       "name": "Scamwatch",
@@ -40,7 +44,10 @@
       "number": "000",
       "dial": "000",
       "verification_status": "pending",
-      "source_ids": ["scamwatch", "acsc"],
+      "source_ids": [
+        "scamwatch",
+        "acsc"
+      ],
       "translations": {
         "en": {
           "purpose": "Immediate physical danger or serious threats."
@@ -59,7 +66,10 @@
     "bank": {
       "name": "Your bank or payment provider",
       "type": "directory",
-      "source_ids": ["scamwatch", "aba"],
+      "source_ids": [
+        "scamwatch",
+        "aba"
+      ],
       "translations": {
         "en": {
           "purpose": "Protect accounts and attempt to stop or recover payments.",
@@ -85,19 +95,21 @@
       "dial": "1300292371",
       "website": "https://www.cyber.gov.au/",
       "verification_status": "pending",
-      "source_ids": ["acsc"],
+      "source_ids": [
+        "acsc"
+      ],
       "translations": {
         "en": {
-          "purpose": "Cybersecurity advice and assistance."
+          "purpose": "Cybersecurity guidance; not device repair or money recovery."
         },
         "zh-Hant": {
-          "purpose": "提供網路安全建議及協助。"
+          "purpose": "提供網路安全指引，不提供裝置維修或款項追回服務。"
         },
         "zh-Hans": {
-          "purpose": "提供网络安全建议及协助。"
+          "purpose": "提供网络安全指引，不提供设备维修或款项追回服务。"
         },
         "ms": {
-          "purpose": "Nasihat dan bantuan keselamatan siber."
+          "purpose": "Panduan keselamatan siber; bukan perkhidmatan membaiki peranti atau mendapatkan semula wang."
         }
       }
     },
@@ -107,7 +119,9 @@
       "dial": "1800595160",
       "website": "https://www.idcare.org/",
       "verification_status": "pending",
-      "source_ids": ["idcare"],
+      "source_ids": [
+        "idcare"
+      ],
       "translations": {
         "en": {
           "purpose": "Identity theft and cyber incident recovery assistance."
@@ -127,7 +141,9 @@
       "name": "Scamwatch",
       "website": "https://www.scamwatch.gov.au/",
       "verification_status": "pending",
-      "source_ids": ["scamwatch"],
+      "source_ids": [
+        "scamwatch"
+      ],
       "translations": {
         "en": {
           "purpose": "Report scams and suspicious communications."
@@ -145,29 +161,33 @@
     },
     "reportcyber": {
       "name": "ReportCyber",
-      "website": "https://www.cyber.gov.au/",
+      "website": "https://www.cyber.gov.au/submit-a-report?report_type=individual",
       "verification_status": "pending",
-      "source_ids": ["acsc"],
+      "source_ids": [
+        "acsc"
+      ],
       "translations": {
         "en": {
-          "purpose": "Report cybercrime for police review."
+          "purpose": "Report cybercrime to police. An investigation or individual response is not guaranteed."
         },
         "zh-Hant": {
-          "purpose": "通報網路犯罪，供警方審查。"
+          "purpose": "向警方通報網路犯罪，但不保證展開調查或個別回覆。"
         },
         "zh-Hans": {
-          "purpose": "举报网络犯罪，供警方审查。"
+          "purpose": "向警方举报网络犯罪，但不保证展开调查或个别回复。"
         },
         "ms": {
-          "purpose": "Melaporkan jenayah siber untuk semakan polis."
+          "purpose": "Laporkan jenayah siber kepada polis. Siasatan atau respons individu tidak dijamin."
         }
       }
     },
     "services-australia": {
       "name": "Services Australia",
-      "website": "https://www.servicesaustralia.gov.au/",
+      "website": "https://www.servicesaustralia.gov.au/help-if-scam-or-identity-theft-has-affected-you?context=60271",
       "verification_status": "pending",
-      "source_ids": ["services-australia"],
+      "source_ids": [
+        "services-australia"
+      ],
       "translations": {
         "en": {
           "purpose": "Assistance with affected government service accounts and identity information."
@@ -181,7 +201,9 @@
         "ms": {
           "purpose": "Bantuan berkaitan akaun perkhidmatan kerajaan dan maklumat identiti yang terjejas."
         }
-      }
+      },
+      "number": "1800 941 126",
+      "dial": "1800941126"
     }
   },
   "scenarios": [
@@ -189,9 +211,20 @@
       "id": "E01",
       "icon": "💬",
       "priority": 3,
-      "contact_ids": ["scamwatch"],
-      "related_scenarios": ["E02", "E03", "E04", "E05", "E06", "E07"],
-      "source_ids": ["scamwatch"],
+      "contact_ids": [
+        "scamwatch"
+      ],
+      "related_scenarios": [
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07"
+      ],
+      "source_ids": [
+        "scamwatch"
+      ],
       "translations": {
         "en": {
           "title": "Received a suspicious message or call",
@@ -295,9 +328,21 @@
       "id": "E02",
       "icon": "🔗",
       "priority": 2,
-      "contact_ids": ["acsc", "scamwatch"],
-      "related_scenarios": ["E03", "E04", "E05", "E06", "E07"],
-      "source_ids": ["scamwatch", "acsc"],
+      "contact_ids": [
+        "acsc",
+        "scamwatch"
+      ],
+      "related_scenarios": [
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07"
+      ],
+      "source_ids": [
+        "scamwatch",
+        "acsc"
+      ],
       "translations": {
         "en": {
           "title": "Clicked a suspicious link",
@@ -305,7 +350,7 @@
           "actions": [
             "Close the suspicious webpage.",
             "Check whether you entered information, downloaded files or granted permissions.",
-            "If device compromise is suspected, disconnect the device and follow E07.",
+            "If you suspect device compromise, disconnect it from the internet and select the scenario about suspicious software or device access.",
             "Otherwise, update the device and perform appropriate security checks."
           ],
           "avoid": [
@@ -328,7 +373,7 @@
           "actions": [
             "關閉可疑網頁。",
             "檢查是否曾輸入資料、下載檔案或授予權限。",
-            "如懷疑裝置已遭入侵，請中斷裝置的網路連線，並參考 E07。",
+            "如懷疑裝置遭入侵，請中斷網路連線，並選擇有關可疑軟體或裝置存取權限的緊急指引。",
             "否則，請更新裝置並進行適當的安全檢查。"
           ],
           "avoid": [
@@ -351,7 +396,7 @@
           "actions": [
             "关闭可疑网页。",
             "检查是否曾输入信息、下载文件或授予权限。",
-            "如怀疑设备已被入侵，请断开设备的网络连接，并参考 E07。",
+            "如怀疑设备被入侵，请断开网络连接，并选择有关可疑软件或设备访问权限的紧急指引。",
             "否则，请更新设备并进行适当的安全检查。"
           ],
           "avoid": [
@@ -374,7 +419,7 @@
           "actions": [
             "Tutup halaman web mencurigakan.",
             "Semak sama ada anda telah memasukkan maklumat, memuat turun fail atau memberikan kebenaran akses.",
-            "Jika peranti disyaki terjejas, putuskan sambungan internet peranti dan ikuti E07.",
+            "Jika peranti disyaki terjejas, putuskan sambungan internet dan pilih situasi berkaitan perisian mencurigakan atau akses peranti.",
             "Jika tidak, kemas kini peranti dan lakukan pemeriksaan keselamatan yang sesuai."
           ],
           "avoid": [
@@ -397,9 +442,20 @@
       "id": "E03",
       "icon": "🔑",
       "priority": 1,
-      "contact_ids": ["bank", "acsc", "reportcyber"],
-      "related_scenarios": ["E04", "E05", "E07"],
-      "source_ids": ["scamwatch", "acsc"],
+      "contact_ids": [
+        "bank",
+        "acsc",
+        "reportcyber"
+      ],
+      "related_scenarios": [
+        "E04",
+        "E05",
+        "E07"
+      ],
+      "source_ids": [
+        "scamwatch",
+        "acsc"
+      ],
       "translations": {
         "en": {
           "title": "Disclosed a password or OTP",
@@ -410,7 +466,9 @@
             "Change compromised passwords and any reused passwords.",
             "Revoke unfamiliar sessions and review recovery settings.",
             "Enable multi-factor authentication where available.",
-            "Check forwarding rules if your email account was compromised."
+            "Check forwarding rules if your email account was compromised.",
+            "Secure your email account promptly if compromised, as it may be used to reset other passwords.",
+            "If you cannot sign in, use the account provider’s official recovery process."
           ],
           "avoid": [
             "Do not provide additional verification codes.",
@@ -424,7 +482,8 @@
           ],
           "follow_up": [
             "Notify the affected account provider.",
-            "Monitor account activity."
+            "Monitor account activity.",
+            "Account recovery is not guaranteed."
           ]
         },
         "zh-Hant": {
@@ -436,7 +495,9 @@
             "更改已外洩的密碼及其他重複使用的密碼。",
             "終止不熟悉的登入工作階段，並檢查帳戶復原設定。",
             "如有提供，請啟用多因素驗證。",
-            "如電子郵件帳戶已遭入侵，請檢查郵件轉寄規則。"
+            "如電子郵件帳戶已遭入侵，請檢查郵件轉寄規則。",
+            "如電郵帳戶遭入侵，請儘快保護該帳戶，以免他人利用它重設其他密碼。",
+            "如無法登入，請使用服務提供者的官方帳戶復原程序。"
           ],
           "avoid": [
             "切勿再提供驗證碼。",
@@ -450,7 +511,8 @@
           ],
           "follow_up": [
             "通知受影響帳戶的服務提供者。",
-            "監察帳戶活動。"
+            "監察帳戶活動。",
+            "帳戶復原並無保證。"
           ]
         },
         "zh-Hans": {
@@ -462,7 +524,9 @@
             "更改已泄露的密码及其他重复使用的密码。",
             "终止不熟悉的登录会话，并检查账户恢复设置。",
             "如有提供，请启用多因素认证。",
-            "如电子邮件账户已被入侵，请检查邮件转发规则。"
+            "如电子邮件账户已被入侵，请检查邮件转发规则。",
+            "如电子邮件账户被入侵，请尽快保护该账户，以免他人利用它重置其他密码。",
+            "如无法登录，请使用服务提供商的官方账户恢复流程。"
           ],
           "avoid": [
             "切勿再提供验证码。",
@@ -476,7 +540,8 @@
           ],
           "follow_up": [
             "通知受影响账户的服务提供商。",
-            "监控账户活动。"
+            "监控账户活动。",
+            "账户恢复并无保证。"
           ]
         },
         "ms": {
@@ -488,7 +553,9 @@
             "Tukar kata laluan yang terjejas dan kata laluan lain yang digunakan semula.",
             "Tamatkan sesi log masuk yang tidak dikenali dan semak tetapan pemulihan akaun.",
             "Aktifkan pengesahan berbilang faktor jika tersedia.",
-            "Semak peraturan pemajuan e-mel jika akaun e-mel anda telah terjejas."
+            "Semak peraturan pemajuan e-mel jika akaun e-mel anda telah terjejas.",
+            "Lindungi akaun e-mel yang terjejas dengan segera kerana ia boleh digunakan untuk menetapkan semula kata laluan lain.",
+            "Jika anda tidak dapat log masuk, gunakan proses pemulihan akaun rasmi penyedia perkhidmatan."
           ],
           "avoid": [
             "Jangan berikan kod pengesahan tambahan.",
@@ -502,7 +569,8 @@
           ],
           "follow_up": [
             "Maklumkan penyedia perkhidmatan akaun yang terjejas.",
-            "Pantau aktiviti akaun."
+            "Pantau aktiviti akaun.",
+            "Pemulihan akaun tidak dijamin."
           ]
         }
       }
@@ -511,9 +579,21 @@
       "id": "E04",
       "icon": "💳",
       "priority": 1,
-      "contact_ids": ["bank", "reportcyber", "scamwatch"],
-      "related_scenarios": ["E03", "E05", "E07"],
-      "source_ids": ["scamwatch", "aba", "moneysmart"],
+      "contact_ids": [
+        "bank",
+        "reportcyber",
+        "scamwatch"
+      ],
+      "related_scenarios": [
+        "E03",
+        "E05",
+        "E07"
+      ],
+      "source_ids": [
+        "scamwatch",
+        "aba",
+        "moneysmart"
+      ],
       "translations": {
         "en": {
           "title": "Disclosed banking or card details",
@@ -617,9 +697,22 @@
       "id": "E05",
       "icon": "💸",
       "priority": 1,
-      "contact_ids": ["bank", "reportcyber", "scamwatch"],
-      "related_scenarios": ["E03", "E04", "E06", "E07"],
-      "source_ids": ["scamwatch", "aba", "moneysmart"],
+      "contact_ids": [
+        "bank",
+        "reportcyber",
+        "scamwatch"
+      ],
+      "related_scenarios": [
+        "E03",
+        "E04",
+        "E06",
+        "E07"
+      ],
+      "source_ids": [
+        "scamwatch",
+        "aba",
+        "moneysmart"
+      ],
       "translations": {
         "en": {
           "title": "Transferred money to a scammer",
@@ -763,9 +856,23 @@
       "id": "E06",
       "icon": "🪪",
       "priority": 2,
-      "contact_ids": ["idcare", "bank", "reportcyber", "services-australia"],
-      "related_scenarios": ["E03", "E04", "E05"],
-      "source_ids": ["scamwatch", "idcare", "acsc", "services-australia"],
+      "contact_ids": [
+        "idcare",
+        "bank",
+        "reportcyber",
+        "services-australia"
+      ],
+      "related_scenarios": [
+        "E03",
+        "E04",
+        "E05"
+      ],
+      "source_ids": [
+        "scamwatch",
+        "idcare",
+        "acsc",
+        "services-australia"
+      ],
       "translations": {
         "en": {
           "title": "Disclosed identity documents",
@@ -775,7 +882,8 @@
             "Seek specialist assistance from IDCARE.",
             "Notify affected financial institutions.",
             "Review credit reports and consider a credit ban.",
-            "Report suspected identity misuse."
+            "Report suspected identity misuse.",
+            "Contact Services Australia if your myGov, Medicare or Centrelink information is affected."
           ],
           "avoid": [
             "Do not provide additional identity documents to the suspected scammer."
@@ -798,7 +906,8 @@
             "向 IDCARE 尋求專業協助。",
             "通知受影響的金融機構。",
             "檢查信用報告，並考慮申請信用報告查閱禁令（credit ban）。",
-            "通報疑似身分遭冒用的情況。"
+            "通報疑似身分遭冒用的情況。",
+            "如 myGov、Medicare 或 Centrelink 資料受到影響，請聯絡 Services Australia。"
           ],
           "avoid": [
             "切勿再向疑似詐騙者提供身分證明文件。"
@@ -821,7 +930,8 @@
             "向 IDCARE 寻求专业协助。",
             "通知受影响的金融机构。",
             "检查信用报告，并考虑申请信用报告查询禁令（credit ban）。",
-            "报告疑似身份被冒用的情况。"
+            "报告疑似身份被冒用的情况。",
+            "如 myGov、Medicare 或 Centrelink 信息受到影响，请联系 Services Australia。"
           ],
           "avoid": [
             "切勿再向疑似诈骗者提供身份证明文件。"
@@ -844,7 +954,8 @@
             "Dapatkan bantuan pakar daripada IDCARE.",
             "Maklumkan institusi kewangan yang terjejas.",
             "Semak laporan kredit dan pertimbangkan sekatan akses kepada laporan kredit (credit ban).",
-            "Laporkan penyalahgunaan identiti yang disyaki."
+            "Laporkan penyalahgunaan identiti yang disyaki.",
+            "Hubungi Services Australia jika maklumat myGov, Medicare atau Centrelink anda terjejas."
           ],
           "avoid": [
             "Jangan berikan dokumen pengenalan diri tambahan kepada individu yang disyaki sebagai penipu."
@@ -865,9 +976,23 @@
       "id": "E07",
       "icon": "💻",
       "priority": 1,
-      "contact_ids": ["bank", "acsc", "reportcyber", "idcare"],
-      "related_scenarios": ["E03", "E04", "E05", "E06"],
-      "source_ids": ["acsc", "scamwatch", "idcare"],
+      "contact_ids": [
+        "bank",
+        "acsc",
+        "reportcyber",
+        "idcare"
+      ],
+      "related_scenarios": [
+        "E03",
+        "E04",
+        "E05",
+        "E06"
+      ],
+      "source_ids": [
+        "acsc",
+        "scamwatch",
+        "idcare"
+      ],
       "translations": {
         "en": {
           "title": "Installed suspicious software or granted device access",
@@ -875,13 +1000,13 @@
           "actions": [
             "Disconnect the affected device from the internet.",
             "Switch to another trusted device.",
-            "Contact your bank immediately if financial access may be compromised.",
+            "Contact your bank immediately from a trusted device if a scammer gained remote access or financial information may be at risk.",
             "Secure affected accounts using the trusted device.",
             "Obtain qualified technical assistance to inspect and secure the affected device.",
             "Report suspected unauthorised access."
           ],
           "avoid": [
-            "Do not reconnect the affected device prematurely.",
+            "Do not reconnect the affected device until qualified technical advice indicates it is safe to do so.",
             "Do not access banking or other sensitive accounts on the affected device."
           ],
           "evidence": [
@@ -891,7 +1016,8 @@
           ],
           "follow_up": [
             "Follow qualified technical advice before reconnecting.",
-            "Monitor affected accounts."
+            "Monitor affected accounts.",
+            "Seeking help does not guarantee removal of all malicious software."
           ]
         },
         "zh-Hant": {
@@ -900,13 +1026,13 @@
           "actions": [
             "將受影響的裝置與網路斷開。",
             "改用另一部可信任的裝置。",
-            "如金融帳戶的存取安全可能受到影響，請立即聯絡銀行。",
+            "如詐騙者已取得遠端存取權限，或金融資料可能有風險，請立即使用可信任的裝置聯絡銀行。",
             "使用可信任的裝置保護受影響的帳戶。",
             "尋求合資格的技術人員協助檢查及保護受影響的裝置。",
             "通報疑似未經授權的存取行為。"
           ],
           "avoid": [
-            "切勿過早重新連接受影響裝置的網路。",
+            "在合資格技術人員確認可安全重新連線前，切勿將受影響裝置重新連接網路。",
             "切勿使用受影響的裝置登入銀行或其他敏感帳戶。"
           ],
           "evidence": [
@@ -916,7 +1042,8 @@
           ],
           "follow_up": [
             "重新連接網路前，請遵循合資格技術人員的建議。",
-            "監察受影響的帳戶。"
+            "監察受影響的帳戶。",
+            "尋求協助並不保證能移除所有惡意軟體。"
           ]
         },
         "zh-Hans": {
@@ -925,13 +1052,13 @@
           "actions": [
             "将受影响的设备与网络断开。",
             "改用另一台可信设备。",
-            "如金融账户的访问安全可能受到影响，请立即联系银行。",
+            "如诈骗者已取得远程访问权限，或金融信息可能有风险，请立即使用可信设备联系银行。",
             "使用可信设备保护受影响的账户。",
             "寻求合格技术人员协助检查及保护受影响的设备。",
             "报告疑似未经授权的访问行为。"
           ],
           "avoid": [
-            "切勿过早重新连接受影响设备的网络。",
+            "在合格技术人员确认可安全重新连接前，切勿将受影响设备重新连接网络。",
             "切勿使用受影响的设备登录银行或其他敏感账户。"
           ],
           "evidence": [
@@ -941,7 +1068,8 @@
           ],
           "follow_up": [
             "重新连接网络前，请遵循合格技术人员的建议。",
-            "监控受影响的账户。"
+            "监控受影响的账户。",
+            "寻求协助并不保证能移除所有恶意软件。"
           ]
         },
         "ms": {
@@ -950,13 +1078,13 @@
           "actions": [
             "Putuskan sambungan internet pada peranti yang terjejas.",
             "Beralih kepada peranti lain yang dipercayai.",
-            "Hubungi bank anda dengan segera jika akses kewangan mungkin terjejas.",
+            "Hubungi bank dengan segera menggunakan peranti yang dipercayai jika penipu mendapat akses jarak jauh atau maklumat kewangan mungkin berisiko.",
             "Lindungi akaun yang terjejas menggunakan peranti yang dipercayai.",
             "Dapatkan bantuan teknikal daripada pihak yang berkelayakan untuk memeriksa dan melindungi peranti yang terjejas.",
             "Laporkan akses tanpa kebenaran yang disyaki."
           ],
           "avoid": [
-            "Jangan sambungkan semula peranti yang terjejas ke internet terlalu awal.",
+            "Jangan sambungkan semula peranti yang terjejas sehingga pihak teknikal yang berkelayakan menasihatkan bahawa ia selamat.",
             "Jangan akses akaun perbankan atau akaun sensitif lain menggunakan peranti yang terjejas."
           ],
           "evidence": [
@@ -966,7 +1094,8 @@
           ],
           "follow_up": [
             "Ikuti nasihat teknikal daripada pihak yang berkelayakan sebelum menyambungkan semula peranti.",
-            "Pantau akaun yang terjejas."
+            "Pantau akaun yang terjejas.",
+            "Mendapatkan bantuan tidak menjamin semua perisian hasad dapat dibuang."
           ]
         }
       }
