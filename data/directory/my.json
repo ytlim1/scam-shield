@@ -19,15 +19,15 @@
           "type": "fraud",
           "number": "03-5891 4744",
           "dial": "0358914744",
-          "verification_status": "association_supported"
+          "verification_status": "verified"
         }
       ],
       "source": "https://www.abm.org.my/safe-online-banking/directory/",
-      "verified_at": null,
-      "review_due_at": null,
-      "verification_status": "partial",
-      "website_verification_status": "unverified",
-      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+      "verified_at": "2026-12-15",
+      "review_due_at": "2027-03-15",
+      "verification_status": "verified",
+      "website_verification_status": "verified",
+      "notes": "Published source checked; telephone connectivity not tested."
     },
     {
       "id": "my-cimb",
@@ -44,15 +44,15 @@
           "type": "fraud",
           "number": "03-6204 7788",
           "dial": "0362047788",
-          "verification_status": "association_supported"
+          "verification_status": "verified"
         }
       ],
       "source": "https://www.abm.org.my/safe-online-banking/directory/",
-      "verified_at": null,
-      "review_due_at": null,
-      "verification_status": "partial",
-      "website_verification_status": "unverified",
-      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+      "verified_at": "2026-12-15",
+      "review_due_at": "2027-03-15",
+      "verification_status": "verified",
+      "website_verification_status": "verified",
+      "notes": "Published source checked; telephone connectivity not tested."
     },
     {
       "id": "my-public-bank",
@@ -61,21 +61,21 @@
       "aliases": [
         "PBe"
       ],
-      "website": "https://pbebank.com/",
+      "website": "https://www.pbebank.com/",
       "contacts": [
         {
           "type": "fraud",
           "number": "03-2177 3555",
           "dial": "0321773555",
-          "verification_status": "association_supported"
+          "verification_status": "verified"
         }
       ],
       "source": "https://www.abm.org.my/safe-online-banking/directory/",
-      "verified_at": null,
-      "review_due_at": null,
-      "verification_status": "partial",
-      "website_verification_status": "unverified",
-      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+      "verified_at": "2026-12-15",
+      "review_due_at": "2027-03-15",
+      "verification_status": "verified",
+      "website_verification_status": "verified",
+      "notes": "Published source checked; telephone connectivity not tested."
     },
     {
       "id": "my-rhb",
@@ -84,21 +84,21 @@
       "aliases": [
         "RHB"
       ],
-      "website": "https://rhbgroup.com/",
+      "website": "https://www.rhbgroup.com/",
       "contacts": [
         {
           "type": "fraud",
           "number": "03-9206 8118",
           "dial": "0392068118",
-          "verification_status": "association_supported"
+          "verification_status": "verified"
         }
       ],
       "source": "https://www.abm.org.my/safe-online-banking/directory/",
-      "verified_at": null,
-      "review_due_at": null,
-      "verification_status": "partial",
-      "website_verification_status": "unverified",
-      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+      "verified_at": "2026-12-15",
+      "review_due_at": "2027-03-15",
+      "verification_status": "verified",
+      "website_verification_status": "verified",
+      "notes": "Published source checked; telephone connectivity not tested."
     },
     {
       "id": "my-hong-leong",
@@ -107,42 +107,42 @@
       "aliases": [
         "HLB"
       ],
-      "website": "https://hlb.com.my/",
+      "website": "https://www.hlb.com.my/",
       "contacts": [
         {
           "type": "fraud",
           "number": "03-7626 8899",
           "dial": "0376268899",
-          "verification_status": "association_supported"
+          "verification_status": "verified"
         }
       ],
       "source": "https://www.abm.org.my/safe-online-banking/directory/",
-      "verified_at": null,
-      "review_due_at": null,
-      "verification_status": "partial",
-      "website_verification_status": "unverified",
-      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+      "verified_at": "2026-12-15",
+      "review_due_at": "2027-03-15",
+      "verification_status": "verified",
+      "website_verification_status": "verified",
+      "notes": "Published source checked; telephone connectivity not tested."
     },
     {
       "id": "my-ambank",
       "category": "banking",
       "name": "AmBank",
       "aliases": [],
-      "website": "https://ambankgroup.com/",
+      "website": "https://www.ambank.com.my/",
       "contacts": [
         {
           "type": "fraud",
           "number": "03-2178 8888",
           "dial": "0321788888",
-          "verification_status": "association_supported"
+          "verification_status": "verified"
         }
       ],
       "source": "https://www.abm.org.my/safe-online-banking/directory/",
-      "verified_at": null,
-      "review_due_at": null,
-      "verification_status": "partial",
-      "website_verification_status": "unverified",
-      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+      "verified_at": "2026-12-15",
+      "review_due_at": "2027-03-15",
+      "verification_status": "verified",
+      "website_verification_status": "verified",
+      "notes": "Published source checked; telephone connectivity not tested."
     },
     {
       "id": "my-bank-islam",
@@ -158,7 +158,7 @@
       "review_due_at": null,
       "verification_status": "unverified",
       "website_verification_status": "unverified",
-      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+      "notes": "Pending source confirmation; direct actions must remain disabled."
     },
     {
       "id": "my-bsn",
@@ -167,35 +167,42 @@
       "aliases": [
         "BSN"
       ],
-      "website": "https://bsn.com.my/",
-      "contacts": [],
-      "source": null,
-      "verified_at": null,
-      "review_due_at": null,
-      "verification_status": "unverified",
-      "website_verification_status": "unverified",
-      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+      "website": "https://www.bsn.com.my/page/new-bsn-official-telephone-numbers",
+      "contacts": [
+        {
+          "type": "fraud",
+          "number": "03-2613 1900",
+          "dial": "0326131900",
+          "verification_status": "verified"
+        }
+      ],
+      "source": "https://www.bsn.com.my/page/new-bsn-official-telephone-numbers",
+      "verified_at": "2026-12-15",
+      "review_due_at": "2027-03-15",
+      "verification_status": "verified",
+      "website_verification_status": "verified",
+      "notes": "Published source checked; telephone connectivity not tested."
     },
     {
       "id": "my-alliance",
       "category": "banking",
       "name": "Alliance Bank",
       "aliases": [],
-      "website": "https://alliancebank.com.my/",
+      "website": "https://www.alliancebank.com.my/",
       "contacts": [
         {
           "type": "fraud",
           "number": "03-5516 9800",
           "dial": "0355169800",
-          "verification_status": "association_supported"
+          "verification_status": "verified"
         }
       ],
       "source": "https://www.abm.org.my/safe-online-banking/directory/",
-      "verified_at": null,
-      "review_due_at": null,
-      "verification_status": "partial",
-      "website_verification_status": "unverified",
-      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+      "verified_at": "2026-12-15",
+      "review_due_at": "2027-03-15",
+      "verification_status": "verified",
+      "website_verification_status": "verified",
+      "notes": "Published source checked; telephone connectivity not tested."
     },
     {
       "id": "my-affin",
@@ -204,21 +211,21 @@
       "aliases": [
         "AFFIN"
       ],
-      "website": "https://affinalways.com/",
+      "website": "https://www.affinalways.com/",
       "contacts": [
         {
           "type": "fraud",
           "number": "03-8230 2222",
           "dial": "0382302222",
-          "verification_status": "association_supported"
+          "verification_status": "verified"
         }
       ],
       "source": "https://www.abm.org.my/safe-online-banking/directory/",
-      "verified_at": null,
-      "review_due_at": null,
-      "verification_status": "partial",
-      "website_verification_status": "unverified",
-      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+      "verified_at": "2026-12-15",
+      "review_due_at": "2027-03-15",
+      "verification_status": "verified",
+      "website_verification_status": "verified",
+      "notes": "Published source checked; telephone connectivity not tested."
     },
     {
       "id": "my-uob",
@@ -227,21 +234,21 @@
       "aliases": [
         "United Overseas Bank"
       ],
-      "website": "https://uob.com.my/",
+      "website": "https://www.uob.com.my/",
       "contacts": [
         {
           "type": "fraud",
           "number": "03-2612 8100",
           "dial": "0326128100",
-          "verification_status": "association_supported"
+          "verification_status": "verified"
         }
       ],
       "source": "https://www.abm.org.my/safe-online-banking/directory/",
-      "verified_at": null,
-      "review_due_at": null,
-      "verification_status": "partial",
-      "website_verification_status": "unverified",
-      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+      "verified_at": "2026-12-15",
+      "review_due_at": "2027-03-15",
+      "verification_status": "verified",
+      "website_verification_status": "verified",
+      "notes": "Published source checked; telephone connectivity not tested."
     },
     {
       "id": "my-hsbc",
@@ -250,21 +257,21 @@
       "aliases": [
         "HSBC"
       ],
-      "website": "https://hsbc.com.my/",
+      "website": "https://www.hsbc.com.my/",
       "contacts": [
         {
           "type": "fraud",
           "number": "1300-88-1388",
           "dial": "1300881388",
-          "verification_status": "association_supported"
+          "verification_status": "verified"
         }
       ],
       "source": "https://www.abm.org.my/safe-online-banking/directory/",
-      "verified_at": null,
-      "review_due_at": null,
-      "verification_status": "partial",
-      "website_verification_status": "unverified",
-      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+      "verified_at": "2026-12-15",
+      "review_due_at": "2027-03-15",
+      "verification_status": "verified",
+      "website_verification_status": "verified",
+      "notes": "Published source checked; telephone connectivity not tested."
     },
     {
       "id": "my-ocbc",
@@ -273,21 +280,21 @@
       "aliases": [
         "OCBC"
       ],
-      "website": "https://ocbc.com.my/",
+      "website": "https://www.ocbc.com.my/",
       "contacts": [
         {
           "type": "fraud",
           "number": "03-8317 5000",
           "dial": "0383175000",
-          "verification_status": "association_supported"
+          "verification_status": "verified"
         }
       ],
       "source": "https://www.abm.org.my/safe-online-banking/directory/",
-      "verified_at": null,
-      "review_due_at": null,
-      "verification_status": "partial",
-      "website_verification_status": "unverified",
-      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+      "verified_at": "2026-12-15",
+      "review_due_at": "2027-03-15",
+      "verification_status": "verified",
+      "website_verification_status": "verified",
+      "notes": "Published source checked; telephone connectivity not tested."
     },
     {
       "id": "my-nsrc",
@@ -298,20 +305,13 @@
         "997"
       ],
       "website": "https://malaysia.gov.my/en/topics/hotline-nsrc-997/",
-      "contacts": [
-        {
-          "type": "customer_service",
-          "number": "997",
-          "dial": "997",
-          "verification_status": "official_source_supported"
-        }
-      ],
+      "contacts": [],
       "source": "https://www.bnm.gov.my/financial-consumers/scams-and-fraud/",
       "verified_at": null,
       "review_due_at": null,
-      "verification_status": "partial",
+      "verification_status": "unverified",
       "website_verification_status": "unverified",
-      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+      "notes": "Pending source confirmation; direct actions must remain disabled."
     },
     {
       "id": "my-pdrm",
@@ -328,7 +328,7 @@
       "review_due_at": null,
       "verification_status": "unverified",
       "website_verification_status": "unverified",
-      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+      "notes": "Pending source confirmation; direct actions must remain disabled."
     },
     {
       "id": "my-semak-mule",
@@ -345,7 +345,7 @@
       "review_due_at": null,
       "verification_status": "unverified",
       "website_verification_status": "unverified",
-      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+      "notes": "Pending source confirmation; direct actions must remain disabled."
     },
     {
       "id": "my-bnm",
@@ -360,9 +360,9 @@
       "source": "https://www.bnm.gov.my/financial-consumers/scams-and-fraud/",
       "verified_at": null,
       "review_due_at": null,
-      "verification_status": "partial",
+      "verification_status": "unverified",
       "website_verification_status": "unverified",
-      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+      "notes": "Pending source confirmation; direct actions must remain disabled."
     },
     {
       "id": "my-cyber999",
@@ -378,7 +378,7 @@
       "review_due_at": null,
       "verification_status": "unverified",
       "website_verification_status": "unverified",
-      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+      "notes": "Pending source confirmation; direct actions must remain disabled."
     },
     {
       "id": "my-lhdn",
@@ -396,7 +396,7 @@
       "review_due_at": null,
       "verification_status": "unverified",
       "website_verification_status": "unverified",
-      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+      "notes": "Pending source confirmation; direct actions must remain disabled."
     },
     {
       "id": "my-mcmc",
@@ -413,7 +413,7 @@
       "review_due_at": null,
       "verification_status": "unverified",
       "website_verification_status": "unverified",
-      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+      "notes": "Pending source confirmation; direct actions must remain disabled."
     },
     {
       "id": "my-immigration",
@@ -432,7 +432,7 @@
       "review_due_at": null,
       "verification_status": "unverified",
       "website_verification_status": "unverified",
-      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+      "notes": "Pending source confirmation; direct actions must remain disabled."
     },
     {
       "id": "my-jpj",
@@ -450,7 +450,7 @@
       "review_due_at": null,
       "verification_status": "unverified",
       "website_verification_status": "unverified",
-      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+      "notes": "Pending source confirmation; direct actions must remain disabled."
     },
     {
       "id": "my-jpn",
@@ -469,7 +469,7 @@
       "review_due_at": null,
       "verification_status": "unverified",
       "website_verification_status": "unverified",
-      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+      "notes": "Pending source confirmation; direct actions must remain disabled."
     },
     {
       "id": "my-epf",
@@ -486,7 +486,7 @@
       "review_due_at": null,
       "verification_status": "unverified",
       "website_verification_status": "unverified",
-      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+      "notes": "Pending source confirmation; direct actions must remain disabled."
     },
     {
       "id": "my-socso",
@@ -503,7 +503,7 @@
       "review_due_at": null,
       "verification_status": "unverified",
       "website_verification_status": "unverified",
-      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+      "notes": "Pending source confirmation; direct actions must remain disabled."
     },
     {
       "id": "my-pos-malaysia",
@@ -519,7 +519,7 @@
       "review_due_at": null,
       "verification_status": "unverified",
       "website_verification_status": "unverified",
-      "notes": "Candidate website not independently checked. Direct actions must remain disabled pending full verification."
+      "notes": "Pending source confirmation; direct actions must remain disabled."
     }
   ]
 }
