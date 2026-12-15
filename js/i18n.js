@@ -217,7 +217,8 @@ function setLanguage(language) {
   });
 
   document.documentElement.lang = selected;
-  document.getElementById("languageSelect").value = selected;
+  const selector = document.getElementById("languageSelect");
+  if (selector) selector.value = selected;
 
   try {
     localStorage.setItem(
@@ -243,3 +244,103 @@ function translate(key) {
     || translations.en[key]
     || key;
 }
+
+const ssStrings = {
+  "en": {
+    "navHome": "Home",
+    "navInvestigate": "Investigate",
+    "navEmergency": "Help",
+    "navContacts": "Contacts",
+    "investigateTitle": "Is This a Scam?",
+    "investigateDescription": "Check a suspicious message or website link",
+    "emergencyTitle": "I've Been Scammed",
+    "emergencyText": "Get immediate help",
+    "directoryTitle": "Official Contacts",
+    "directoryDescription": "Find official banking contacts",
+    "footerText": "Free · Privacy-first",
+    "offlineText": "Essential features work offline",
+    "devNoticeTitle": "Development preview",
+    "devNoticeText": "No check proves safety. Emergency guidance and contacts are still under review. Verify independently.",
+    "navLabel": "Main navigation",
+    "countryLabel": "Country",
+    "languageLabel": "Language"
+  },
+  "zh-Hant": {
+    "navHome": "首頁",
+    "navInvestigate": "查證",
+    "navEmergency": "求助",
+    "navContacts": "聯絡",
+    "investigateTitle": "這是詐騙嗎？",
+    "investigateDescription": "查證可疑訊息或網站連結",
+    "emergencyTitle": "我受騙了",
+    "emergencyText": "立即尋求協助",
+    "directoryTitle": "官方聯絡資訊",
+    "directoryDescription": "查找銀行官方聯絡方式",
+    "footerText": "免費 · 重視私隱",
+    "offlineText": "基本功能可離線使用",
+    "devNoticeTitle": "開發預覽版",
+    "devNoticeText": "任何檢查均不能證明安全。緊急指引及聯絡資料仍在審查中，請自行核實。",
+    "navLabel": "主要導覽",
+    "countryLabel": "國家",
+    "languageLabel": "語言"
+  },
+  "zh-Hans": {
+    "navHome": "首页",
+    "navInvestigate": "核实",
+    "navEmergency": "求助",
+    "navContacts": "联系",
+    "investigateTitle": "这是诈骗吗？",
+    "investigateDescription": "核实可疑信息或网站链接",
+    "emergencyTitle": "我被骗了",
+    "emergencyText": "立即寻求帮助",
+    "directoryTitle": "官方联系信息",
+    "directoryDescription": "查找银行官方联系方式",
+    "footerText": "免费 · 重视隐私",
+    "offlineText": "基本功能可离线使用",
+    "devNoticeTitle": "开发预览版",
+    "devNoticeText": "任何检查均不能证明安全。紧急指引及联系资料仍在审查中，请自行核实。",
+    "navLabel": "主要导航",
+    "countryLabel": "国家",
+    "languageLabel": "语言"
+  },
+  "ms": {
+    "navHome": "Utama",
+    "navInvestigate": "Semak",
+    "navEmergency": "Bantuan",
+    "navContacts": "Hubungan",
+    "investigateTitle": "Adakah Ini Penipuan?",
+    "investigateDescription": "Semak mesej atau pautan mencurigakan",
+    "emergencyTitle": "Saya Telah Ditipu",
+    "emergencyText": "Dapatkan bantuan segera",
+    "directoryTitle": "Hubungan Rasmi",
+    "directoryDescription": "Cari maklumat hubungan rasmi bank",
+    "footerText": "Percuma · Utamakan privasi",
+    "offlineText": "Fungsi asas tersedia di luar talian",
+    "devNoticeTitle": "Pratonton pembangunan",
+    "devNoticeText": "Tiada semakan membuktikan keselamatan. Panduan kecemasan dan maklumat hubungan masih disemak. Sahkan sendiri.",
+    "navLabel": "Navigasi utama",
+    "countryLabel": "Negara",
+    "languageLabel": "Bahasa"
+  }
+};
+for (const lang of Object.keys(ssStrings)) Object.assign(translations[lang], ssStrings[lang]);
+
+ document.addEventListener("DOMContentLoaded", () => {
+ const nav = document.querySelector(".ss-nav");
+ if (!nav) return;
+ function render() {
+ let lang = document.documentElement.lang;
+ if (location.pathname.endsWith("/directory.html")) {
+ try { lang = localStorage.getItem("scamShieldLanguage") || "en"; } catch {}
+ }
+ const words = ssStrings[lang] || ssStrings.en;
+ nav.querySelectorAll("[data-ss-text]").forEach(el => { el.textContent = words[el.dataset.ssText]; });
+ nav.setAttribute("aria-label", words.navLabel);
+ nav.lang = ssStrings[lang] ? lang : "en";
+ for (const [id,key] of [["countrySelect","countryLabel"],["languageSelect","languageLabel"]]) {
+ const el = document.getElementById(id); if (el) el.setAttribute("aria-label", words[key]);
+ }
+ }
+ render(); new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+ window.addEventListener("pageshow", render);
+ });
