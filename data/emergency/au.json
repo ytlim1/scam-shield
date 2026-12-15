@@ -19,11 +19,11 @@
     },
     "acsc": {
       "name": "Australian Cyber Security Centre",
-      "url": "https://www.cyber.gov.au/"
+      "url": "https://www.cyber.gov.au/contact-us"
     },
     "idcare": {
       "name": "IDCARE",
-      "url": "https://www.idcare.org/"
+      "url": "https://www.idcare.org/contact"
     },
     "moneysmart": {
       "name": "ASIC Moneysmart",
@@ -43,7 +43,7 @@
       "name": "Emergency Services",
       "number": "000",
       "dial": "000",
-      "verification_status": "pending",
+      "verification_status": "verified",
       "source_ids": [
         "scamwatch",
         "acsc"
@@ -93,8 +93,8 @@
       "name": "Australian Cyber Security Hotline",
       "number": "1300 292 371",
       "dial": "1300292371",
-      "website": "https://www.cyber.gov.au/",
-      "verification_status": "pending",
+      "website": "https://www.cyber.gov.au/contact-us",
+      "verification_status": "verified",
       "source_ids": [
         "acsc"
       ],
@@ -117,8 +117,8 @@
       "name": "IDCARE",
       "number": "1800 595 160",
       "dial": "1800595160",
-      "website": "https://www.idcare.org/",
-      "verification_status": "pending",
+      "website": "https://www.idcare.org/contact",
+      "verification_status": "verified",
       "source_ids": [
         "idcare"
       ],
