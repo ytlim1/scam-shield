@@ -2,7 +2,7 @@
   "schema_version": 1,
   "country": "MY",
   "content_status": "draft",
-  "updated_at": "2026-12-10",
+  "updated_at": "2026-12-15",
   "verified_at": null,
   "review_due_at": null,
   "default_language": "en",
@@ -15,7 +15,7 @@
   "sources": {
     "government": {
       "name": "Government of Malaysia",
-      "url": "https://www.malaysia.gov.my/"
+      "url": "https://www.malaysia.gov.my/en/topics/hotline-nsrc-997"
     },
     "bnm": {
       "name": "Bank Negara Malaysia",
@@ -103,19 +103,19 @@
       "translations": {
         "en": {
           "purpose": "Urgent response to online financial fraud.",
-          "instruction": "If NSRC cannot be reached, do not delay contacting your bank."
+          "instruction": "Call 997 at any time for urgent financial scam response, not routine banking complaints. Contact your bank immediately; do not wait for NSRC."
         },
         "zh-Hant": {
           "purpose": "提供網路金融詐騙的緊急應對協助。",
-          "instruction": "如無法聯絡 NSRC，切勿延誤聯絡您的銀行。"
+          "instruction": "如遇金融詐騙，可隨時致電 997 緊急求助；一般銀行投訴不適用。請立即聯絡銀行，不要等待 NSRC。"
         },
         "zh-Hans": {
           "purpose": "提供网络金融诈骗的紧急应对协助。",
-          "instruction": "如无法联系 NSRC，切勿延误联系您的银行。"
+          "instruction": "如遇金融诈骗，可随时拨打 997 紧急求助；一般银行投诉不适用。请立即联系银行，不要等待 NSRC。"
         },
         "ms": {
           "purpose": "Tindak balas segera terhadap penipuan kewangan dalam talian.",
-          "instruction": "Jika NSRC tidak dapat dihubungi, jangan berlengah untuk menghubungi bank anda."
+          "instruction": "Hubungi 997 pada bila-bila masa untuk bantuan segera penipuan kewangan, bukan aduan bank biasa. Hubungi bank dengan segera; jangan tunggu NSRC."
         }
       }
     },
@@ -123,23 +123,27 @@
       "name": "Cyber999",
       "number": "1 300 88 2999",
       "dial": "1300882999",
-      "website": "https://www.cybersecurity.my/",
+      "website": "https://www.cybersecurity.my/portal-main/services/cyber999-overview",
       "verification_status": "pending",
       "source_ids": [
         "cybersecurity"
       ],
       "translations": {
         "en": {
-          "purpose": "Cybersecurity incident assistance."
+          "purpose": "Cybersecurity incident assistance.",
+          "instruction": "General hotline: Monday–Friday, 8:30 am–5:30 pm Malaysia time. For urgent phishing or data breach incidents, call +60 19 266 5850 (24 hours)."
         },
         "zh-Hant": {
-          "purpose": "提供網路安全事件的協助。"
+          "purpose": "提供網路安全事件的協助。",
+          "instruction": "一般熱線：馬來西亞時間週一至週五上午 8:30 至下午 5:30。緊急網路釣魚或資料外洩事件可致電 +60 19 266 5850（24 小時）。"
         },
         "zh-Hans": {
-          "purpose": "提供网络安全事件的协助。"
+          "purpose": "提供网络安全事件的协助。",
+          "instruction": "一般热线：马来西亚时间周一至周五上午 8:30 至下午 5:30。紧急网络钓鱼或数据泄露事件可拨打 +60 19 266 5850（24 小时）。"
         },
         "ms": {
-          "purpose": "Bantuan berkaitan insiden keselamatan siber."
+          "purpose": "Bantuan berkaitan insiden keselamatan siber.",
+          "instruction": "Talian umum: Isnin–Jumaat, 8.30 pagi–5.30 petang waktu Malaysia. Untuk insiden pancingan data atau kebocoran data yang mendesak, hubungi +60 19 266 5850 (24 jam)."
         }
       }
     },
@@ -336,7 +340,7 @@
           "actions": [
             "Close the suspicious webpage.",
             "Check whether you entered information, downloaded files or granted permissions.",
-            "If device compromise is suspected, disconnect the device and follow E07.",
+            "If you suspect your device is compromised, disconnect it from the internet and select the scenario about suspicious software or device access.",
             "Otherwise, update the device and perform appropriate security checks."
           ],
           "avoid": [
@@ -359,7 +363,7 @@
           "actions": [
             "關閉可疑網頁。",
             "檢查是否曾輸入資料、下載檔案或授予權限。",
-            "如懷疑裝置已遭入侵，請中斷裝置的網路連線，並參考 E07。",
+            "如懷疑裝置遭入侵，請中斷網路連線，並選擇有關可疑軟體或裝置存取權限的緊急指引。",
             "否則，請更新裝置並進行適當的安全檢查。"
           ],
           "avoid": [
@@ -382,7 +386,7 @@
           "actions": [
             "关闭可疑网页。",
             "检查是否曾输入信息、下载文件或授予权限。",
-            "如怀疑设备已被入侵，请断开设备的网络连接，并参考 E07。",
+            "如怀疑设备被入侵，请断开网络连接，并选择有关可疑软件或设备访问权限的紧急指引。",
             "否则，请更新设备并进行适当的安全检查。"
           ],
           "avoid": [
@@ -405,7 +409,7 @@
           "actions": [
             "Tutup halaman web mencurigakan.",
             "Semak sama ada anda telah memasukkan maklumat, memuat turun fail atau memberikan kebenaran akses.",
-            "Jika peranti disyaki terjejas, putuskan sambungan internet peranti dan ikuti E07.",
+            "Jika peranti disyaki terjejas, putuskan sambungan internet dan pilih situasi berkaitan perisian mencurigakan atau akses peranti.",
             "Jika tidak, kemas kini peranti dan lakukan pemeriksaan keselamatan yang sesuai."
           ],
           "avoid": [
@@ -451,7 +455,9 @@
             "Secure the affected account using a trusted device.",
             "Change compromised passwords and any reused passwords.",
             "Revoke unfamiliar sessions and review recovery settings.",
-            "Secure authentication methods and enable multi-factor authentication where available."
+            "Secure authentication methods and enable multi-factor authentication where available.",
+            "Secure your email account if compromised and check mail forwarding rules.",
+            "If you cannot sign in, use the provider’s official account recovery process."
           ],
           "avoid": [
             "Do not disclose additional OTP or TAC codes.",
@@ -476,7 +482,9 @@
             "使用可信任的裝置保護受影響的帳戶。",
             "更改已外洩的密碼及其他重複使用的密碼。",
             "終止不熟悉的登入工作階段，並檢查帳戶復原設定。",
-            "保護身分驗證方式，並在有提供的情況下啟用多因素驗證。"
+            "保護身分驗證方式，並在有提供的情況下啟用多因素驗證。",
+            "如電郵帳戶遭入侵，請保護該帳戶並檢查郵件轉寄規則。",
+            "如無法登入，請使用服務提供者的官方帳戶復原程序。"
           ],
           "avoid": [
             "切勿再透露 OTP 或 TAC 驗證碼。",
@@ -501,7 +509,9 @@
             "使用可信设备保护受影响的账户。",
             "更改已泄露的密码及其他重复使用的密码。",
             "终止不熟悉的登录会话，并检查账户恢复设置。",
-            "保护身份验证方式，并在有提供的情况下启用多因素认证。"
+            "保护身份验证方式，并在有提供的情况下启用多因素认证。",
+            "如电子邮件账户被入侵，请保护该账户并检查邮件转发规则。",
+            "如无法登录，请使用服务提供商的官方账户恢复流程。"
           ],
           "avoid": [
             "切勿再透露 OTP 或 TAC 验证码。",
@@ -526,7 +536,9 @@
             "Lindungi akaun yang terjejas menggunakan peranti yang dipercayai.",
             "Tukar kata laluan yang terjejas dan kata laluan lain yang digunakan semula.",
             "Tamatkan sesi log masuk yang tidak dikenali dan semak tetapan pemulihan akaun.",
-            "Lindungi kaedah pengesahan dan aktifkan pengesahan berbilang faktor jika tersedia."
+            "Lindungi kaedah pengesahan dan aktifkan pengesahan berbilang faktor jika tersedia.",
+            "Lindungi akaun e-mel jika terjejas dan semak peraturan pemajuan e-mel.",
+            "Jika tidak dapat log masuk, gunakan proses pemulihan akaun rasmi penyedia perkhidmatan."
           ],
           "avoid": [
             "Jangan dedahkan kod OTP atau TAC tambahan.",
@@ -691,8 +703,8 @@
           "actions": [
             "Stop making further payments.",
             "Contact your bank or payment provider immediately.",
-            "Contact NSRC on 997 for urgent online financial fraud assistance.",
-            "Lodge a police report promptly, aiming to do so within 24 hours.",
+            "Call NSRC on 997 promptly (available 24 hours daily).",
+            "Lodge a police report promptly at the nearest police station. Aim to report within 24 hours of discovering the scam, but report even if more time has passed.",
             "Preserve evidence without delaying urgent action."
           ],
           "avoid": [
@@ -727,8 +739,8 @@
           "actions": [
             "停止任何進一步的付款。",
             "立即聯絡銀行或付款服務提供者。",
-            "致電 997 聯絡 NSRC，尋求網路金融詐騙的緊急協助。",
-            "儘速報警，力求在 24 小時內完成報案。",
+            "請儘速致電 NSRC 997（每日 24 小時服務）。",
+            "請儘速前往最近的警察局報案，力求在發現詐騙後 24 小時內通報；即使超過時限，仍應報案。",
             "保存證據，但切勿因此延誤緊急行動。"
           ],
           "avoid": [
@@ -763,8 +775,8 @@
           "actions": [
             "停止任何进一步的付款。",
             "立即联系银行或支付服务提供商。",
-            "拨打 997 联系 NSRC，寻求网络金融诈骗的紧急协助。",
-            "尽快报警，力争在 24 小时内完成报案。",
+            "请尽快拨打 NSRC 997（每日 24 小时服务）。",
+            "请尽快前往最近的警察局报案，力争在发现诈骗后 24 小时内报告；即使超过时限，仍应报案。",
             "保存证据，但切勿因此延误紧急行动。"
           ],
           "avoid": [
@@ -799,8 +811,8 @@
           "actions": [
             "Hentikan sebarang pembayaran lanjut.",
             "Hubungi bank atau penyedia perkhidmatan pembayaran dengan segera.",
-            "Hubungi NSRC di talian 997 untuk mendapatkan bantuan segera berkaitan penipuan kewangan dalam talian.",
-            "Buat laporan polis dengan segera, sebaik-baiknya dalam tempoh 24 jam.",
+            "Hubungi NSRC di talian 997 dengan segera (24 jam setiap hari).",
+            "Buat laporan polis dengan segera di balai polis terdekat. Usahakan untuk melapor dalam 24 jam selepas menyedari penipuan, tetapi tetap laporkan walaupun tempoh itu telah berlalu.",
             "Simpan bukti tanpa melengahkan tindakan segera."
           ],
           "avoid": [
@@ -854,7 +866,7 @@
           "summary": "Reduce the risk of identity theft.",
           "actions": [
             "Identify which documents or personal details were exposed.",
-            "Contact the relevant document issuer for protective advice.",
+            "Contact the document issuer for protective advice, for example the National Registration Department (JPN) for MyKad or the Immigration Department for passports.",
             "Notify affected financial institutions.",
             "Report suspected identity theft or misuse to the police."
           ],
@@ -876,7 +888,7 @@
           "summary": "降低身分遭盜用的風險。",
           "actions": [
             "確認哪些文件或個人資料已外洩。",
-            "聯絡相關文件的簽發機構，尋求保護措施的建議。",
+            "聯絡文件簽發機構尋求保護建議，例如 MyKad 可聯絡國民登記局（JPN），護照可聯絡移民局。",
             "通知受影響的金融機構。",
             "向警方通報疑似身分遭盜用或冒用的情況。"
           ],
@@ -898,7 +910,7 @@
           "summary": "降低身份被盗用的风险。",
           "actions": [
             "确认哪些文件或个人信息已泄露。",
-            "联系相关文件的签发机构，寻求保护措施的建议。",
+            "联系文件签发机构寻求保护建议，例如 MyKad 可联系国民登记局（JPN），护照可联系移民局。",
             "通知受影响的金融机构。",
             "向警方报告疑似身份被盗用或冒用的情况。"
           ],
@@ -920,7 +932,7 @@
           "summary": "Kurangkan risiko kecurian identiti.",
           "actions": [
             "Kenal pasti dokumen atau maklumat peribadi yang telah terdedah.",
-            "Hubungi pihak yang mengeluarkan dokumen berkenaan untuk mendapatkan nasihat perlindungan.",
+            "Hubungi pihak yang mengeluarkan dokumen untuk nasihat perlindungan, contohnya Jabatan Pendaftaran Negara (JPN) bagi MyKad atau Jabatan Imigresen bagi pasport.",
             "Maklumkan institusi kewangan yang terjejas.",
             "Laporkan kecurian atau penyalahgunaan identiti yang disyaki kepada polis."
           ],
@@ -967,13 +979,13 @@
           "actions": [
             "Disconnect the affected device from the internet.",
             "Switch to another trusted device.",
-            "Contact your bank immediately if financial access may be compromised.",
+            "Contact your bank immediately if a scammer gained remote access or financial access may be compromised.",
             "Secure affected accounts using the trusted device.",
             "Obtain qualified technical assistance to inspect and secure the affected device.",
             "Report the cybersecurity incident to Cyber999."
           ],
           "avoid": [
-            "Do not reconnect the affected device prematurely.",
+            "Do not reconnect the affected device until it has been appropriately secured.",
             "Do not conduct banking transactions on the affected device.",
             "Do not install additional applications recommended by the suspected scammer."
           ],
@@ -994,13 +1006,13 @@
           "actions": [
             "將受影響的裝置與網路斷開。",
             "改用另一部可信任的裝置。",
-            "如金融帳戶的存取安全可能受到影響，請立即聯絡銀行。",
+            "如詐騙者曾取得遠端存取權限，或金融帳戶可能遭入侵，請立即聯絡銀行。",
             "使用可信任的裝置保護受影響的帳戶。",
             "尋求合資格的技術人員協助檢查及保護受影響的裝置。",
             "向 Cyber999 通報網路安全事件。"
           ],
           "avoid": [
-            "切勿過早讓受影響的裝置重新連接網路。",
+            "在受影響裝置獲得妥善防護前，切勿重新連接網路。",
             "切勿使用受影響的裝置進行銀行交易。",
             "切勿安裝疑似詐騙者推薦的其他應用程式。"
           ],
@@ -1021,13 +1033,13 @@
           "actions": [
             "将受影响的设备与网络断开。",
             "改用另一台可信设备。",
-            "如金融账户的访问安全可能受到影响，请立即联系银行。",
+            "如诈骗者曾获得远程访问权限，或金融账户可能被入侵，请立即联系银行。",
             "使用可信设备保护受影响的账户。",
             "寻求合格技术人员协助检查及保护受影响的设备。",
             "向 Cyber999 报告网络安全事件。"
           ],
           "avoid": [
-            "切勿过早让受影响的设备重新连接网络。",
+            "在受影响设备得到妥善防护前，切勿重新连接网络。",
             "切勿使用受影响的设备进行银行交易。",
             "切勿安装疑似诈骗者推荐的其他应用程序。"
           ],
@@ -1048,13 +1060,13 @@
           "actions": [
             "Putuskan sambungan internet pada peranti yang terjejas.",
             "Beralih kepada peranti lain yang dipercayai.",
-            "Hubungi bank anda dengan segera jika akses kewangan mungkin terjejas.",
+            "Hubungi bank dengan segera jika penipu mendapat akses jarak jauh atau akses kewangan mungkin terjejas.",
             "Lindungi akaun yang terjejas menggunakan peranti yang dipercayai.",
             "Dapatkan bantuan teknikal daripada pihak yang berkelayakan untuk memeriksa dan melindungi peranti yang terjejas.",
             "Laporkan insiden keselamatan siber kepada Cyber999."
           ],
           "avoid": [
-            "Jangan sambungkan semula peranti yang terjejas ke internet terlalu awal.",
+            "Jangan sambungkan semula peranti ke internet sehingga peranti itu telah dilindungi dengan sewajarnya.",
             "Jangan lakukan transaksi perbankan menggunakan peranti yang terjejas.",
             "Jangan pasang aplikasi tambahan yang disyorkan oleh individu yang disyaki sebagai penipu."
           ],
