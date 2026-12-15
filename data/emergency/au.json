@@ -300,7 +300,7 @@
         },
         "ms": {
           "title": "Menerima mesej atau panggilan mencurigakan",
-          "summary": "Hentikan komunikasi dan buat pengesahan secara bebas.",
+          "summary": "Hentikan komunikasi dan semak sendiri melalui saluran rasmi.",
           "actions": [
             "Tamatkan perbualan dan jangan berikan respons lanjut.",
             "Sahkan organisasi melalui saluran hubungan rasmi yang diperoleh sendiri.",
@@ -318,7 +318,7 @@
             "Tarikh dan masa"
           ],
           "follow_up": [
-            "Maklumkan organisasi yang telah disamar.",
+            "Maklumkan organisasi yang namanya telah disalahgunakan.",
             "Ikuti panduan kecemasan lain yang berkaitan jika maklumat atau wang telah diberikan."
           ]
         }
@@ -350,7 +350,7 @@
           "actions": [
             "Close the suspicious webpage.",
             "Check whether you entered information, downloaded files or granted permissions.",
-            "If you suspect device compromise, disconnect it from the internet and select the scenario about suspicious software or device access.",
+            "If you suspect device compromise, disconnect it from the internet and select “Installed suspicious software or let someone access my device”.",
             "Otherwise, update the device and perform appropriate security checks."
           ],
           "avoid": [
@@ -373,7 +373,7 @@
           "actions": [
             "關閉可疑網頁。",
             "檢查是否曾輸入資料、下載檔案或授予權限。",
-            "如懷疑裝置遭入侵，請中斷網路連線，並選擇有關可疑軟體或裝置存取權限的緊急指引。",
+            "如懷疑裝置遭入侵，請中斷網路連線，並選擇「已安裝可疑軟體或讓他人存取我的裝置」。",
             "否則，請更新裝置並進行適當的安全檢查。"
           ],
           "avoid": [
@@ -396,7 +396,7 @@
           "actions": [
             "关闭可疑网页。",
             "检查是否曾输入信息、下载文件或授予权限。",
-            "如怀疑设备被入侵，请断开网络连接，并选择有关可疑软件或设备访问权限的紧急指引。",
+            "如怀疑设备被入侵，请断开网络连接，并选择“已安装可疑软件或让他人访问我的设备”。",
             "否则，请更新设备并进行适当的安全检查。"
           ],
           "avoid": [
@@ -419,7 +419,7 @@
           "actions": [
             "Tutup halaman web mencurigakan.",
             "Semak sama ada anda telah memasukkan maklumat, memuat turun fail atau memberikan kebenaran akses.",
-            "Jika peranti disyaki terjejas, putuskan sambungan internet dan pilih situasi berkaitan perisian mencurigakan atau akses peranti.",
+            "Jika peranti disyaki terjejas, putuskan sambungan internet dan pilih “Memasang perisian mencurigakan atau membenarkan orang lain mengakses peranti saya”.",
             "Jika tidak, kemas kini peranti dan lakukan pemeriksaan keselamatan yang sesuai."
           ],
           "avoid": [
@@ -464,8 +464,8 @@
             "Contact your bank immediately if banking access is affected.",
             "Secure the affected account using a trusted device.",
             "Change compromised passwords and any reused passwords.",
-            "Revoke unfamiliar sessions and review recovery settings.",
-            "Enable multi-factor authentication where available.",
+            "Sign out of devices or login sessions you do not recognise, and review your account recovery settings.",
+            "Enable multi-factor authentication (an extra security step when signing in) if available.",
             "Check forwarding rules if your email account was compromised.",
             "Secure your email account promptly if compromised, as it may be used to reset other passwords.",
             "If you cannot sign in, use the account provider’s official recovery process."
@@ -493,8 +493,8 @@
             "如銀行帳戶的存取安全受到影響，請立即聯絡銀行。",
             "使用可信任的裝置保護受影響的帳戶。",
             "更改已外洩的密碼及其他重複使用的密碼。",
-            "終止不熟悉的登入工作階段，並檢查帳戶復原設定。",
-            "如有提供，請啟用多因素驗證。",
+            "登出您不認識的裝置或登入工作階段，並檢查帳戶復原設定。",
+            "如有提供，請啟用多因素驗證（登入時增加一道安全驗證）。",
             "如電子郵件帳戶已遭入侵，請檢查郵件轉寄規則。",
             "如電郵帳戶遭入侵，請儘快保護該帳戶，以免他人利用它重設其他密碼。",
             "如無法登入，請使用服務提供者的官方帳戶復原程序。"
@@ -522,8 +522,8 @@
             "如银行账户的访问安全受到影响，请立即联系银行。",
             "使用可信设备保护受影响的账户。",
             "更改已泄露的密码及其他重复使用的密码。",
-            "终止不熟悉的登录会话，并检查账户恢复设置。",
-            "如有提供，请启用多因素认证。",
+            "退出您不认识的设备或登录会话，并检查账户恢复设置。",
+            "如有提供，请启用多因素认证（登录时增加一道安全验证）。",
             "如电子邮件账户已被入侵，请检查邮件转发规则。",
             "如电子邮件账户被入侵，请尽快保护该账户，以免他人利用它重置其他密码。",
             "如无法登录，请使用服务提供商的官方账户恢复流程。"
@@ -551,8 +551,8 @@
             "Hubungi bank anda dengan segera jika akses perbankan terjejas.",
             "Lindungi akaun yang terjejas menggunakan peranti yang dipercayai.",
             "Tukar kata laluan yang terjejas dan kata laluan lain yang digunakan semula.",
-            "Tamatkan sesi log masuk yang tidak dikenali dan semak tetapan pemulihan akaun.",
-            "Aktifkan pengesahan berbilang faktor jika tersedia.",
+            "Log keluar daripada peranti atau sesi log masuk yang tidak anda kenali dan semak tetapan pemulihan akaun.",
+            "Aktifkan pengesahan berbilang faktor (langkah keselamatan tambahan semasa log masuk) jika tersedia.",
             "Semak peraturan pemajuan e-mel jika akaun e-mel anda telah terjejas.",
             "Lindungi akaun e-mel yang terjejas dengan segera kerana ia boleh digunakan untuk menetapkan semula kata laluan lain.",
             "Jika anda tidak dapat log masuk, gunakan proses pemulihan akaun rasmi penyedia perkhidmatan."
@@ -715,7 +715,7 @@
       ],
       "translations": {
         "en": {
-          "title": "Transferred money to a scammer",
+          "title": "Paid money to a scammer",
           "summary": "Stop payments and contact your payment provider immediately.",
           "actions": [
             "Stop making further payments.",
@@ -749,7 +749,7 @@
           }
         },
         "zh-Hant": {
-          "title": "已向詐騙者支付款項",
+          "title": "已向詐騙者付款",
           "summary": "停止付款，並立即聯絡您的付款服務提供者。",
           "actions": [
             "停止任何進一步的付款。",
@@ -783,7 +783,7 @@
           }
         },
         "zh-Hans": {
-          "title": "已向诈骗者支付款项",
+          "title": "已向诈骗者付款",
           "summary": "停止付款，并立即联系您的支付服务提供商。",
           "actions": [
             "停止任何进一步的付款。",
@@ -817,7 +817,7 @@
           }
         },
         "ms": {
-          "title": "Telah memindahkan wang kepada penipu",
+          "title": "Telah membuat bayaran kepada penipu",
           "summary": "Hentikan pembayaran dan hubungi penyedia perkhidmatan pembayaran anda dengan segera.",
           "actions": [
             "Hentikan sebarang pembayaran lanjut.",
@@ -881,7 +881,7 @@
             "Contact the affected document issuer.",
             "Seek specialist assistance from IDCARE.",
             "Notify affected financial institutions.",
-            "Review credit reports and consider a credit ban.",
+            "Check your credit reports and consider requesting a credit ban to help prevent fraudulent credit applications in your name.",
             "Report suspected identity misuse.",
             "Contact Services Australia if your myGov, Medicare or Centrelink information is affected."
           ],
@@ -905,7 +905,7 @@
             "聯絡受影響文件的簽發機構。",
             "向 IDCARE 尋求專業協助。",
             "通知受影響的金融機構。",
-            "檢查信用報告，並考慮申請信用報告查閱禁令（credit ban）。",
+            "檢查您的信用報告，並考慮申請信用報告查閱限制（credit ban），以降低他人冒用您的身分申請信貸的風險。",
             "通報疑似身分遭冒用的情況。",
             "如 myGov、Medicare 或 Centrelink 資料受到影響，請聯絡 Services Australia。"
           ],
@@ -929,7 +929,7 @@
             "联系受影响文件的签发机构。",
             "向 IDCARE 寻求专业协助。",
             "通知受影响的金融机构。",
-            "检查信用报告，并考虑申请信用报告查询禁令（credit ban）。",
+            "检查您的信用报告，并考虑申请信用报告查询限制（credit ban），以降低他人冒用您的身份申请信贷的风险。",
             "报告疑似身份被冒用的情况。",
             "如 myGov、Medicare 或 Centrelink 信息受到影响，请联系 Services Australia。"
           ],
@@ -953,7 +953,7 @@
             "Hubungi pihak yang mengeluarkan dokumen yang terjejas.",
             "Dapatkan bantuan pakar daripada IDCARE.",
             "Maklumkan institusi kewangan yang terjejas.",
-            "Semak laporan kredit dan pertimbangkan sekatan akses kepada laporan kredit (credit ban).",
+            "Semak laporan kredit anda dan pertimbangkan sekatan akses kepada laporan kredit (credit ban) bagi membantu mencegah permohonan kredit palsu atas nama anda.",
             "Laporkan penyalahgunaan identiti yang disyaki.",
             "Hubungi Services Australia jika maklumat myGov, Medicare atau Centrelink anda terjejas."
           ],
@@ -995,10 +995,10 @@
       ],
       "translations": {
         "en": {
-          "title": "Installed suspicious software or granted device access",
+          "title": "Installed suspicious software or let someone access my device",
           "summary": "Disconnect the affected device and use a trusted device.",
           "actions": [
-            "Disconnect the affected device from the internet.",
+            "Disconnect the affected device from the internet: turn off Wi-Fi and mobile data, and unplug the network cable if connected.",
             "Switch to another trusted device.",
             "Contact your bank immediately from a trusted device if a scammer gained remote access or financial information may be at risk.",
             "Secure affected accounts using the trusted device.",
@@ -1021,10 +1021,10 @@
           ]
         },
         "zh-Hant": {
-          "title": "已安裝可疑軟體或授予裝置存取權限",
+          "title": "已安裝可疑軟體或讓他人存取我的裝置",
           "summary": "中斷受影響裝置的網路連線，並使用可信任的裝置。",
           "actions": [
-            "將受影響的裝置與網路斷開。",
+            "將受影響的裝置與網路斷開：關閉 Wi-Fi 和行動數據，如有連接網路線，請拔除。",
             "改用另一部可信任的裝置。",
             "如詐騙者已取得遠端存取權限，或金融資料可能有風險，請立即使用可信任的裝置聯絡銀行。",
             "使用可信任的裝置保護受影響的帳戶。",
@@ -1047,10 +1047,10 @@
           ]
         },
         "zh-Hans": {
-          "title": "已安装可疑软件或授予设备访问权限",
+          "title": "已安装可疑软件或让他人访问我的设备",
           "summary": "断开受影响设备的网络连接，并使用可信设备。",
           "actions": [
-            "将受影响的设备与网络断开。",
+            "将受影响的设备与网络断开：关闭 Wi-Fi 和移动数据，如有连接网线，请拔掉。",
             "改用另一台可信设备。",
             "如诈骗者已取得远程访问权限，或金融信息可能有风险，请立即使用可信设备联系银行。",
             "使用可信设备保护受影响的账户。",
@@ -1073,10 +1073,10 @@
           ]
         },
         "ms": {
-          "title": "Telah memasang perisian mencurigakan atau memberikan akses kepada peranti",
+          "title": "Memasang perisian mencurigakan atau membenarkan orang lain mengakses peranti saya",
           "summary": "Putuskan sambungan internet peranti yang terjejas dan gunakan peranti yang dipercayai.",
           "actions": [
-            "Putuskan sambungan internet pada peranti yang terjejas.",
+            "Putuskan sambungan internet pada peranti yang terjejas: matikan Wi-Fi dan data mudah alih, serta cabut kabel rangkaian jika disambungkan.",
             "Beralih kepada peranti lain yang dipercayai.",
             "Hubungi bank dengan segera menggunakan peranti yang dipercayai jika penipu mendapat akses jarak jauh atau maklumat kewangan mungkin berisiko.",
             "Lindungi akaun yang terjejas menggunakan peranti yang dipercayai.",
