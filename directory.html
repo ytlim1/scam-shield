@@ -445,6 +445,8 @@ function requiresReview(org) {
     .slice(0, 10);
 
   return (
+    org.verification_status !== "verified" ||
+    !validWebsite(org.source) ||
     !validDate(org.verified_at) ||
     !validDate(org.review_due_at) ||
     org.verified_at > today ||
@@ -455,6 +457,8 @@ function requiresReview(org) {
 }
 
 function validWebsite(value) {
+
+  if (typeof value !== "string" || !value.trim()) return null;
 
   try {
 
@@ -477,16 +481,22 @@ function validWebsite(value) {
 
 }
 
-function validDial(contact) {
+function validDial(contact, org) {
 
-  const dial = String(contact.dial || "");
+  if (
+    contact.verification_status !== "verified" ||
+    typeof contact.dial !== "string" ||
+    typeof contact.number !== "string"
+  ) return false;
 
-  const displayed = String(
-    contact.number || ""
-  ).replace(/[\s()-]/g, "");
+  const dial = contact.dial;
+  const displayed = contact.number.replace(/[\s()-]/g, "");
 
-  return /^\d{6,12}$/.test(dial) &&
-    displayed === dial;
+  // 997 is the verified Malaysian NSRC hotline, not a general short-code exception.
+  const validLength = /^\d{6,12}$/.test(dial) ||
+    (selectedCountry === "MY" && org.id === "my-nsrc" && dial === "997");
+
+  return validLength && displayed === dial;
 
 }
 
@@ -577,7 +587,7 @@ function renderDirectory() {
 
     const website = validWebsite(org.website);
 
-    if (website && !overdue) {
+    if (website && !overdue && org.website_verification_status === "verified") {
 
       const link = createElement(
         "a",
@@ -596,7 +606,7 @@ function renderDirectory() {
       card.appendChild(
         createElement(
           "p",
-          website
+          website && org.website_verification_status === "verified" && org.verification_status === "verified"
             ? website.hostname
             : dt("websiteMissing")
         )
@@ -620,7 +630,7 @@ function renderDirectory() {
         "div", undefined, "contact-row"
       );
 
-      if (!overdue && validDial(contact)) {
+      if (!overdue && validDial(contact, org)) {
 
         const phone = createElement(
           "a",
@@ -662,7 +672,9 @@ function renderDirectory() {
         row.appendChild(
           createElement(
             "span",
-            contact.number,
+            validDial(contact, org) && org.verification_status === "verified"
+              ? contact.number
+              : dt("missing"),
             "contact-number"
           )
         );
@@ -700,7 +712,7 @@ function renderDirectory() {
 
     const source = validWebsite(org.source);
 
-    if (source) {
+    if (source && org.verification_status === "verified") {
 
       const sourceLink = createElement(
         "a",
