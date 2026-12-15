@@ -2,7 +2,7 @@
    SCAM SHIELD
    Unified Investigation Interface
    Stylesheet: investigate.css
-   Version: 1.0.0-dev.2
+   Version: 1.0.0-dev.3
    ========================================== */
 
 
@@ -1075,3 +1075,8 @@ select:disabled {
 .external-section .button { margin-bottom:12px; }
 .external-warning { padding:16px; margin-bottom:16px; background:var(--warning-light); color:var(--warning); border-radius:8px; font-weight:600; }
 #externalHost { display:block; overflow-wrap:anywhere; margin-bottom:12px; }
+
+#aiTools textarea { display:block; width:100%; margin: .5rem 0 1rem; font:inherit; }
+#aiTools button { margin:.35rem 0; }
+.ai-consent { display:flex; gap:.65rem; align-items:flex-start; margin:1rem 0; }
+.ai-consent input { width:1.5rem; height:1.5rem; flex-shrink:0; }
