@@ -309,14 +309,21 @@
         "ACSC",
         "ReportCyber"
       ],
-      "website": "https://cyber.gov.au/",
-      "contacts": [],
-      "source": "https://www.ausbanking.org.au/for-customers/scams/",
-      "verified_at": null,
-      "review_due_at": null,
-      "verification_status": "unverified",
-      "website_verification_status": "unverified",
-      "notes": "Pending source confirmation; direct actions must remain disabled."
+      "website": "https://www.cyber.gov.au/contact-us",
+      "contacts": [
+        {
+          "type": "customer_service",
+          "number": "1300 292 371",
+          "dial": "1300292371",
+          "verification_status": "verified"
+        }
+      ],
+      "source": "https://www.cyber.gov.au/contact-us",
+      "verified_at": "2026-12-15",
+      "review_due_at": "2027-03-15",
+      "verification_status": "verified",
+      "website_verification_status": "verified",
+      "notes": "Official published contact checked; telephone connectivity not tested."
     },
     {
       "id": "au-idcare",
@@ -325,14 +332,21 @@
       "aliases": [
         "Identity support"
       ],
-      "website": "https://idcare.org/",
-      "contacts": [],
-      "source": "https://www.ausbanking.org.au/for-customers/scams/",
-      "verified_at": null,
-      "review_due_at": null,
-      "verification_status": "unverified",
-      "website_verification_status": "unverified",
-      "notes": "Pending source confirmation; direct actions must remain disabled."
+      "website": "https://www.idcare.org/contact",
+      "contacts": [
+        {
+          "type": "customer_service",
+          "number": "1800 595 160",
+          "dial": "1800595160",
+          "verification_status": "verified"
+        }
+      ],
+      "source": "https://www.idcare.org/contact",
+      "verified_at": "2026-12-15",
+      "review_due_at": "2027-03-15",
+      "verification_status": "verified",
+      "website_verification_status": "verified",
+      "notes": "Official published contact checked; telephone connectivity not tested."
     },
     {
       "id": "au-ato",
