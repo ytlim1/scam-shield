@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "scam-shield-v0.3.0-dev.19";
+const CACHE_NAME = "scam-shield-v0.3.0-dev.20";
 
 const APP_FILES = [
   "./",
@@ -38,7 +38,9 @@ const APP_FILES = [
 "./js/investigate.js",
 "./js/external-tools.js",
 "./js/ai-investigation-i18n.js",
-"./js/ai-investigation.js"
+"./js/ai-investigation.js",
+"./css/navigation.css",
+"./js/update.js"
 ];
 
 const APP_URLS = APP_FILES.map(
@@ -64,7 +66,7 @@ self.addEventListener("install", event => {
       )
     );
 
-    await self.skipWaiting();
+    // Wait until all clients of the previous worker have closed.
 
   })());
 
@@ -90,7 +92,7 @@ self.addEventListener("activate", event => {
         )
     );
 
-    await self.clients.claim();
+    // Do not take over existing uncontrolled pages.
 
   })());
 
