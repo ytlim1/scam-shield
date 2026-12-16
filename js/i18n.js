@@ -352,3 +352,9 @@ for (const lang of Object.keys(ssStrings)) Object.assign(translations[lang], ssS
  render(); new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
  window.addEventListener("pageshow", render);
  });
+
+// Analytics privacy translations
+Object.assign(translations["en"], {"analyticsLabel": "Allow limited usage statistics", "analyticsDescription": "Optional: GoatCounter receives a Home page visit and routine connection information (including IP address and browser information). No investigation content is sent. Your choice is saved on this device."});
+Object.assign(translations["zh-Hant"], {"analyticsLabel": "允許有限的使用統計", "analyticsDescription": "選用功能：GoatCounter 接收首頁瀏覽紀錄及一般連線資訊（包括 IP 位址和瀏覽器資訊），不會收到查證內容。你的選擇儲存在此裝置。"});
+Object.assign(translations["zh-Hans"], {"analyticsLabel": "允许有限的使用统计", "analyticsDescription": "可选功能：GoatCounter 接收首页浏览记录及一般连接信息（包括 IP 地址和浏览器信息），不会收到查证内容。你的选择保存在此设备。"});
+Object.assign(translations["ms"], {"analyticsLabel": "Benarkan statistik penggunaan terhad", "analyticsDescription": "Pilihan: GoatCounter menerima rekod lawatan halaman utama dan maklumat sambungan biasa (termasuk alamat IP dan maklumat pelayar). Kandungan semakan tidak dihantar. Pilihan anda disimpan pada peranti ini."});

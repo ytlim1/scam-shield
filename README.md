@@ -75,6 +75,8 @@ When an in-app update is offered, finish any investigation or urgent task first.
 
 ## Privacy and limitations
 
+Optional Home page usage statistics are disabled by default. Enable or disable them using the Home page checkbox. GoatCounter receives a fixed page identifier and routine connection information, including IP address and browser information; investigation content, query parameters and referrers are not sent by the analytics module. The preference is stored locally. Analytics respects DNT and GPC, skips offline visits and does not queue or retry them. See [GoatCounter privacy information](https://www.goatcounter.com/help/privacy).
+
 **Local analysis is the default.** Scam Shield does not automatically send your investigation text or submitted URL to an external analysis service, and does not automatically open suspicious links.
 
 - Investigation content is not intentionally saved in browser storage. Country and language preferences, and offline application files and reference data, may be stored locally.
