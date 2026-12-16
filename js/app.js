@@ -4,7 +4,7 @@
 /* ==========================================
    SCAM SHIELD
    Home application controller
-   Application version: v1.0.0-rc.1
+   Application version: v1.0.0
    ========================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -69,7 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   console.log(
-    "Scam Shield v1.0.0-rc.1 — Home navigation initialised."
+    "Scam Shield v1.0.0 — Home navigation initialised."
   );
 
 

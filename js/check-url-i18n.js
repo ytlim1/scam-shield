@@ -83,7 +83,7 @@
             limitationsTitle: "Important limitations",
             limitationsText: "Local analysis cannot establish that a website is safe. It does not inspect website content, follow redirects or check live threat databases.",
 
-            preview: "Release candidate",
+            preview: "Stable release",
             unknownFinding: "An additional warning sign was detected."
         },
 
@@ -166,7 +166,7 @@
             limitationsTitle: "重要限制",
             limitationsText: "本機分析無法證明網站安全。本功能不檢查網站內容、不追蹤重新導向，也不查詢即時威脅資料庫。",
 
-            preview: "發布候選版",
+            preview: "正式版",
             unknownFinding: "偵測到其他警示跡象。"
         },
 
@@ -249,7 +249,7 @@
             limitationsTitle: "重要限制",
             limitationsText: "本地分析无法证明网站安全。本功能不检查网站内容、不跟踪重定向，也不查询实时威胁数据库。",
 
-            preview: "发布候选版",
+            preview: "正式版",
             unknownFinding: "检测到其他警示迹象。"
         },
 
@@ -332,7 +332,7 @@
             limitationsTitle: "Had penting",
             limitationsText: "Analisis setempat tidak dapat membuktikan bahawa laman web selamat. Ia tidak memeriksa kandungan laman web, mengikuti pengalihan atau menyemak pangkalan data ancaman masa nyata.",
 
-            preview: "Calon keluaran",
+            preview: "Keluaran stabil",
             unknownFinding: "Tanda amaran tambahan dikesan."
         }
     };
