@@ -22,7 +22,7 @@
       // No referrer, credentials, campaign data, retries or offline queue.
       void fetch(url.href, {
         method: 'GET', mode: 'no-cors', credentials: 'omit',
-        referrerPolicy: 'no-referrer', cache: 'no-store', redirect: 'error'
+        referrerPolicy: 'no-referrer', cache: 'no-store', redirect: 'follow'
       }).catch(() => {});
     } catch (_) { /* Analytics must never interrupt the application. */ }
   }
