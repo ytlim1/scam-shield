@@ -4,7 +4,7 @@
 /* ==========================================
    SCAM SHIELD
    Emergency Assistance Translation System
-   Application version: v0.3.0-dev
+   Application version: v1.0.0-rc.1
    ========================================== */
 
 const emergencyTranslations = {
@@ -20,11 +20,11 @@ const emergencyTranslations = {
     australia: "Australia 🇦🇺",
     malaysia: "Malaysia 🇲🇾",
 
-    previewTitle: "⚠️ Development Preview",
+    previewTitle: "⚠️ Release candidate",
 
 
     previewText:
-      "This development preview provides guidance. Verify contact information independently and do not rely on Scam Shield as your sole source of emergency assistance.",
+      "Use this guidance to make informed decisions. Independently verify contact details and do not rely on Scam Shield as your sole source of emergency assistance.",
 
     urgentTitle:
       "Money or banking information at risk?",
@@ -62,7 +62,7 @@ const emergencyTranslations = {
     related: "Related emergency scenarios",
 
     sources:
-      "Source organisations — verification pending",
+      "Source organisations",
 
     relatedInstruction:
       "If more than one incident occurred, select another relevant scenario.",
@@ -105,7 +105,7 @@ const emergencyTranslations = {
       "Do not enter or upload sensitive information into Scam Shield.",
 
     reviewTitle:
-      "Development preview — not approved for public reliance",
+      "Verification and review details",
 
     updated: "Dataset updated",
     verified: "Recorded verification date",
@@ -117,7 +117,7 @@ const emergencyTranslations = {
       "Loading {country} emergency instructions...",
 
     loaded:
-      "{country} — 7 emergency scenarios. Development preview.",
+      "{country} — 7 emergency scenarios.",
 
     chooseCountry:
       "Select your country to view emergency scenarios.",
@@ -153,10 +153,10 @@ const emergencyTranslations = {
       "The selected language is not available for this dataset. English instructions are displayed.",
 
     englishNotice:
-      "Development preview: English instructions.",
+      "English instructions.",
 
     footer:
-      "Emergency Assistance Development Preview"
+      "Emergency Assistance"
   },
 
   "zh-Hant": {
@@ -170,11 +170,11 @@ const emergencyTranslations = {
     australia: "澳洲 🇦🇺",
     malaysia: "馬來西亞 🇲🇾",
 
-    previewTitle: "⚠️ 開發預覽版",
+    previewTitle: "⚠️ 發布候選版",
 
 
     previewText:
-      "此開發預覽版提供緊急指引。請自行核實聯絡資訊，切勿將 Scam Shield 作為唯一的緊急求助資訊來源。",
+      "本工具提供緊急指引，協助您作出決定。請自行核實聯絡資訊，切勿將 Scam Shield 作為唯一的緊急求助資訊來源。",
 
     urgentTitle:
       "金錢或銀行資料可能面臨風險？",
@@ -212,7 +212,7 @@ const emergencyTranslations = {
     related: "相關緊急情況",
 
     sources:
-      "參考機構 — 尚待核實",
+      "參考機構",
 
     relatedInstruction:
       "如果發生多種情況，請選擇其他相關的緊急指引。",
@@ -255,7 +255,7 @@ const emergencyTranslations = {
       "請勿在 Scam Shield 輸入或上傳敏感資料。",
 
     reviewTitle:
-      "開發預覽版 — 尚未獲准供公眾依賴使用",
+      "核實及審查詳情",
 
     updated: "資料更新日期",
     verified: "記錄的核實日期",
@@ -267,7 +267,7 @@ const emergencyTranslations = {
       "正在載入{country}的緊急指引……",
 
     loaded:
-      "{country} — 7 種緊急情況。開發預覽版。",
+      "{country} — 7 種緊急情況。",
 
     chooseCountry:
       "請選擇國家以查看緊急指引。",
@@ -303,10 +303,10 @@ const emergencyTranslations = {
       "此資料集尚未提供所選語言，目前顯示英文指引。",
 
     englishNotice:
-      "開發預覽版：英文指引。",
+      "英文指引。",
 
     footer:
-      "緊急求助開發預覽版"
+      "緊急求助"
   },
 
   "zh-Hans": {
@@ -320,11 +320,11 @@ const emergencyTranslations = {
     australia: "澳大利亚 🇦🇺",
     malaysia: "马来西亚 🇲🇾",
 
-    previewTitle: "⚠️ 开发预览版",
+    previewTitle: "⚠️ 发布候选版",
 
 
     previewText:
-      "此开发预览版提供紧急指引。请自行核实联系信息，切勿将 Scam Shield 作为唯一的紧急求助信息来源。",
+      "本工具提供紧急指引，协助您作出决定。请自行核实联系信息，切勿将 Scam Shield 作为唯一的紧急求助信息来源。",
 
     urgentTitle:
       "资金或银行资料可能面临风险？",
@@ -362,7 +362,7 @@ const emergencyTranslations = {
     related: "相关紧急情况",
 
     sources:
-      "参考机构 — 尚待核实",
+      "参考机构",
 
     relatedInstruction:
       "如果发生多种情况，请选择其他相关的紧急指引。",
@@ -405,7 +405,7 @@ const emergencyTranslations = {
       "请勿在 Scam Shield 输入或上传敏感资料。",
 
     reviewTitle:
-      "开发预览版 — 尚未获准供公众依赖使用",
+      "核实及审核详情",
 
     updated: "数据更新日期",
     verified: "记录的核实日期",
@@ -417,7 +417,7 @@ const emergencyTranslations = {
       "正在加载{country}的紧急指引……",
 
     loaded:
-      "{country} — 7 种紧急情况。开发预览版。",
+      "{country} — 7 种紧急情况。",
 
     chooseCountry:
       "请选择国家以查看紧急指引。",
@@ -453,10 +453,10 @@ const emergencyTranslations = {
       "此数据集尚未提供所选语言，目前显示英文指引。",
 
     englishNotice:
-      "开发预览版：英文指引。",
+      "英文指引。",
 
     footer:
-      "紧急求助开发预览版"
+      "紧急求助"
   },
 
   ms: {
@@ -470,11 +470,11 @@ const emergencyTranslations = {
     australia: "Australia 🇦🇺",
     malaysia: "Malaysia 🇲🇾",
 
-    previewTitle: "⚠️ Pratonton Pembangunan",
+    previewTitle: "⚠️ Calon keluaran",
 
 
     previewText:
-      "Pratonton pembangunan ini menyediakan panduan kecemasan. Sahkan maklumat hubungan secara bebas dan jangan bergantung pada Scam Shield sebagai satu-satunya sumber bantuan kecemasan anda.",
+      "Gunakan panduan ini untuk membuat keputusan. Sahkan sendiri maklumat hubungan dan jangan bergantung pada Scam Shield sebagai satu-satunya sumber bantuan kecemasan anda.",
 
     urgentTitle:
       "Wang atau maklumat perbankan berisiko?",
@@ -512,7 +512,7 @@ const emergencyTranslations = {
     related: "Situasi kecemasan berkaitan",
 
     sources:
-      "Organisasi rujukan — pengesahan belum selesai",
+      "Organisasi rujukan",
 
     relatedInstruction:
       "Jika lebih daripada satu insiden berlaku, pilih situasi kecemasan lain yang berkaitan.",
@@ -555,7 +555,7 @@ const emergencyTranslations = {
       "Jangan masukkan atau muat naik maklumat sensitif ke dalam Scam Shield.",
 
     reviewTitle:
-      "Pratonton pembangunan — belum diluluskan untuk dijadikan rujukan awam",
+      "Butiran pengesahan dan semakan",
 
     updated: "Tarikh kemas kini data",
     verified: "Tarikh pengesahan direkodkan",
@@ -567,7 +567,7 @@ const emergencyTranslations = {
       "Memuatkan panduan kecemasan untuk {country}...",
 
     loaded:
-      "{country} — 7 situasi kecemasan. Pratonton pembangunan.",
+      "{country} — 7 situasi kecemasan.",
 
     chooseCountry:
       "Pilih negara anda untuk melihat panduan kecemasan.",
@@ -603,10 +603,10 @@ const emergencyTranslations = {
       "Bahasa yang dipilih belum tersedia untuk set data ini. Panduan dalam bahasa Inggeris dipaparkan.",
 
     englishNotice:
-      "Pratonton pembangunan: panduan bahasa Inggeris.",
+      "Panduan bahasa Inggeris.",
 
     footer:
-      "Pratonton Pembangunan Bantuan Kecemasan"
+      "Bantuan Kecemasan"
   }
 };
 

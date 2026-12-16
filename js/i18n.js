@@ -2,7 +2,7 @@
 /* ==========================================
    SCAM SHIELD
    Home Translation System
-   Application version: v0.3.0-dev
+   Application version: v1.0.0-rc.1
    ========================================== */
 
 const translations = {
@@ -38,9 +38,9 @@ const translations = {
 
     footerText: "Knowledge is your first line of defence.",
 
-    devNoticeTitle: "⚠️ Development Preview — v0.3.0-dev",
+    devNoticeTitle: "⚠️ Release candidate — v1.0.0-rc.1",
 
-    devNoticeText: "Local message and URL analysis, Emergency Assistance and Trusted Directory are available for testing. Local analysis detects common warning signs but cannot confirm that a message or website is safe. Emergency guidance, translations and contact information are still undergoing verification and review. Do not rely on Scam Shield as your sole source of emergency assistance. Other investigation tools, alerts and education features are under development.",
+    devNoticeText: "No check proves safety. Verify official contact details independently. Scam Shield is not a substitute for emergency services, your bank or the relevant authorities.",
     featureUnavailable: "This feature is under development.",
 
     emergencyUnavailable: "If you cannot access Emergency Assistance and have transferred money to a suspected scammer, contact your bank immediately using independently verified official contact details.",
@@ -51,7 +51,7 @@ const translations = {
 
     directoryButton: "Open Directory",
 
-    directoryNotice: "Development preview: Australian and Malaysian banks. Independently verify contact details before use. Offline information may not be up to date."
+    directoryNotice: "Independently verify official contact details before use. Offline information may not be current."
   },
 
 
@@ -86,9 +86,9 @@ const translations = {
 
     footerText: "知識是防範詐騙的第一道防線。",
 
-    devNoticeTitle: "⚠️ 開發預覽版 — v0.3.0-dev",
+    devNoticeTitle: "⚠️ 發布候選版 — v1.0.0-rc.1",
 
-    devNoticeText: "本機訊息及網址分析、緊急求助及官方聯絡資訊已可供測試。本機分析可偵測常見警訊，但無法確認訊息或網站是否安全。緊急指引、翻譯及聯絡資料仍在核實及審查中。請勿將 Scam Shield 作為唯一的緊急求助來源。其他調查工具、警報及教育功能仍在開發中。",
+    devNoticeText: "任何檢查均不能證明安全。請自行核實官方聯絡資訊。Scam Shield 不能取代緊急服務、銀行或相關機構。",
     featureUnavailable: "此功能仍在開發中。",
 
     emergencyUnavailable: "如果您無法使用緊急求助功能，且已向疑似詐騙者轉帳，請立即透過自行核實的官方聯絡方式聯絡您的銀行。",
@@ -99,7 +99,7 @@ const translations = {
 
     directoryButton: "開啟聯絡資訊",
 
-    directoryNotice: "開發預覽版：提供澳洲及馬來西亞銀行資訊。使用前請自行核實聯絡方式。離線資訊可能並非最新版本。"
+    directoryNotice: "使用前請自行核實官方聯絡資訊。離線資訊可能不是最新版本。"
   },
 
 
@@ -134,9 +134,9 @@ const translations = {
 
     footerText: "知识是防范诈骗的第一道防线。",
 
-    devNoticeTitle: "⚠️ 开发预览版 — v0.3.0-dev",
+    devNoticeTitle: "⚠️ 发布候选版 — v1.0.0-rc.1",
 
-    devNoticeText: "本地消息及网址分析、紧急求助及官方联系信息已可供测试。本地分析可以检测常见警示，但无法确认消息或网站是否安全。紧急指引、翻译及联系资料仍在核实和审查中。请勿将 Scam Shield 作为唯一的紧急求助来源。其他调查工具、警报及教育功能仍在开发中。",
+    devNoticeText: "任何检查都不能证明安全。请自行核实官方联系方式。Scam Shield 不能替代紧急服务、银行或相关机构。",
     featureUnavailable: "此功能仍在开发中。",
 
     emergencyUnavailable: "如果您无法使用紧急求助功能，且已向疑似诈骗者转账，请立即通过自行核实的官方联系方式联系您的银行。",
@@ -147,7 +147,7 @@ const translations = {
 
     directoryButton: "打开联系信息",
 
-    directoryNotice: "开发预览版：提供澳大利亚及马来西亚银行信息。使用前请自行核实联系方式。离线信息可能并非最新版本。"
+    directoryNotice: "使用前请自行核实官方联系方式。离线信息可能不是最新版本。"
   },
 
 
@@ -182,9 +182,9 @@ const translations = {
 
     footerText: "Pengetahuan ialah benteng pertama anda daripada penipuan.",
 
-    devNoticeTitle: "⚠️ Pratonton Pembangunan — v0.3.0-dev",
+    devNoticeTitle: "⚠️ Calon keluaran — v1.0.0-rc.1",
 
-    devNoticeText: "Analisis mesej dan URL pada peranti, Bantuan Kecemasan dan Direktori Rasmi tersedia untuk ujian. Analisis pada peranti mengesan tanda amaran yang lazim tetapi tidak dapat mengesahkan bahawa mesej atau laman web itu selamat. Panduan kecemasan, terjemahan dan maklumat hubungan masih dalam proses pengesahan dan semakan. Jangan bergantung pada Scam Shield sebagai satu-satunya sumber bantuan kecemasan. Alat penyiasatan lain, amaran dan ciri pendidikan masih dalam pembangunan.",
+    devNoticeText: "Tiada semakan yang membuktikan keselamatan. Sahkan sendiri maklumat hubungan rasmi. Scam Shield bukan pengganti perkhidmatan kecemasan, bank atau pihak berkuasa berkaitan.",
     featureUnavailable: "Fungsi ini masih dalam pembangunan.",
 
     emergencyUnavailable: "Jika anda tidak dapat mengakses Bantuan Kecemasan dan telah memindahkan wang kepada individu yang disyaki penipu, hubungi bank anda dengan segera melalui saluran rasmi yang telah anda sahkan sendiri.",
@@ -195,7 +195,7 @@ const translations = {
 
     directoryButton: "Buka Direktori",
 
-    directoryNotice: "Pratonton pembangunan: Bank Australia dan Malaysia. Sahkan sendiri maklumat hubungan sebelum digunakan. Maklumat luar talian mungkin tidak terkini."
+    directoryNotice: "Sahkan sendiri maklumat hubungan rasmi sebelum digunakan. Maklumat luar talian mungkin tidak terkini."
   }
 };
 
@@ -261,8 +261,8 @@ const ssStrings = {
     "guideDescription": "Instructions and Quick Start PDFs",
     "footerText": "Free · Privacy-first",
     "offlineText": "Essential features work offline",
-    "devNoticeTitle": "Development preview",
-    "devNoticeText": "No check proves safety. Emergency guidance and contacts are still under review. Verify independently.",
+    "devNoticeTitle": "Release candidate",
+    "devNoticeText": "No check proves safety. Verify official contact details independently. Scam Shield is not a substitute for emergency services, your bank or the relevant authorities.",
     "navLabel": "Main navigation",
     "countryLabel": "Country",
     "languageLabel": "Language"
@@ -282,8 +282,8 @@ const ssStrings = {
     "guideDescription": "使用說明及快速入門 PDF",
     "footerText": "免費 · 重視私隱",
     "offlineText": "基本功能可離線使用",
-    "devNoticeTitle": "開發預覽版",
-    "devNoticeText": "任何檢查均不能證明安全。緊急指引及聯絡資料仍在審查中，請自行核實。",
+    "devNoticeTitle": "發布候選版",
+    "devNoticeText": "任何檢查均不能證明安全。請自行核實官方聯絡資訊。Scam Shield 不能取代緊急服務、銀行或相關機構。",
     "navLabel": "主要導覽",
     "countryLabel": "國家",
     "languageLabel": "語言"
@@ -303,8 +303,8 @@ const ssStrings = {
     "guideDescription": "使用说明及快速入门 PDF",
     "footerText": "免费 · 重视隐私",
     "offlineText": "基本功能可离线使用",
-    "devNoticeTitle": "开发预览版",
-    "devNoticeText": "任何检查均不能证明安全。紧急指引及联系资料仍在审查中，请自行核实。",
+    "devNoticeTitle": "发布候选版",
+    "devNoticeText": "任何检查都不能证明安全。请自行核实官方联系方式。Scam Shield 不能替代紧急服务、银行或相关机构。",
     "navLabel": "主要导航",
     "countryLabel": "国家",
     "languageLabel": "语言"
@@ -324,8 +324,8 @@ const ssStrings = {
     "guideDescription": "Panduan dan PDF ringkas",
     "footerText": "Percuma · Utamakan privasi",
     "offlineText": "Fungsi asas tersedia di luar talian",
-    "devNoticeTitle": "Pratonton pembangunan",
-    "devNoticeText": "Tiada semakan yang dapat menjamin keselamatan. Panduan kecemasan dan maklumat hubungan masih disemak. Sahkan sendiri.",
+    "devNoticeTitle": "Calon keluaran",
+    "devNoticeText": "Tiada semakan yang membuktikan keselamatan. Sahkan sendiri maklumat hubungan rasmi. Scam Shield bukan pengganti perkhidmatan kecemasan, bank atau pihak berkuasa berkaitan.",
     "navLabel": "Navigasi utama",
     "countryLabel": "Negara",
     "languageLabel": "Bahasa"
