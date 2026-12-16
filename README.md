@@ -67,7 +67,7 @@ Installation reference: [Apple Support](https://support.apple.com/en-au/guide/ip
 
 Open Scam Shield online first and allow the application files and contact data to be cached. Reopen it and test the essential features offline before relying on them.
 
-After the offline cache is ready, local message and URL analysis, saved directory information and emergency instructions can work without internet access. External websites, reputation checks, AI services and online reporting still need an internet connection. Calls also require a suitable telephone service.
+After the offline cache is ready, local message and URL analysis, saved directory information, emergency instructions and the user guide can work without internet access. External websites, reputation checks, AI services and online reporting still need an internet connection. Calls also require a suitable telephone service.
 
 Offline contact data may be outdated. Check verification information and independently confirm important contact details when possible. Browser storage can be cleared or evicted, and offline access is not guaranteed on every device.
 
@@ -98,10 +98,15 @@ Report discrepancies through the project's issue tracker without including perso
 ## Project documentation
 
 - This README — project overview and quick-start instructions.
-- Multilingual in-app user guide — in preparation for the first stable release.
-- Quick Start PDFs in all four supported languages — in preparation for the first stable release.
+- [Multilingual user guide](https://ytlim1.github.io/scam-shield/guide.html) — eight topics in all four supported languages, accessible from the Home screen and available after the offline cache is ready.
+- Quick Start PDFs — two A4 pages each, suitable for printing, saving or sharing:
 
-The complete user guide and PDF links will be added when those documents are published.
+  - [English](https://ytlim1.github.io/scam-shield/quick-start-en.pdf)
+  - [繁體中文 (Traditional Chinese)](https://ytlim1.github.io/scam-shield/quick-start-zh-Hant.pdf)
+  - [简体中文 (Simplified Chinese)](https://ytlim1.github.io/scam-shield/quick-start-zh-Hans.pdf)
+  - [Bahasa Melayu](https://ytlim1.github.io/scam-shield/quick-start-ms.pdf)
+
+PDF downloads require internet access. Save them to your device for offline reading.
 
 ## Development and maintenance
 
@@ -117,6 +122,7 @@ Scam Shield is a static HTML, CSS and JavaScript PWA hosted on GitHub Pages. Cor
 | `js/`, `css/`, `assets/` | Analysis engines, localisation, interface logic and visual assets |
 | `data/directory/au.json`, `data/directory/my.json` | Country-specific directory records |
 | `data/emergency/au.json`, `data/emergency/my.json` | Emergency scenarios, contacts, sources and translations |
+| `guide.html`, `quick-start-*.pdf` | Multilingual user guide and printable quick starts |
 | `manifest.json`, `service-worker.js` | Web app metadata and offline cache |
 
 ### Run a local development copy
