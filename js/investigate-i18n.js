@@ -64,7 +64,7 @@
                 "Copy and paste it below.",
 
             developmentNotice:
-                "Development preview. Scam Shield detects common warning signs but cannot confirm that a message or website is safe.",
+                "Release candidate. Scam Shield detects common warning signs but cannot confirm that a message or website is safe.",
 
             inputLabel:
                 "Message or website link",
@@ -233,7 +233,7 @@
                 "🆘 Get Emergency Help",
 
             developmentPreview:
-                "Development preview",
+                "Release candidate",
 
             unknownFinding:
                 "A potential warning sign was detected.",
@@ -361,7 +361,7 @@
                 "請複製並貼到下方。",
 
             developmentNotice:
-                "開發測試版本。Scam Shield 可偵測常見的詐騙警訊，但無法確認訊息或網站是否安全。",
+                "發布候選版。Scam Shield 可偵測常見的詐騙警訊，但無法確認訊息或網站是否安全。",
 
             inputLabel:
                 "訊息或網站連結",
@@ -530,7 +530,7 @@
                 "🆘 緊急求助",
 
             developmentPreview:
-                "開發測試版本",
+                "發布候選版",
 
             unknownFinding:
                 "發現可能的警訊。",
@@ -658,7 +658,7 @@
                 "请复制并粘贴到下方。",
 
             developmentNotice:
-                "开发测试版本。Scam Shield 可以检测常见的诈骗警示，但无法确认消息或网站是否安全。",
+                "发布候选版。Scam Shield 可以检测常见的诈骗警示，但无法确认消息或网站是否安全。",
 
             inputLabel:
                 "消息或网站链接",
@@ -827,7 +827,7 @@
                 "🆘 紧急求助",
 
             developmentPreview:
-                "开发测试版本",
+                "发布候选版",
 
             unknownFinding:
                 "发现可能的警示。",
@@ -955,7 +955,7 @@
                 "Salin dan tampalkannya di bawah.",
 
             developmentNotice:
-                "Versi ujian pembangunan. Scam Shield mengesan tanda amaran penipuan yang lazim tetapi tidak dapat mengesahkan bahawa mesej atau laman web itu selamat.",
+                "Calon keluaran. Scam Shield mengesan tanda amaran penipuan yang lazim tetapi tidak dapat mengesahkan bahawa mesej atau laman web itu selamat.",
 
             inputLabel:
                 "Mesej atau pautan laman web",
@@ -1124,7 +1124,7 @@
                 "🆘 Bantuan Kecemasan",
 
             developmentPreview:
-                "Versi ujian pembangunan",
+                "Calon keluaran",
 
             unknownFinding:
                 "Kemungkinan tanda amaran telah dikesan.",
