@@ -8,7 +8,7 @@
     try {
       if (attempted || location.origin !== 'https://ytlim1.github.io' ||
           !['/scam-shield/', '/scam-shield/index.html'].includes(location.pathname) ||
-          location.search || location.hash || navigator.onLine === false ||
+          navigator.onLine === false ||
           navigator.webdriver || navigator.globalPrivacyControl === true ||
           [navigator.doNotTrack, window.doNotTrack, navigator.msDoNotTrack]
             .some(value => ['1', 'yes', 'true'].includes(String(value).toLowerCase()))) return;
