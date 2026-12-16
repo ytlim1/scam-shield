@@ -2,7 +2,7 @@
 /* ==========================================
    SCAM SHIELD
    Home Translation System
-   Application version: v1.0.0-rc.1
+   Application version: v1.0.0
    ========================================== */
 
 const translations = {
@@ -38,7 +38,7 @@ const translations = {
 
     footerText: "Knowledge is your first line of defence.",
 
-    devNoticeTitle: "⚠️ Release candidate — v1.0.0-rc.1",
+    devNoticeTitle: "⚠️ Important safety notice — v1.0.0",
 
     devNoticeText: "No check proves safety. Verify official contact details independently. Scam Shield is not a substitute for emergency services, your bank or the relevant authorities.",
     featureUnavailable: "This feature is under development.",
@@ -86,7 +86,7 @@ const translations = {
 
     footerText: "知識是防範詐騙的第一道防線。",
 
-    devNoticeTitle: "⚠️ 發布候選版 — v1.0.0-rc.1",
+    devNoticeTitle: "⚠️ 重要安全提示 — v1.0.0",
 
     devNoticeText: "任何檢查均不能證明安全。請自行核實官方聯絡資訊。Scam Shield 不能取代緊急服務、銀行或相關機構。",
     featureUnavailable: "此功能仍在開發中。",
@@ -134,7 +134,7 @@ const translations = {
 
     footerText: "知识是防范诈骗的第一道防线。",
 
-    devNoticeTitle: "⚠️ 发布候选版 — v1.0.0-rc.1",
+    devNoticeTitle: "⚠️ 重要安全提示 — v1.0.0",
 
     devNoticeText: "任何检查都不能证明安全。请自行核实官方联系方式。Scam Shield 不能替代紧急服务、银行或相关机构。",
     featureUnavailable: "此功能仍在开发中。",
@@ -182,7 +182,7 @@ const translations = {
 
     footerText: "Pengetahuan ialah benteng pertama anda daripada penipuan.",
 
-    devNoticeTitle: "⚠️ Calon keluaran — v1.0.0-rc.1",
+    devNoticeTitle: "⚠️ Notis keselamatan penting — v1.0.0",
 
     devNoticeText: "Tiada semakan yang membuktikan keselamatan. Sahkan sendiri maklumat hubungan rasmi. Scam Shield bukan pengganti perkhidmatan kecemasan, bank atau pihak berkuasa berkaitan.",
     featureUnavailable: "Fungsi ini masih dalam pembangunan.",
@@ -261,7 +261,7 @@ const ssStrings = {
     "guideDescription": "Instructions and Quick Start PDFs",
     "footerText": "Free · Privacy-first",
     "offlineText": "Essential features work offline",
-    "devNoticeTitle": "Release candidate",
+    "devNoticeTitle": "Important safety notice",
     "devNoticeText": "No check proves safety. Verify official contact details independently. Scam Shield is not a substitute for emergency services, your bank or the relevant authorities.",
     "navLabel": "Main navigation",
     "countryLabel": "Country",
@@ -282,7 +282,7 @@ const ssStrings = {
     "guideDescription": "使用說明及快速入門 PDF",
     "footerText": "免費 · 重視私隱",
     "offlineText": "基本功能可離線使用",
-    "devNoticeTitle": "發布候選版",
+    "devNoticeTitle": "重要安全提示",
     "devNoticeText": "任何檢查均不能證明安全。請自行核實官方聯絡資訊。Scam Shield 不能取代緊急服務、銀行或相關機構。",
     "navLabel": "主要導覽",
     "countryLabel": "國家",
@@ -303,7 +303,7 @@ const ssStrings = {
     "guideDescription": "使用说明及快速入门 PDF",
     "footerText": "免费 · 重视隐私",
     "offlineText": "基本功能可离线使用",
-    "devNoticeTitle": "发布候选版",
+    "devNoticeTitle": "重要安全提示",
     "devNoticeText": "任何检查都不能证明安全。请自行核实官方联系方式。Scam Shield 不能替代紧急服务、银行或相关机构。",
     "navLabel": "主要导航",
     "countryLabel": "国家",
@@ -324,7 +324,7 @@ const ssStrings = {
     "guideDescription": "Panduan dan PDF ringkas",
     "footerText": "Percuma · Utamakan privasi",
     "offlineText": "Fungsi asas tersedia di luar talian",
-    "devNoticeTitle": "Calon keluaran",
+    "devNoticeTitle": "Notis keselamatan penting",
     "devNoticeText": "Tiada semakan yang membuktikan keselamatan. Sahkan sendiri maklumat hubungan rasmi. Scam Shield bukan pengganti perkhidmatan kecemasan, bank atau pihak berkuasa berkaitan.",
     "navLabel": "Navigasi utama",
     "countryLabel": "Negara",

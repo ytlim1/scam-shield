@@ -6,7 +6,7 @@ A free, multilingual scam prevention and investigation web app for Australia and
 
 **[Open Scam Shield](https://ytlim1.github.io/scam-shield/)**
 
-**Release status:** Release candidate `v1.0.0-rc.1` — undergoing final validation. This is not the stable v1.0.0 release. See [GitHub Releases](https://github.com/ytlim1/scam-shield/releases) for published versions.
+**Release status:** `v1.0.0` — first stable release. See [GitHub Releases](https://github.com/ytlim1/scam-shield/releases) for published versions.
 
 > [!IMPORTANT]
 > No investigation result can prove that a message, caller or website is safe. Scam Shield supports your judgement; it does not replace independent verification, your bank, the police or professional assistance.

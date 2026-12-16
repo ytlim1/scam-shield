@@ -4,7 +4,7 @@
 /* ==========================================
    SCAM SHIELD
    Emergency Assistance Translation System
-   Application version: v1.0.0-rc.1
+   Application version: v1.0.0
    ========================================== */
 
 const emergencyTranslations = {
@@ -20,7 +20,7 @@ const emergencyTranslations = {
     australia: "Australia 🇦🇺",
     malaysia: "Malaysia 🇲🇾",
 
-    previewTitle: "⚠️ Release candidate",
+    previewTitle: "⚠️ Important safety notice",
 
 
     previewText:
@@ -170,7 +170,7 @@ const emergencyTranslations = {
     australia: "澳洲 🇦🇺",
     malaysia: "馬來西亞 🇲🇾",
 
-    previewTitle: "⚠️ 發布候選版",
+    previewTitle: "⚠️ 重要安全提示",
 
 
     previewText:
@@ -320,7 +320,7 @@ const emergencyTranslations = {
     australia: "澳大利亚 🇦🇺",
     malaysia: "马来西亚 🇲🇾",
 
-    previewTitle: "⚠️ 发布候选版",
+    previewTitle: "⚠️ 重要安全提示",
 
 
     previewText:
@@ -470,7 +470,7 @@ const emergencyTranslations = {
     australia: "Australia 🇦🇺",
     malaysia: "Malaysia 🇲🇾",
 
-    previewTitle: "⚠️ Calon keluaran",
+    previewTitle: "⚠️ Notis keselamatan penting",
 
 
     previewText:
