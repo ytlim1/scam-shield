@@ -2,11 +2,23 @@
 
 ## Reporting a concern
 
-**Private reporting channel pending owner selection.** No address or GitHub private reporting capability is confirmed here. Do not post sensitive findings, personal data, evidence, private URLs or reproduction details in public GitHub Issues. The general issue route in README.md is for non-sensitive feedback only.
+If you find a security weakness in Scam Shield, please report it privately. This includes suspected tampering with a listed website or emergency number.
 
-Until a private route is confirmed, retain evidence securely and withhold sensitive details. A public request for a reporting channel should contain no incident details. Once confirmed, provide the affected version, affected component, observed impact, approximate time and minimal redacted evidence privately. Never send credentials, access tokens, financial details or real victim messages.
+1. Sign in to GitHub and open [Scam Shield security advisories](https://github.com/ytlim1/scam-shield/security/advisories).
+2. If you see **Report a vulnerability**, select it to send a private report.
+3. Describe the affected version and page or component, what you observed, when it happened and the possible impact. Use a short, redacted example with invented data.
 
-Maintainers should restrict access to the owner and authorised reviewers, minimise copies, record triage and decisions privately, agree retention and disposal with the owner and coordinate any public advisory after review. Do not publish operational exploitation details.
+Never send passwords, access tokens, personal or financial details, real victim messages, emergency records or private links. GitHub associates your account with the report. Keep details private while the maintainer reviews the concern and coordinates disclosure with you.
+
+If you cannot use the private reporting option, keep your evidence secure. You may open a public issue solely to request a private contact method. Do not include vulnerability details, affected URLs, screenshots, attachments or evidence.
+
+Use [GitHub Issues](https://github.com/ytlim1/scam-shield/issues) only for non-sensitive feedback, such as a routine correction or suggestion.
+
+Scam Shield is independently maintained. We aim to acknowledge security reports within three working days and provide an initial assessment within seven working days, where practicable. Response and resolution times are not guaranteed.
+
+This channel is for security weaknesses in Scam Shield. If you need urgent help with a scam, contact your bank or the appropriate authority directly.
+
+Maintainers should limit access to the owner and authorised reviewers, minimise copies, record triage and decisions privately, and agree retention and disposal with the owner. Public security advisories are issued where appropriate, following owner review and approval. Do not publish operational exploitation details.
 
 ## Supported baseline and threat model
 
