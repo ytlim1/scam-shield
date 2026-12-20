@@ -1,10 +1,14 @@
 
-const CACHE_NAME = "scam-shield-v1.0.0-rc.2-r2";
+const CACHE_NAME = "scam-shield-hidden-link-r1";
 
 const APP_FILES = [
   "./",
   "./index.html",
   "./guide.html",
+  "./hidden-link.html",
+  "./css/hidden-link.css",
+  "./js/hidden-link-i18n.js",
+  "./js/hidden-link.js",
   "./manifest.json",
   "./css/styles.css",
   "./js/app.js",

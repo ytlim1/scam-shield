@@ -7,6 +7,7 @@
         en: {
             home: "Home",
             pageTitle: "Check URL",
+            playground: "Hidden Link Playground",
             intro: "Check a suspicious link before opening it.",
             language: "Language",
 
@@ -90,6 +91,7 @@
         "zh-Hant": {
             home: "首頁",
             pageTitle: "網址檢查",
+            playground: "隱藏連結練習場",
             intro: "開啟可疑連結之前，先進行檢查。",
             language: "語言",
 
@@ -173,6 +175,7 @@
         "zh-Hans": {
             home: "首页",
             pageTitle: "网址检查",
+            playground: "隐藏链接练习场",
             intro: "打开可疑链接之前，先进行检查。",
             language: "语言",
 
@@ -256,6 +259,7 @@
         ms: {
             home: "Utama",
             pageTitle: "Semak URL",
+            playground: "Latihan Pautan Tersembunyi",
             intro: "Semak pautan yang mencurigakan sebelum membukanya.",
             language: "Bahasa",
 
