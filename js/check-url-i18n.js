@@ -8,6 +8,8 @@
             home: "Home",
             pageTitle: "Check URL",
             playground: "Hidden Link Playground",
+            playgroundHelp: "Learn how to reveal the real address behind a link.",
+            playgroundTry: "Try it yourself",
             intro: "Check a suspicious link before opening it.",
             language: "Language",
 
@@ -92,6 +94,8 @@
             home: "首頁",
             pageTitle: "網址檢查",
             playground: "隱藏連結練習場",
+            playgroundHelp: "學習如何找出連結背後的真正網址。",
+            playgroundTry: "親自試試",
             intro: "開啟可疑連結之前，先進行檢查。",
             language: "語言",
 
@@ -176,6 +180,8 @@
             home: "首页",
             pageTitle: "网址检查",
             playground: "隐藏链接练习场",
+            playgroundHelp: "学习如何找出链接背后的真实网址。",
+            playgroundTry: "亲自试试",
             intro: "打开可疑链接之前，先进行检查。",
             language: "语言",
 
@@ -260,6 +266,8 @@
             home: "Utama",
             pageTitle: "Semak URL",
             playground: "Latihan Pautan Tersembunyi",
+            playgroundHelp: "Ketahui cara melihat alamat sebenar di sebalik pautan.",
+            playgroundTry: "Cuba sendiri",
             intro: "Semak pautan yang mencurigakan sebelum membukanya.",
             language: "Bahasa",
 

@@ -22,6 +22,7 @@
           href="./assets/icons/apple-touch-icon.png">
 
     <link rel="stylesheet" href="./css/check-url.css">
+    <link rel="stylesheet" href="./css/playground-card.css">
 
     <script defer src="./js/url-engine.js"></script>
     <script defer src="./js/check-url-i18n.js"></script>
@@ -101,9 +102,19 @@
                 Paste the link here. Do not open it.
             </p>
 
-            <p class="hint">
-                <a href="./hidden-link.html" data-i18n="playground">Hidden Link Playground</a>
-            </p>
+            <a class="playground-card" href="./hidden-link.html">
+                <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/>
+                </svg>
+                <span>
+                    <strong data-i18n="playground">Hidden Link Playground</strong>
+                    <span data-i18n="playgroundHelp">Learn how to reveal the real address behind a link.</span>
+                    <span class="playground-cta">
+                        <span data-i18n="playgroundTry">Try it yourself</span> <span aria-hidden="true">→</span>
+                    </span>
+                </span>
+            </a>
 
             <div class="button-row">
 

@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "scam-shield-hidden-link-r1";
+const CACHE_NAME = "scam-shield-hidden-link-r2";
 
 const APP_FILES = [
   "./",
@@ -7,6 +7,7 @@ const APP_FILES = [
   "./guide.html",
   "./hidden-link.html",
   "./css/hidden-link.css",
+  "./css/playground-card.css",
   "./js/hidden-link-i18n.js",
   "./js/hidden-link.js",
   "./manifest.json",
