@@ -4,7 +4,7 @@
 /* ==========================================
    SCAM SHIELD
    Emergency Assistance Translation System
-   Application version: v1.0.0
+   Application version: v1.1.0
    ========================================== */
 
 const emergencyTranslations = {
