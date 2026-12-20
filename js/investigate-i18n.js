@@ -56,6 +56,9 @@
             language: "Language",
 
             pageTitle: "🔍 Is This a Scam?",
+            playground: "Hidden Link Playground",
+            playgroundHelp: "Learn how to reveal the real address behind a link.",
+            playgroundTry: "Try it yourself",
 
             introText:
                 "Received a suspicious message, email or website link?",
@@ -353,6 +356,9 @@
             language: "語言",
 
             pageTitle: "🔍 這是詐騙嗎？",
+            playground: "隱藏連結練習場",
+            playgroundHelp: "學習如何找出連結背後的真正網址。",
+            playgroundTry: "親自試試",
 
             introText:
                 "收到可疑訊息、電子郵件或網站連結？",
@@ -650,6 +656,9 @@
             language: "语言",
 
             pageTitle: "🔍 这是诈骗吗？",
+            playground: "隐藏链接练习场",
+            playgroundHelp: "学习如何找出链接背后的真实网址。",
+            playgroundTry: "亲自试试",
 
             introText:
                 "收到可疑消息、电子邮件或网站链接？",
@@ -947,6 +956,9 @@
             language: "Bahasa",
 
             pageTitle: "🔍 Adakah Ini Penipuan?",
+            playground: "Latihan Pautan Tersembunyi",
+            playgroundHelp: "Ketahui cara melihat alamat sebenar di sebalik pautan.",
+            playgroundTry: "Cuba sendiri",
 
             introText:
                 "Menerima mesej, e-mel atau pautan laman web yang mencurigakan?",

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="x-dns-prefetch-control" content="off">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <title>Hidden Link Playground — Scam Shield</title>
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" href="./assets/icons/icon-192.png">
+    <link rel="stylesheet" href="./css/hidden-link.css">
+    <script defer src="./js/hidden-link-i18n.js"></script>
+    <script defer src="./js/hidden-link.js"></script>
+    <script defer src="./js/update.js"></script>
+</head>
+<body class="text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-800">
+
+    <!-- Main Container -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8">
+        <div class="flex items-center justify-between gap-2 mb-5 text-sm font-semibold text-indigo-700">
+            <a href="./investigate.html">← <span data-i18n="back"></span></a>
+            <select id="language" class="rounded-lg border border-indigo-100 bg-white p-2">
+                <option value="en">English</option>
+                <option value="zh-Hant">繁體中文</option>
+                <option value="zh-Hans">简体中文</option>
+                <option value="ms">Bahasa Melayu</option>
+            </select>
+        </div>
+
+        <!-- Header -->
+        <header class="text-center mb-10 sm:mb-12">
+            <div class="inline-flex items-center gap-2 bg-white/80 backdrop-blur border border-indigo-100 text-indigo-700 text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full shadow-sm mb-4">
+                <span>🛡️</span> Scam Shield · <span data-i18n="title"></span>
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 mb-3">
+                <span data-i18n="heading"></span>
+            </h1>
+            <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+                <span data-i18n="intro"></span>
+            </p>
+        </header>
+
+        <!-- Safety guidance for genuine clickable links -->
+        <p class="mb-6 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-900">
+            <span data-i18n="warning"></span>
+        </p>
+        <!-- Section 1: Interactive Visual Anatomy Breakdown -->
+        <section class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-8 mb-8">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-6">
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900" data-i18n="formula"></h2>
+                    <p class="text-sm text-slate-500" data-i18n="hover"></p>
+                </div>
+                <span class="inline-flex items-center gap-1.5 text-xs font-medium text-amber-700 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full self-start sm:self-auto">
+                    <span>💡</span> <span data-i18n="gift"></span>
+                </span>
+            </div>
+
+            <!-- Interactive Code Formula Display -->
+            <div id="formula" class="bg-slate-900 rounded-2xl p-5 sm:p-8 mb-6 overflow-x-auto">
+                <div class="flex items-center justify-center flex-nowrap whitespace-nowrap font-mono text-lg sm:text-2xl md:text-3xl font-semibold tracking-tight min-w-max mx-auto">
+                    <!-- Square Bracket Open + Label + Close -->
+                    <button type="button" data-part="label" class="anatomy-part group inline-flex items-center rounded-xl px-2 py-1.5 transition-all cursor-pointer bg-blue-500/20 text-blue-300 border-2 border-blue-400/50 hover:bg-blue-500/30 focus:outline-none">
+                        <span class="text-blue-400 font-bold">[</span>
+                        <span class="px-1 text-blue-100" data-i18n="click"></span>
+                        <span class="text-blue-400 font-bold">]</span>
+                    </button>
+
+                    <!-- The "No Space" Gap Indicator -->
+                    <button type="button" data-part="nospace" class="anatomy-part relative group inline-flex flex-col items-center justify-center mx-0.5 px-1.5 py-2 rounded-lg bg-amber-500/20 border-2 border-dashed border-amber-400/70 text-amber-300 hover:bg-amber-500/30 transition-all cursor-pointer focus:outline-none">
+                        <span class="text-[10px] sm:text-xs font-sans font-bold uppercase tracking-wider leading-none">✕</span>
+                    </button>
+
+                    <!-- Parentheses + URL -->
+                    <button type="button" data-part="url" class="anatomy-part group inline-flex items-center rounded-xl px-2 py-1.5 transition-all cursor-pointer bg-emerald-500/20 text-emerald-300 border-2 border-emerald-400/50 hover:bg-emerald-500/30 focus:outline-none">
+                        <span class="text-emerald-400 font-bold">(</span>
+                        <span class="px-1 text-emerald-100">https://example.com</span>
+                        <span class="text-emerald-400 font-bold">)</span>
+                    </button>
+                </div>
+                <p class="text-center text-slate-400 text-xs sm:text-sm mt-4 font-sans">
+                    <span data-i18n="posted"></span> <a href="https://example.com" target="_blank" rel="noopener noreferrer" class="text-blue-300 underline decoration-blue-400/70 underline-offset-4 hover:text-blue-200 font-medium" data-i18n="click"></a>
+                </p>
+            </div>
+
+            <!-- 3 Explanation Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div id="card-label" data-part="label" class="anatomy-pill cursor-pointer rounded-2xl p-4 sm:p-5 bg-blue-50/70 border-2 border-blue-200/80">
+                    <div class="flex items-center gap-2.5 mb-2">
+                        <span class="font-mono text-sm font-bold bg-blue-600 text-white px-2.5 py-0.5 rounded-lg">[ ]</span>
+                        <h3 class="font-bold text-blue-950" data-i18n="label"></h3>
+                    </div>
+                    <p class="text-sm text-blue-900/80 leading-relaxed">
+                        <span data-i18n="labelInfo"></span>
+                    </p>
+                </div>
+
+                <div id="card-nospace" data-part="nospace" class="anatomy-pill cursor-pointer rounded-2xl p-4 sm:p-5 bg-amber-50/70 border-2 border-amber-200/80">
+                    <div class="flex items-center gap-2.5 mb-2">
+                        <span class="font-mono text-sm font-bold bg-amber-500 text-white px-2.5 py-0.5 rounded-lg">][ → ](</span>
+                        <h3 class="font-bold text-amber-950" data-i18n="space"></h3>
+                    </div>
+                    <p class="text-sm text-amber-900/80 leading-relaxed">
+                        <span data-i18n="spaceInfo"></span>
+                    </p>
+                </div>
+
+                <div id="card-url" data-part="url" class="anatomy-pill cursor-pointer rounded-2xl p-4 sm:p-5 bg-emerald-50/70 border-2 border-emerald-200/80">
+                    <div class="flex items-center gap-2.5 mb-2">
+                        <span class="font-mono text-sm font-bold bg-emerald-600 text-white px-2.5 py-0.5 rounded-lg">( )</span>
+                        <h3 class="font-bold text-emerald-950" data-i18n="destination"></h3>
+                    </div>
+                    <p class="text-sm text-emerald-900/80 leading-relaxed">
+                        <span data-i18n="destinationInfo"></span>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Interactive Live Playground -->
+        <section class="bg-white rounded-3xl shadow-sm border border-slate-200/80 overflow-hidden mb-8">
+            <!-- Playground Header & Mode Switcher -->
+            <div class="bg-slate-50/80 border-b border-slate-200/80 px-6 sm:px-8 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900" data-i18n="try"></h2>
+                    <p class="text-sm text-slate-500" data-i18n="build"></p>
+                </div>
+
+                <!-- Segmented Control -->
+                <div class="inline-flex bg-slate-200/70 p-1 rounded-xl self-start sm:self-auto" role="tablist">
+                    <button id="tab-builder" aria-controls="panel-builder" type="button" role="tab" aria-selected="true" class="px-4 py-2 text-sm font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition-all">
+                        <span data-i18n="builder"></span>
+                    </button>
+                    <button id="tab-direct" aria-controls="panel-direct" type="button" role="tab" tabindex="-1" aria-selected="false" class="px-4 py-2 text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-all">
+                        <span data-i18n="direct"></span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-6 sm:p-8">
+                <!-- MODE A: Guided Builder -->
+                <div id="panel-builder" role="tabpanel" aria-labelledby="tab-builder" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <!-- Text Input -->
+                        <div>
+                            <label for="input-text" class="flex items-center justify-between text-sm font-semibold text-slate-700 mb-2">
+                                <span class="flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+                                    <span data-i18n="visible"></span>
+                                </span>
+                                <span class="text-xs font-normal text-blue-600 font-mono bg-blue-50 px-2 py-0.5 rounded" data-i18n="square"></span>
+                            </label>
+                            <input
+                                type="text"
+                                autocomplete="off" spellcheck="false" maxlength="8192" id="input-text"
+
+                                class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none text-slate-900 placeholder:text-slate-400 transition-all text-base"
+                            >
+                        </div>
+
+                        <!-- URL Input -->
+                        <div>
+                            <label for="input-url" class="flex items-center justify-between text-sm font-semibold text-slate-700 mb-2">
+                                <span class="flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                                    <span data-i18n="url"></span>
+                                </span>
+                                <span class="text-xs font-normal text-emerald-600 font-mono bg-emerald-50 px-2 py-0.5 rounded" data-i18n="round"></span>
+                            </label>
+                            <input
+                                type="text"
+                                autocomplete="off" spellcheck="false" maxlength="8192" id="input-url" inputmode="url" autocapitalize="off"
+                                value="https://example.com"
+
+                                class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 outline-none text-slate-900 placeholder:text-slate-400 transition-all text-base font-mono text-sm sm:text-base"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Helpful Tips Area (Builder Mode) -->
+                    <div id="builder-tips" aria-live="polite" class="hidden"></div>
+
+                    <!-- Outputs Grid -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 pt-2">
+                        <!-- Markdown Output Box -->
+                        <div class="flex flex-col">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-500" data-i18n="markdown"></span>
+                                <button id="copy-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 active:scale-95 transition-all cursor-pointer shadow-sm">
+                                    <svg id="copy-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                                    <span id="copy-text" aria-live="polite" data-i18n="copy"></span>
+                                </button>
+                            </div>
+                            <div class="flex-1 bg-slate-900 rounded-2xl p-5 flex items-center min-h-[104px] overflow-x-auto border border-slate-800">
+                                <code id="markdown-output" class="font-mono text-base sm:text-lg break-all leading-relaxed"></code>
+                            </div>
+                        </div>
+
+                        <!-- Live Visual Preview Box -->
+                        <div class="flex flex-col">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-500" data-i18n="preview"></span>
+                                <span class="text-xs text-slate-400" data-i18n="live"></span>
+                            </div>
+                            <div class="flex-1 bg-gradient-to-br from-slate-50 to-indigo-50/40 rounded-2xl p-5 flex items-center justify-between gap-4 min-h-[104px] border-2 border-dashed border-slate-200">
+                                <div id="builder-preview" class="text-lg sm:text-xl font-medium text-slate-800 break-words"></div>
+                                <span class="hidden sm:inline-flex text-xs text-slate-400 shrink-0 items-center gap-1">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                    <span data-i18n="opens"></span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- MODE B: Direct Edit Mode -->
+                <div id="panel-direct" role="tabpanel" aria-labelledby="tab-direct" class="hidden space-y-5">
+                    <div>
+                        <label for="direct-input" class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-sm font-semibold text-slate-700 mb-2">
+                            <span><span data-i18n="write"></span> <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-indigo-700" data-i18n="syntax"></code></span>
+                            <span class="text-xs font-normal text-slate-400" data-i18n="breakIt"></span>
+                        </label>
+                        <textarea
+                            id="direct-input" spellcheck="false" autocomplete="off" maxlength="8192"
+                            rows="3"
+                            class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none text-slate-900 font-mono text-sm sm:text-base transition-all resize-y"
+
+                        ></textarea>
+                    </div>
+
+                    <!-- Gentle Error & Coaching Tips -->
+                    <div id="direct-tips" aria-live="polite" class="space-y-2"></div>
+
+                    <!-- Direct Edit Live Preview -->
+                    <div>
+                        <span class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2" data-i18n="preview"></span>
+                        <div id="direct-preview" class="bg-gradient-to-br from-slate-50 to-indigo-50/40 rounded-2xl p-6 border-2 border-dashed border-slate-200 text-base sm:text-lg text-slate-800 leading-relaxed min-h-[88px]"></div>
+                    </div>
+                </div>
+                    <p class="mt-6 text-sm text-slate-600">
+                        <span data-i18n="inspect"></span>
+                    </p>
+                <a href="./check-url.html" data-i18n="checker"
+                   class="inline-flex mt-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-5 py-3 text-sm"></a>
+            </div>
+        </section>
+
+        <!-- Section 3: Fun 3-Step "Try It Yourself" Checklist -->
+        <section class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900" data-i18n="checklist"></h2>
+                    <p class="text-sm text-slate-500" data-i18n="progress"></p>
+                </div>
+                <div id="progress-badge" aria-live="polite" class="inline-flex items-center gap-2 bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm px-3.5 py-1.5 rounded-full self-start sm:self-auto">
+                    <span id="progress-count">0</span> / 3 <span data-i18n="done"></span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Step 1 -->
+                <div id="step-1" class="flex items-start gap-3.5 p-4 rounded-2xl border-2 border-slate-100 bg-slate-50/60 transition-all">
+                    <div id="step-1-icon" class="w-7 h-7 rounded-full border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 text-sm font-bold text-slate-400 transition-all">1</div>
+                    <div>
+                        <h3 class="font-semibold text-slate-900 text-sm" data-i18n="custom"></h3>
+                        <p class="text-xs text-slate-500 mt-1" data-i18n="customInfo"></p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div id="step-2" class="flex items-start gap-3.5 p-4 rounded-2xl border-2 border-slate-100 bg-slate-50/60 transition-all">
+                    <div id="step-2-icon" class="w-7 h-7 rounded-full border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 text-sm font-bold text-slate-400 transition-all">2</div>
+                    <div>
+                        <h3 class="font-semibold text-slate-900 text-sm" data-i18n="copyStep"></h3>
+                        <p class="text-xs text-slate-500 mt-1" data-i18n="copyInfo"></p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div id="step-3" class="flex items-start gap-3.5 p-4 rounded-2xl border-2 border-slate-100 bg-slate-50/60 transition-all">
+                    <div id="step-3-icon" class="w-7 h-7 rounded-full border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 text-sm font-bold text-slate-400 transition-all">3</div>
+                    <div>
+                        <h3 class="font-semibold text-slate-900 text-sm" data-i18n="editStep"></h3>
+                        <p class="text-xs text-slate-500 mt-1" data-i18n="editInfo"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Celebration Banner (Hidden until 3/3) -->
+            <div id="celebration-banner" class="hidden mt-5 bg-gradient-to-r from-emerald-500 to-teal-500 text-white rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 pop-in">
+                <div class="flex items-center gap-3">
+                    <span class="text-2xl sm:text-3xl">🎉</span>
+                    <div>
+                        <h3 class="font-bold text-base sm:text-lg" data-i18n="success"></h3>
+                        <p class="text-emerald-50 text-xs sm:text-sm" data-i18n="successInfo"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center text-xs text-slate-400 mt-10">
+            <span data-i18n="footer"></span>
+        </footer>
+    </main>
+</body>
+</html>
