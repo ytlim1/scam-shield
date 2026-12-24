@@ -16,7 +16,7 @@
         const previous = words;
         words = hiddenLinkStrings[code] || hiddenLinkStrings.en;
         language.value = document.documentElement.lang = code;
-        document.title = words.title + " — Scam Shield";
+        document.title = words.title + " — ScamPARE";
         language.setAttribute("aria-label", words.language);
         const gap = document.querySelector("button[data-part=nospace]");
         gap.title = words.noGap;

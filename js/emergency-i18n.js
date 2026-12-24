@@ -2,9 +2,9 @@
 "use strict";
 
 /* ==========================================
-   SCAM SHIELD
+   ScamPARE
    Emergency Assistance Translation System
-   Application version: v1.1.0
+   Application version: v1.1.1
    ========================================== */
 
 const emergencyTranslations = {
@@ -24,7 +24,7 @@ const emergencyTranslations = {
 
 
     previewText:
-      "Use this guidance to make informed decisions. Independently verify contact details and do not rely on Scam Shield as your sole source of emergency assistance.",
+      "Use this guidance to make informed decisions. Independently verify contact details and do not rely on ScamPARE as your sole source of emergency assistance.",
 
     urgentTitle:
       "Money or banking information at risk?",
@@ -39,7 +39,7 @@ const emergencyTranslations = {
       "Immediate physical danger?",
 
     dangerText:
-      "Contact local emergency services immediately. Do not wait for Scam Shield.",
+      "Contact local emergency services immediately. Do not wait for ScamPARE.",
 
     scenarioQuestion:
       "What has happened?",
@@ -102,7 +102,7 @@ const emergencyTranslations = {
       "Collect evidence only when safe. Do not delay urgent protective action.",
 
     evidencePrivacy:
-      "Do not enter or upload sensitive information into Scam Shield.",
+      "Do not enter or upload sensitive information into ScamPARE.",
 
     reviewTitle:
       "Verification and review details",
@@ -129,7 +129,7 @@ const emergencyTranslations = {
       "Offline — your device reports that it is offline. Saved emergency guidance may still be available, but information may not be up to date.",
 
     connectionUnconfirmed:
-      "Connection unconfirmed — unable to confirm a connection to the Scam Shield server. Saved emergency guidance may still be available, but information may not be up to date.",
+      "Connection unconfirmed — unable to confirm a connection to the ScamPARE server. Saved emergency guidance may still be available, but information may not be up to date.",
     
      fallbackTitle:
       "Basic protective actions",
@@ -174,7 +174,7 @@ const emergencyTranslations = {
 
 
     previewText:
-      "本工具提供緊急指引，協助您作出決定。請自行核實聯絡資訊，切勿將 Scam Shield 作為唯一的緊急求助資訊來源。",
+      "本工具提供緊急指引，協助您作出決定。請自行核實聯絡資訊，切勿將 ScamPARE 作為唯一的緊急求助資訊來源。",
 
     urgentTitle:
       "金錢或銀行資料可能面臨風險？",
@@ -189,7 +189,7 @@ const emergencyTranslations = {
       "您目前是否有人身危險？",
 
     dangerText:
-      "請立即聯絡當地緊急救援服務，切勿等待 Scam Shield。",
+      "請立即聯絡當地緊急救援服務，切勿等待 ScamPARE。",
 
     scenarioQuestion:
       "您遇到了什麼情況？",
@@ -252,7 +252,7 @@ const emergencyTranslations = {
       "只在安全的情況下收集證據。切勿因此延誤緊急防護行動。",
 
     evidencePrivacy:
-      "請勿在 Scam Shield 輸入或上傳敏感資料。",
+      "請勿在 ScamPARE 輸入或上傳敏感資料。",
 
     reviewTitle:
       "核實及審查詳情",
@@ -279,7 +279,7 @@ const emergencyTranslations = {
       "目前離線 — 您的裝置顯示為離線狀態。已儲存的緊急指引可能仍可使用，但資訊未必是最新的。",
 
     connectionUnconfirmed:
-      "連線狀態未確認 — 無法確認與 Scam Shield 伺服器的連線。已儲存的緊急指引可能仍可使用，但資訊未必是最新的。",
+      "連線狀態未確認 — 無法確認與 ScamPARE 伺服器的連線。已儲存的緊急指引可能仍可使用，但資訊未必是最新的。",
      
     fallbackTitle:
       "基本防護措施",
@@ -324,7 +324,7 @@ const emergencyTranslations = {
 
 
     previewText:
-      "本工具提供紧急指引，协助您作出决定。请自行核实联系信息，切勿将 Scam Shield 作为唯一的紧急求助信息来源。",
+      "本工具提供紧急指引，协助您作出决定。请自行核实联系信息，切勿将 ScamPARE 作为唯一的紧急求助信息来源。",
 
     urgentTitle:
       "资金或银行资料可能面临风险？",
@@ -339,7 +339,7 @@ const emergencyTranslations = {
       "您目前是否有人身危险？",
 
     dangerText:
-      "请立即联系当地紧急救援服务，切勿等待 Scam Shield。",
+      "请立即联系当地紧急救援服务，切勿等待 ScamPARE。",
 
     scenarioQuestion:
       "您遇到了什么情况？",
@@ -402,7 +402,7 @@ const emergencyTranslations = {
       "只在安全的情况下收集证据。切勿因此延误紧急防护行动。",
 
     evidencePrivacy:
-      "请勿在 Scam Shield 输入或上传敏感资料。",
+      "请勿在 ScamPARE 输入或上传敏感资料。",
 
     reviewTitle:
       "核实及审核详情",
@@ -429,7 +429,7 @@ const emergencyTranslations = {
       "当前离线 — 您的设备显示为离线状态。已保存的紧急指引可能仍可使用，但信息未必是最新的。",
 
     connectionUnconfirmed:
-      "连接状态未确认 — 无法确认与 Scam Shield 服务器的连接。已保存的紧急指引可能仍可使用，但信息未必是最新的。",
+      "连接状态未确认 — 无法确认与 ScamPARE 服务器的连接。已保存的紧急指引可能仍可使用，但信息未必是最新的。",
 
     fallbackTitle:
       "基本防护措施",
@@ -474,7 +474,7 @@ const emergencyTranslations = {
 
 
     previewText:
-      "Gunakan panduan ini untuk membuat keputusan. Sahkan sendiri maklumat hubungan dan jangan bergantung pada Scam Shield sebagai satu-satunya sumber bantuan kecemasan anda.",
+      "Gunakan panduan ini untuk membuat keputusan. Sahkan sendiri maklumat hubungan dan jangan bergantung pada ScamPARE sebagai satu-satunya sumber bantuan kecemasan anda.",
 
     urgentTitle:
       "Wang atau maklumat perbankan berisiko?",
@@ -489,7 +489,7 @@ const emergencyTranslations = {
       "Menghadapi bahaya fizikal segera?",
 
     dangerText:
-      "Hubungi perkhidmatan kecemasan tempatan dengan segera. Jangan tunggu Scam Shield.",
+      "Hubungi perkhidmatan kecemasan tempatan dengan segera. Jangan tunggu ScamPARE.",
 
     scenarioQuestion:
       "Apakah yang telah berlaku?",
@@ -552,7 +552,7 @@ const emergencyTranslations = {
       "Kumpulkan bukti hanya apabila selamat. Jangan tangguhkan tindakan perlindungan segera.",
 
     evidencePrivacy:
-      "Jangan masukkan atau muat naik maklumat sensitif ke dalam Scam Shield.",
+      "Jangan masukkan atau muat naik maklumat sensitif ke dalam ScamPARE.",
 
     reviewTitle:
       "Butiran pengesahan dan semakan",
@@ -579,7 +579,7 @@ const emergencyTranslations = {
       "Luar talian — peranti anda melaporkan bahawa ia berada dalam keadaan luar talian. Panduan kecemasan yang disimpan mungkin masih tersedia, tetapi maklumat mungkin tidak terkini.",
 
     connectionUnconfirmed:
-      "Sambungan belum disahkan — sambungan ke pelayan Scam Shield tidak dapat disahkan. Panduan kecemasan yang disimpan mungkin masih tersedia, tetapi maklumat mungkin tidak terkini.",
+      "Sambungan belum disahkan — sambungan ke pelayan ScamPARE tidak dapat disahkan. Panduan kecemasan yang disimpan mungkin masih tersedia, tetapi maklumat mungkin tidak terkini.",
 
     fallbackTitle:
       "Langkah perlindungan asas",
@@ -835,7 +835,7 @@ function emergencyApplyInterfaceLanguage(language) {
 
   document.title =
     emergencyTranslate("pageTitle", selected) +
-    " — Scam Shield";
+    " — ScamPARE";
 
   const elements = document.querySelectorAll(
     "[data-emergency-i18n]"

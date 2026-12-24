@@ -2,9 +2,9 @@
 "use strict";
 
 /* ==========================================
-   SCAM SHIELD
+   ScamPARE
    Home application controller
-   Application version: v1.1.0
+   Application version: v1.1.1
    ========================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -69,7 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   console.log(
-    "Scam Shield v1.1.0 — Home navigation initialised."
+    "ScamPARE v1.1.1 — Home navigation initialised."
   );
 
 
@@ -90,7 +90,7 @@ if ("serviceWorker" in navigator) {
       .then(registration => {
 
         console.log(
-          "Scam Shield service worker registered:",
+          "ScamPARE service worker registered:",
           registration.scope
         );
 

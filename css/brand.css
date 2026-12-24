@@ -1,0 +1,7 @@
+.motto-zh {
+  display: none;
+}
+
+html:lang(zh) .motto-zh {
+  display: block;
+}

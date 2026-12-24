@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "scam-shield-v1.1.0";
+const CACHE_NAME = "scam-shield-v1.1.1";
 
 const APP_FILES = [
   "./",
@@ -11,6 +11,7 @@ const APP_FILES = [
   "./js/hidden-link-i18n.js",
   "./js/hidden-link.js",
   "./manifest.json",
+  "./css/brand.css",
   "./css/styles.css",
   "./js/app.js",
   "./js/i18n.js",
@@ -93,7 +94,7 @@ self.addEventListener("install", event => {
 
 });
 
-// Remove outdated Scam Shield caches.
+// Remove outdated ScamPARE caches.
 
 self.addEventListener("activate", event => {
 
