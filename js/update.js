@@ -1,12 +1,12 @@
-/* Scam Shield: safe update notification. Never reload or force activation. */
+/* ScamPARE: safe update notification. Never reload or force activation. */
 (() => {
   'use strict';
   if (!('serviceWorker' in navigator)) return;
   const strings = {
-    en: ['A new version of Scam Shield is ready.', 'Update Now', 'Later', 'Finish your investigation or emergency tasks first. Close all Scam Shield tabs and windows, then reopen the app to update.'],
-    'zh-Hant': ['Scam Shield 新版本已準備就緒。','立即更新','稍後','請先完成查證或緊急求助。關閉所有 Scam Shield 分頁及視窗，再重新開啟程式以更新。'],
-    'zh-Hans': ['Scam Shield 新版本已准备就绪。','立即更新','稍后','请先完成核实或紧急求助。关闭所有 Scam Shield 标签页及窗口，再重新打开应用以更新。'],
-    ms: ['Versi baharu Scam Shield sedia digunakan.','Kemas kini sekarang','Kemudian','Selesaikan semakan atau urusan kecemasan dahulu. Tutup semua tab dan tetingkap Scam Shield, kemudian buka semula aplikasi untuk mengemas kini.']
+    en: ['A new version of ScamPARE is ready.', 'Update Now', 'Later', 'Finish your investigation or emergency tasks first. Close all ScamPARE tabs and windows, then reopen the app to update.'],
+    'zh-Hant': ['ScamPARE 新版本已準備就緒。','立即更新','稍後','請先完成查證或緊急求助。關閉所有 ScamPARE 分頁及視窗，再重新開啟程式以更新。'],
+    'zh-Hans': ['ScamPARE 新版本已准备就绪。','立即更新','稍后','请先完成核实或紧急求助。关闭所有 ScamPARE 标签页及窗口，再重新打开应用以更新。'],
+    ms: ['Versi baharu ScamPARE sedia digunakan.','Kemas kini sekarang','Kemudian','Selesaikan semakan atau urusan kecemasan dahulu. Tutup semua tab dan tetingkap ScamPARE, kemudian buka semula aplikasi untuk mengemas kini.']
   };
   let registration, dismissed = null, checking = false, lastCheck = 0;
   const panel = document.createElement('section');

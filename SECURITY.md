@@ -1,10 +1,10 @@
-# Scam Shield security policy
+# ScamPARE security policy
 
 ## Reporting a concern
 
-If you find a security weakness in Scam Shield, please report it privately. This includes suspected tampering with a listed website or emergency number.
+If you find a security weakness in ScamPARE, please report it privately. This includes suspected tampering with a listed website or emergency number.
 
-1. Sign in to GitHub and open [Scam Shield security advisories](https://github.com/ytlim1/scam-shield/security/advisories).
+1. Sign in to GitHub and open [ScamPARE security advisories](https://github.com/ytlim1/scam-shield/security/advisories).
 2. If you see **Report a vulnerability**, select it to send a private report.
 3. Describe the affected version and page or component, what you observed, when it happened and the possible impact. Use a short, redacted example with invented data.
 
@@ -14,9 +14,9 @@ If you cannot use the private reporting option, keep your evidence secure. You m
 
 Use [GitHub Issues](https://github.com/ytlim1/scam-shield/issues) only for non-sensitive feedback, such as a routine correction or suggestion.
 
-Scam Shield is independently maintained. We aim to acknowledge security reports within three working days and provide an initial assessment within seven working days, where practicable. Response and resolution times are not guaranteed.
+ScamPARE is independently maintained. We aim to acknowledge security reports within three working days and provide an initial assessment within seven working days, where practicable. Response and resolution times are not guaranteed.
 
-This channel is for security weaknesses in Scam Shield. If you need urgent help with a scam, contact your bank or the appropriate authority directly.
+This channel is for security weaknesses in ScamPARE. If you need urgent help with a scam, contact your bank or the appropriate authority directly.
 
 Maintainers should limit access to the owner and authorised reviewers, minimise copies, record triage and decisions privately, and agree retention and disposal with the owner. Public security advisories are issued where appropriate, following owner review and approval. Do not publish operational exploitation details.
 

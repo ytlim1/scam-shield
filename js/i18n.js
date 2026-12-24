@@ -1,8 +1,8 @@
 
 /* ==========================================
-   SCAM SHIELD
+   ScamPARE
    Home Translation System
-   Application version: v1.1.0
+   Application version: v1.1.1
    ========================================== */
 
 const translations = {
@@ -38,9 +38,9 @@ const translations = {
 
     footerText: "Knowledge is your first line of defence.",
 
-    devNoticeTitle: "⚠️ Important safety notice — v1.1.0",
+    devNoticeTitle: "⚠️ Important safety notice — v1.1.1",
 
-    devNoticeText: "No check proves safety. Verify official contact details independently. Scam Shield is not a substitute for emergency services, your bank or the relevant authorities.",
+    devNoticeText: "No check proves safety. Verify official contact details independently. ScamPARE is not a substitute for emergency services, your bank or the relevant authorities.",
     featureUnavailable: "This feature is under development.",
 
     emergencyUnavailable: "If you cannot access Emergency Assistance and have transferred money to a suspected scammer, contact your bank immediately using independently verified official contact details.",
@@ -86,9 +86,9 @@ const translations = {
 
     footerText: "知識是防範詐騙的第一道防線。",
 
-    devNoticeTitle: "⚠️ 重要安全提示 — v1.1.0",
+    devNoticeTitle: "⚠️ 重要安全提示 — v1.1.1",
 
-    devNoticeText: "任何檢查均不能證明安全。請自行核實官方聯絡資訊。Scam Shield 不能取代緊急服務、銀行或相關機構。",
+    devNoticeText: "任何檢查均不能證明安全。請自行核實官方聯絡資訊。ScamPARE 不能取代緊急服務、銀行或相關機構。",
     featureUnavailable: "此功能仍在開發中。",
 
     emergencyUnavailable: "如果您無法使用緊急求助功能，且已向疑似詐騙者轉帳，請立即透過自行核實的官方聯絡方式聯絡您的銀行。",
@@ -134,9 +134,9 @@ const translations = {
 
     footerText: "知识是防范诈骗的第一道防线。",
 
-    devNoticeTitle: "⚠️ 重要安全提示 — v1.1.0",
+    devNoticeTitle: "⚠️ 重要安全提示 — v1.1.1",
 
-    devNoticeText: "任何检查都不能证明安全。请自行核实官方联系方式。Scam Shield 不能替代紧急服务、银行或相关机构。",
+    devNoticeText: "任何检查都不能证明安全。请自行核实官方联系方式。ScamPARE 不能替代紧急服务、银行或相关机构。",
     featureUnavailable: "此功能仍在开发中。",
 
     emergencyUnavailable: "如果您无法使用紧急求助功能，且已向疑似诈骗者转账，请立即通过自行核实的官方联系方式联系您的银行。",
@@ -182,9 +182,9 @@ const translations = {
 
     footerText: "Pengetahuan ialah benteng pertama anda daripada penipuan.",
 
-    devNoticeTitle: "⚠️ Notis keselamatan penting — v1.1.0",
+    devNoticeTitle: "⚠️ Notis keselamatan penting — v1.1.1",
 
-    devNoticeText: "Tiada semakan yang membuktikan keselamatan. Sahkan sendiri maklumat hubungan rasmi. Scam Shield bukan pengganti perkhidmatan kecemasan, bank atau pihak berkuasa berkaitan.",
+    devNoticeText: "Tiada semakan yang membuktikan keselamatan. Sahkan sendiri maklumat hubungan rasmi. ScamPARE bukan pengganti perkhidmatan kecemasan, bank atau pihak berkuasa berkaitan.",
     featureUnavailable: "Fungsi ini masih dalam pembangunan.",
 
     emergencyUnavailable: "Jika anda tidak dapat mengakses Bantuan Kecemasan dan telah memindahkan wang kepada individu yang disyaki penipu, hubungi bank anda dengan segera melalui saluran rasmi yang telah anda sahkan sendiri.",
@@ -262,7 +262,7 @@ const ssStrings = {
     "footerText": "Free · Privacy-first",
     "offlineText": "Essential features work offline",
     "devNoticeTitle": "Important safety notice",
-    "devNoticeText": "No check proves safety. Verify official contact details independently. Scam Shield is not a substitute for emergency services, your bank or the relevant authorities.",
+    "devNoticeText": "No check proves safety. Verify official contact details independently. ScamPARE is not a substitute for emergency services, your bank or the relevant authorities.",
     "navLabel": "Main navigation",
     "countryLabel": "Country",
     "languageLabel": "Language"
@@ -283,7 +283,7 @@ const ssStrings = {
     "footerText": "免費 · 重視私隱",
     "offlineText": "基本功能可離線使用",
     "devNoticeTitle": "重要安全提示",
-    "devNoticeText": "任何檢查均不能證明安全。請自行核實官方聯絡資訊。Scam Shield 不能取代緊急服務、銀行或相關機構。",
+    "devNoticeText": "任何檢查均不能證明安全。請自行核實官方聯絡資訊。ScamPARE 不能取代緊急服務、銀行或相關機構。",
     "navLabel": "主要導覽",
     "countryLabel": "國家",
     "languageLabel": "語言"
@@ -304,7 +304,7 @@ const ssStrings = {
     "footerText": "免费 · 重视隐私",
     "offlineText": "基本功能可离线使用",
     "devNoticeTitle": "重要安全提示",
-    "devNoticeText": "任何检查都不能证明安全。请自行核实官方联系方式。Scam Shield 不能替代紧急服务、银行或相关机构。",
+    "devNoticeText": "任何检查都不能证明安全。请自行核实官方联系方式。ScamPARE 不能替代紧急服务、银行或相关机构。",
     "navLabel": "主要导航",
     "countryLabel": "国家",
     "languageLabel": "语言"
@@ -325,7 +325,7 @@ const ssStrings = {
     "footerText": "Percuma · Utamakan privasi",
     "offlineText": "Fungsi asas tersedia di luar talian",
     "devNoticeTitle": "Notis keselamatan penting",
-    "devNoticeText": "Tiada semakan yang membuktikan keselamatan. Sahkan sendiri maklumat hubungan rasmi. Scam Shield bukan pengganti perkhidmatan kecemasan, bank atau pihak berkuasa berkaitan.",
+    "devNoticeText": "Tiada semakan yang membuktikan keselamatan. Sahkan sendiri maklumat hubungan rasmi. ScamPARE bukan pengganti perkhidmatan kecemasan, bank atau pihak berkuasa berkaitan.",
     "navLabel": "Navigasi utama",
     "countryLabel": "Negara",
     "languageLabel": "Bahasa"

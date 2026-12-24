@@ -132,7 +132,7 @@
                 currentLanguage;
 
             document.title =
-                tr("pageTitle") + " | Scam Shield";
+                tr("pageTitle") + " | ScamPARE";
 
             document.querySelectorAll("[data-i18n]")
                 .forEach(element => {

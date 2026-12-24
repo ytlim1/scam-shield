@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102a43">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-OiCmG/5qR6mHXunktfy+bY2mzTuOCFwVn05ty8M0fac='; script-src 'sha256-1wfG6VuaRT/FOJkNOJ0DHYU5kfNfgdbeRszvT7XOl94='; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; img-src 'none';">
-<title>User guide — Scam Shield</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-7I+F2lSkIIkbpmI8v8q8I04nV0bFMgzYvG1ImN4AaIs='; script-src 'sha256-lX9o6aAVRzoh+L+92awKYVqbqlXWxV2/VTdPxC2CTPQ='; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; img-src 'none';">
+<title>User guide — ScamPARE</title>
 <style>
 :root { color-scheme: light; --navy:#102a43; --ink:#18334b; --muted:#486277; --teal:#145c61; --paper:#fff; --bg:#f3f7f8; --line:#cbdce0; --alert:#8d242c; --alert-bg:#fff5f3; font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-size:17px; }
 * { box-sizing:border-box; }
@@ -44,11 +44,18 @@ nav.contents a { display:inline-block; min-height:32px; padding:.15rem 0; font-w
 footer { max-width:880px; margin:0 auto; padding:1rem 1rem 2rem; color:var(--muted); text-align:center; font-size:.92rem; }
 @media (max-width:560px) { main { padding:1rem .8rem 1.5rem; } section,nav.contents { padding:1rem; } nav.contents ul { columns:1; } .language { justify-content:flex-start; } .action { display:flex; justify-content:center; margin:.6rem 0; } }
 @media print { body { background:white; } header { background:white; color:var(--navy); } .brand span { color:var(--muted); } .home,.language,.back,.action { display:none; } main { max-width:none; } section,nav.contents { break-inside:avoid-page; } }
+.motto-zh {
+  display: none;
+}
+
+html:lang(zh) .motto-zh {
+  display: block;
+}
 </style>
 </head>
 <body>
 <header id="top">
-<div class="header-inner"><div class="brand"><strong>SCAM SHIELD</strong><span id="guideTag">STOP · THINK · VERIFY</span></div><a class="home" id="guideHome" href="./">Home</a></div>
+<div class="header-inner"><div class="brand"><strong>ScamPARE</strong><span id="guideTag">STOP · THINK · VERIFY<bdi class="motto-zh">停一停 · 想一想 · 查一查</bdi></span></div><a class="home" id="guideHome" href="./">Home</a></div>
 </header>
 <main>
 <div class="language"><label id="languageLabel" for="guideLanguage">Language</label>
@@ -74,12 +81,12 @@ footer { max-width:880px; margin:0 auto; padding:1rem 1rem 2rem; color:var(--mut
 <li><a href="#en-online">Optional online checks and AI</a></li>
 <li><a href="#en-help">If you have been scammed</a></li>
 <li><a href="#en-directory">Find official contacts</a></li>
-<li><a href="#en-install">Install Scam Shield</a></li>
+<li><a href="#en-install">Install ScamPARE</a></li>
 <li><a href="#en-offline">Offline use and updates</a></li>
 <li><a href="#en-privacy">Protect your privacy</a></li>
 </ul></nav>
-<section id="en-start" aria-labelledby="en-start-title"><h2 id="en-start-title">Getting started</h2><p>Scam Shield is free to use without creating an account. The app supports Australia and Malaysia.</p><ol>
-<li>Open Scam Shield from its official website or your installed app.</li>
+<section id="en-start" aria-labelledby="en-start-title"><h2 id="en-start-title">Getting started</h2><p>ScamPARE is free to use without creating an account. The app supports Australia and Malaysia.</p><ol>
+<li>Open ScamPARE from its official website or your installed app.</li>
 <li>On Home, choose the country relevant to the incident and your preferred language. You can choose English, Traditional Chinese, Simplified Chinese or Bahasa Melayu.</li>
 <li>Choose Is This a Scam? for a suspicious message or link; I’ve Been Scammed for urgent guidance; or Official Contacts to find a trusted organisation.</li>
 </ol>
@@ -120,9 +127,9 @@ footer { max-width:880px; margin:0 auto; padding:1rem 1rem 2rem; color:var(--mut
 </ol>
 <a class="action" href="./directory.html">Open Official Contacts</a>
 <div><a class="back" href="#en-contents">Back to contents ↑</a></div></section>
-<section id="en-install" aria-labelledby="en-install-title"><h2 id="en-install-title">Install Scam Shield</h2><p>You can also use the website without installing anything.</p><ol>
-<li>On iPhone or iPad, open Scam Shield in Safari. Use Share → Add to Home Screen; turn on Open as Web App if offered, then add it.</li>
-<li>On Android, open Scam Shield in Chrome and look for Install app or Add to Home screen.</li>
+<section id="en-install" aria-labelledby="en-install-title"><h2 id="en-install-title">Install ScamPARE</h2><p>You can also use the website without installing anything.</p><ol>
+<li>On iPhone or iPad, open ScamPARE in Safari. Use Share → Add to Home Screen; turn on Open as Web App if offered, then add it.</li>
+<li>On Android, open ScamPARE in Chrome and look for Install app or Add to Home screen.</li>
 <li>On a computer, look for the install icon or app installation option in Chrome or Edge. Menu names can vary. If there is no install option, simply keep using the browser.</li>
 </ol>
 <div><a class="back" href="#en-contents">Back to contents ↑</a></div></section>
@@ -130,14 +137,14 @@ footer { max-width:880px; margin:0 auto; padding:1rem 1rem 2rem; color:var(--mut
 <li>Open the app while connected to the internet and allow it to finish loading. Reopen it and test your essential pages offline.</li>
 <li>When the offline cache is ready, local basic checks, saved directory information, emergency guidance and this guide can be used without internet. Availability depends on the browser; cached details can become stale or be removed.</li>
 <li>Online reputation tools, AI services, reporting and external websites require an internet connection. Telephone calls require a suitable service.</li>
-<li>If an update is offered, finish urgent tasks first. Close all Scam Shield tabs and app windows, then reopen while online. If offline access stops working, reconnect and reload before testing again.</li>
+<li>If an update is offered, finish urgent tasks first. Close all ScamPARE tabs and app windows, then reopen while online. If offline access stops working, reconnect and reload before testing again.</li>
 </ol>
 <div><a class="back" href="#en-contents">Back to contents ↑</a></div></section>
-<section id="en-privacy" aria-labelledby="en-privacy-title"><h2 id="en-privacy-title">Protect your privacy</h2><p><strong>Allow limited usage statistics</strong> — Optional: GoatCounter receives a Home page visit and routine connection information (including IP address and browser information). No investigation content is sent. Your choice is saved on this device.</p><p>Local analysis is the default. Scam Shield does not automatically transmit your investigation text or open suspicious links.</p><ol>
+<section id="en-privacy" aria-labelledby="en-privacy-title"><h2 id="en-privacy-title">Protect your privacy</h2><p><strong>Allow limited usage statistics</strong> — Optional: GoatCounter receives a Home page visit and routine connection information (including IP address and browser information). No investigation content is sent. Your choice is saved on this device.</p><p>Local analysis is the default. ScamPARE does not automatically transmit your investigation text or open suspicious links.</p><ol>
 <li>Do not enter secrets or confidential personal details. The app is designed not to retain investigation content in browser storage; it may store country/language preferences and cached app files and reference data.</li>
 <li>Clear sensitive text after each check. Your clipboard, keyboard, browser extensions and operating system may keep copies outside the app’s control.</li>
 <li>When you use external services, you are subject to their own privacy policies. Review every item you submit and never share private links or credentials.</li>
-<li>Local checks cannot verify sender identity, phone ownership, hidden hyperlinks, visited website content, redirects or live reputation. Scam Shield is guidance, not a guarantee or a replacement for official assistance.</li>
+<li>Local checks cannot verify sender identity, phone ownership, hidden hyperlinks, visited website content, redirects or live reputation. ScamPARE is guidance, not a guarantee or a replacement for official assistance.</li>
 </ol>
 <div><a class="back" href="#en-contents">Back to contents ↑</a></div></section>
 </article>
@@ -157,12 +164,12 @@ footer { max-width:880px; margin:0 auto; padding:1rem 1rem 2rem; color:var(--mut
 <li><a href="#zh-Hant-online">選用網上查證及 AI</a></li>
 <li><a href="#zh-Hant-help">如果已經受騙</a></li>
 <li><a href="#zh-Hant-directory">查找官方聯絡資訊</a></li>
-<li><a href="#zh-Hant-install">安裝 Scam Shield</a></li>
+<li><a href="#zh-Hant-install">安裝 ScamPARE</a></li>
 <li><a href="#zh-Hant-offline">離線使用及更新</a></li>
 <li><a href="#zh-Hant-privacy">保護你的私隱</a></li>
 </ul></nav>
-<section id="zh-Hant-start" aria-labelledby="zh-Hant-start-title"><h2 id="zh-Hant-start-title">開始使用</h2><p>Scam Shield 可免費使用，無須開設帳戶，支援澳洲和馬來西亞。</p><ol>
-<li>從 Scam Shield 官方網站或已安裝的應用程式開啟本工具。</li>
+<section id="zh-Hant-start" aria-labelledby="zh-Hant-start-title"><h2 id="zh-Hant-start-title">開始使用</h2><p>ScamPARE 可免費使用，無須開設帳戶，支援澳洲和馬來西亞。</p><ol>
+<li>從 ScamPARE 官方網站或已安裝的應用程式開啟本工具。</li>
 <li>在首頁選擇與事件相關的國家及偏好的語言：英文、繁體中文、簡體中文或馬來文。</li>
 <li>如收到可疑訊息或連結，選擇「這是詐騙嗎？」；需要緊急指引，選擇受騙求助；查找官方機構，選擇官方聯絡資訊。</li>
 </ol>
@@ -203,9 +210,9 @@ footer { max-width:880px; margin:0 auto; padding:1rem 1rem 2rem; color:var(--mut
 </ol>
 <a class="action" href="./directory.html">開啟官方聯絡資訊</a>
 <div><a class="back" href="#zh-Hant-contents">返回目錄 ↑</a></div></section>
-<section id="zh-Hant-install" aria-labelledby="zh-Hant-install-title"><h2 id="zh-Hant-install-title">安裝 Scam Shield</h2><p>不安裝亦可直接使用網站。</p><ol>
-<li>在 iPhone 或 iPad 的 Safari 開啟 Scam Shield，選擇分享 → 加入主畫面。如顯示「以網頁 App 開啟」的選項，可啟用後加入。</li>
-<li>在 Android 的 Chrome 開啟 Scam Shield，尋找「安裝應用程式」或「加入主畫面」選項。</li>
+<section id="zh-Hant-install" aria-labelledby="zh-Hant-install-title"><h2 id="zh-Hant-install-title">安裝 ScamPARE</h2><p>不安裝亦可直接使用網站。</p><ol>
+<li>在 iPhone 或 iPad 的 Safari 開啟 ScamPARE，選擇分享 → 加入主畫面。如顯示「以網頁 App 開啟」的選項，可啟用後加入。</li>
+<li>在 Android 的 Chrome 開啟 ScamPARE，尋找「安裝應用程式」或「加入主畫面」選項。</li>
 <li>在電腦上，可在 Chrome 或 Edge 尋找安裝圖示或安裝應用程式選項。選單名稱因版本而異；如無安裝選項，直接使用瀏覽器即可。</li>
 </ol>
 <div><a class="back" href="#zh-Hant-contents">返回目錄 ↑</a></div></section>
@@ -213,10 +220,10 @@ footer { max-width:880px; margin:0 auto; padding:1rem 1rem 2rem; color:var(--mut
 <li>在網路連線時開啟本工具，待載入完成。重新開啟，並在離線狀態測試重要頁面。</li>
 <li>離線快取準備好後，初步檢查、已儲存的官方聯絡資訊、緊急指引及本指南可離線使用。能否使用取決於瀏覽器，快取資料可能過時或被移除。</li>
 <li>網上聲譽查證、AI 服務、線上通報及外部網站需要網路連線。撥打電話需要適用的電話服務。</li>
-<li>如有更新，先完成緊急事項，關閉所有 Scam Shield 分頁及應用程式視窗，再於連網時重新開啟。若離線功能失效，請重新連網及載入後再測試。</li>
+<li>如有更新，先完成緊急事項，關閉所有 ScamPARE 分頁及應用程式視窗，再於連網時重新開啟。若離線功能失效，請重新連網及載入後再測試。</li>
 </ol>
 <div><a class="back" href="#zh-Hant-contents">返回目錄 ↑</a></div></section>
-<section id="zh-Hant-privacy" aria-labelledby="zh-Hant-privacy-title"><h2 id="zh-Hant-privacy-title">保護你的私隱</h2><p><strong>允許有限的使用統計</strong> — 選用功能：GoatCounter 接收首頁瀏覽紀錄及一般連線資訊（包括 IP 位址和瀏覽器資訊），不會收到查證內容。你的選擇儲存在此裝置。</p><p>預設在裝置上分析。Scam Shield 不會自動傳送查證文字或開啟可疑連結。</p><ol>
+<section id="zh-Hant-privacy" aria-labelledby="zh-Hant-privacy-title"><h2 id="zh-Hant-privacy-title">保護你的私隱</h2><p><strong>允許有限的使用統計</strong> — 選用功能：GoatCounter 接收首頁瀏覽紀錄及一般連線資訊（包括 IP 位址和瀏覽器資訊），不會收到查證內容。你的選擇儲存在此裝置。</p><p>預設在裝置上分析。ScamPARE 不會自動傳送查證文字或開啟可疑連結。</p><ol>
 <li>切勿輸入機密或私人資料。本工具不會刻意把查證內容儲存在瀏覽器儲存空間；可能會儲存國家及語言偏好、快取程式檔案和參考資料。</li>
 <li>每次查證後清除敏感文字。剪貼簿、鍵盤、瀏覽器擴充功能和作業系統可能在本工具控制範圍以外保留副本。</li>
 <li>使用外部服務時，適用其各自的私隱政策。逐項檢查提交資料，切勿分享私人連結或帳戶憑證。</li>
@@ -240,12 +247,12 @@ footer { max-width:880px; margin:0 auto; padding:1rem 1rem 2rem; color:var(--mut
 <li><a href="#zh-Hans-online">选用在线查证及 AI</a></li>
 <li><a href="#zh-Hans-help">如果已经受骗</a></li>
 <li><a href="#zh-Hans-directory">查找官方联系方式</a></li>
-<li><a href="#zh-Hans-install">安装 Scam Shield</a></li>
+<li><a href="#zh-Hans-install">安装 ScamPARE</a></li>
 <li><a href="#zh-Hans-offline">离线使用及更新</a></li>
 <li><a href="#zh-Hans-privacy">保护你的隐私</a></li>
 </ul></nav>
-<section id="zh-Hans-start" aria-labelledby="zh-Hans-start-title"><h2 id="zh-Hans-start-title">开始使用</h2><p>Scam Shield 可免费使用，无需注册账号，支持澳大利亚和马来西亚。</p><ol>
-<li>从 Scam Shield 官方网站或已安装的应用打开本工具。</li>
+<section id="zh-Hans-start" aria-labelledby="zh-Hans-start-title"><h2 id="zh-Hans-start-title">开始使用</h2><p>ScamPARE 可免费使用，无需注册账号，支持澳大利亚和马来西亚。</p><ol>
+<li>从 ScamPARE 官方网站或已安装的应用打开本工具。</li>
 <li>在首页选择与事件相关的国家及偏好的语言：英语、繁体中文、简体中文或马来语。</li>
 <li>如收到可疑消息或链接，选择“这是诈骗吗？”；需要紧急指引，选择受骗求助；查找官方机构，选择官方联系方式。</li>
 </ol>
@@ -286,9 +293,9 @@ footer { max-width:880px; margin:0 auto; padding:1rem 1rem 2rem; color:var(--mut
 </ol>
 <a class="action" href="./directory.html">打开官方联系方式</a>
 <div><a class="back" href="#zh-Hans-contents">返回目录 ↑</a></div></section>
-<section id="zh-Hans-install" aria-labelledby="zh-Hans-install-title"><h2 id="zh-Hans-install-title">安装 Scam Shield</h2><p>不安装也可直接使用网站。</p><ol>
-<li>在 iPhone 或 iPad 的 Safari 打开 Scam Shield，选择分享 → 添加到主屏幕。如有“作为网页 App 打开”的选项，可启用后添加。</li>
-<li>在 Android 的 Chrome 打开 Scam Shield，寻找“安装应用”或“添加到主屏幕”选项。</li>
+<section id="zh-Hans-install" aria-labelledby="zh-Hans-install-title"><h2 id="zh-Hans-install-title">安装 ScamPARE</h2><p>不安装也可直接使用网站。</p><ol>
+<li>在 iPhone 或 iPad 的 Safari 打开 ScamPARE，选择分享 → 添加到主屏幕。如有“作为网页 App 打开”的选项，可启用后添加。</li>
+<li>在 Android 的 Chrome 打开 ScamPARE，寻找“安装应用”或“添加到主屏幕”选项。</li>
 <li>在电脑上，可在 Chrome 或 Edge 寻找安装图标或安装应用选项。菜单名称因版本而异；若无安装选项，直接使用浏览器即可。</li>
 </ol>
 <div><a class="back" href="#zh-Hans-contents">返回目录 ↑</a></div></section>
@@ -296,10 +303,10 @@ footer { max-width:880px; margin:0 auto; padding:1rem 1rem 2rem; color:var(--mut
 <li>连接互联网时打开本工具，等待加载完成。重新打开，并在离线状态测试重要页面。</li>
 <li>离线缓存准备好后，初步检查、已保存的官方联系方式、紧急指引及本指南可以离线使用。能否使用取决于浏览器，缓存资料可能过时或被移除。</li>
 <li>在线信誉查证、AI 服务、在线举报及外部网站需要互联网连接。拨打电话需要适用的电话服务。</li>
-<li>如有更新，先完成紧急事项，关闭所有 Scam Shield 标签页和应用窗口，再联网重新打开。如果离线功能失效，请重新联网及加载后再测试。</li>
+<li>如有更新，先完成紧急事项，关闭所有 ScamPARE 标签页和应用窗口，再联网重新打开。如果离线功能失效，请重新联网及加载后再测试。</li>
 </ol>
 <div><a class="back" href="#zh-Hans-contents">返回目录 ↑</a></div></section>
-<section id="zh-Hans-privacy" aria-labelledby="zh-Hans-privacy-title"><h2 id="zh-Hans-privacy-title">保护你的隐私</h2><p><strong>允许有限的使用统计</strong> — 可选功能：GoatCounter 接收首页浏览记录及一般连接信息（包括 IP 地址和浏览器信息），不会收到查证内容。你的选择保存在此设备。</p><p>默认在设备上分析。Scam Shield 不会自动发送查证文字或打开可疑链接。</p><ol>
+<section id="zh-Hans-privacy" aria-labelledby="zh-Hans-privacy-title"><h2 id="zh-Hans-privacy-title">保护你的隐私</h2><p><strong>允许有限的使用统计</strong> — 可选功能：GoatCounter 接收首页浏览记录及一般连接信息（包括 IP 地址和浏览器信息），不会收到查证内容。你的选择保存在此设备。</p><p>默认在设备上分析。ScamPARE 不会自动发送查证文字或打开可疑链接。</p><ol>
 <li>切勿输入秘密或私人信息。本工具不会有意把查证内容保存在浏览器存储空间；可能会保存国家及语言偏好、缓存应用文件和参考资料。</li>
 <li>每次查证后清除敏感文字。剪贴板、键盘、浏览器扩展和操作系统可能在本工具控制范围以外保留副本。</li>
 <li>使用外部服务时，适用其各自的隐私政策。逐项检查提交的信息，切勿分享私人链接或账号凭证。</li>
@@ -323,12 +330,12 @@ footer { max-width:880px; margin:0 auto; padding:1rem 1rem 2rem; color:var(--mut
 <li><a href="#ms-online">Semakan dalam talian dan AI (pilihan)</a></li>
 <li><a href="#ms-help">Jika anda telah ditipu</a></li>
 <li><a href="#ms-directory">Cari maklumat hubungan rasmi</a></li>
-<li><a href="#ms-install">Pasang Scam Shield</a></li>
+<li><a href="#ms-install">Pasang ScamPARE</a></li>
 <li><a href="#ms-offline">Penggunaan luar talian dan kemas kini</a></li>
 <li><a href="#ms-privacy">Lindungi privasi anda</a></li>
 </ul></nav>
-<section id="ms-start" aria-labelledby="ms-start-title"><h2 id="ms-start-title">Mula menggunakan aplikasi</h2><p>Scam Shield boleh digunakan secara percuma tanpa membuka akaun. Aplikasi ini menyokong Australia dan Malaysia.</p><ol>
-<li>Buka Scam Shield daripada laman web rasminya atau aplikasi yang telah dipasang.</li>
+<section id="ms-start" aria-labelledby="ms-start-title"><h2 id="ms-start-title">Mula menggunakan aplikasi</h2><p>ScamPARE boleh digunakan secara percuma tanpa membuka akaun. Aplikasi ini menyokong Australia dan Malaysia.</p><ol>
+<li>Buka ScamPARE daripada laman web rasminya atau aplikasi yang telah dipasang.</li>
 <li>Pada halaman Utama, pilih negara yang berkaitan dengan kejadian dan bahasa pilihan: English, Cina Tradisional, Cina Ringkas atau Bahasa Melayu.</li>
 <li>Pilih “Adakah Ini Penipuan?” untuk mesej atau pautan mencurigakan; Bantuan Kecemasan jika memerlukan panduan segera; atau Maklumat Hubungan Rasmi untuk mencari organisasi.</li>
 </ol>
@@ -369,9 +376,9 @@ footer { max-width:880px; margin:0 auto; padding:1rem 1rem 2rem; color:var(--mut
 </ol>
 <a class="action" href="./directory.html">Buka Maklumat Hubungan Rasmi</a>
 <div><a class="back" href="#ms-contents">Kembali ke kandungan ↑</a></div></section>
-<section id="ms-install" aria-labelledby="ms-install-title"><h2 id="ms-install-title">Pasang Scam Shield</h2><p>Anda juga boleh menggunakan laman web tanpa memasang aplikasi.</p><ol>
-<li>Pada iPhone atau iPad, buka Scam Shield dalam Safari. Pilih Kongsi → Tambah ke Skrin Utama; hidupkan pilihan untuk membuka sebagai aplikasi web jika ditawarkan, kemudian tambah.</li>
-<li>Pada Android, buka Scam Shield dalam Chrome dan cari Pasang aplikasi atau Tambah ke skrin utama.</li>
+<section id="ms-install" aria-labelledby="ms-install-title"><h2 id="ms-install-title">Pasang ScamPARE</h2><p>Anda juga boleh menggunakan laman web tanpa memasang aplikasi.</p><ol>
+<li>Pada iPhone atau iPad, buka ScamPARE dalam Safari. Pilih Kongsi → Tambah ke Skrin Utama; hidupkan pilihan untuk membuka sebagai aplikasi web jika ditawarkan, kemudian tambah.</li>
+<li>Pada Android, buka ScamPARE dalam Chrome dan cari Pasang aplikasi atau Tambah ke skrin utama.</li>
 <li>Pada komputer, cari ikon pemasangan atau pilihan memasang aplikasi dalam Chrome atau Edge. Nama menu mungkin berbeza. Jika tiada pilihan pemasangan, terus gunakan pelayar.</li>
 </ol>
 <div><a class="back" href="#ms-contents">Kembali ke kandungan ↑</a></div></section>
@@ -379,42 +386,40 @@ footer { max-width:880px; margin:0 auto; padding:1rem 1rem 2rem; color:var(--mut
 <li>Buka aplikasi semasa tersambung ke internet dan tunggu sehingga ia selesai dimuatkan. Buka semula dan uji halaman penting tanpa internet.</li>
 <li>Apabila cache luar talian siap, semakan asas setempat, maklumat direktori tersimpan, panduan kecemasan dan panduan ini boleh digunakan tanpa internet. Ketersediaan bergantung pada pelayar; maklumat cache mungkin lapuk atau dipadamkan.</li>
 <li>Alat semakan reputasi dalam talian, perkhidmatan AI, pelaporan dan laman web luar memerlukan internet. Panggilan telefon memerlukan perkhidmatan yang sesuai.</li>
-<li>Jika kemas kini ditawarkan, selesaikan urusan segera dahulu. Tutup semua tab dan tetingkap Scam Shield, kemudian buka semula semasa dalam talian. Jika akses luar talian tidak berfungsi, sambung semula ke internet dan muat semula sebelum mengujinya.</li>
+<li>Jika kemas kini ditawarkan, selesaikan urusan segera dahulu. Tutup semua tab dan tetingkap ScamPARE, kemudian buka semula semasa dalam talian. Jika akses luar talian tidak berfungsi, sambung semula ke internet dan muat semula sebelum mengujinya.</li>
 </ol>
 <div><a class="back" href="#ms-contents">Kembali ke kandungan ↑</a></div></section>
-<section id="ms-privacy" aria-labelledby="ms-privacy-title"><h2 id="ms-privacy-title">Lindungi privasi anda</h2><p><strong>Benarkan statistik penggunaan terhad</strong> — Pilihan: GoatCounter menerima rekod lawatan halaman utama dan maklumat sambungan biasa (termasuk alamat IP dan maklumat pelayar). Kandungan semakan tidak dihantar. Pilihan anda disimpan pada peranti ini.</p><p>Secara lalai, analisis dibuat pada peranti anda. Scam Shield tidak menghantar teks semakan atau membuka pautan mencurigakan secara automatik.</p><ol>
+<section id="ms-privacy" aria-labelledby="ms-privacy-title"><h2 id="ms-privacy-title">Lindungi privasi anda</h2><p><strong>Benarkan statistik penggunaan terhad</strong> — Pilihan: GoatCounter menerima rekod lawatan halaman utama dan maklumat sambungan biasa (termasuk alamat IP dan maklumat pelayar). Kandungan semakan tidak dihantar. Pilihan anda disimpan pada peranti ini.</p><p>Secara lalai, analisis dibuat pada peranti anda. ScamPARE tidak menghantar teks semakan atau membuka pautan mencurigakan secara automatik.</p><ol>
 <li>Jangan masukkan maklumat rahsia atau maklumat peribadi sulit. Aplikasi direka untuk tidak menyimpan kandungan semakan dalam storan pelayar; pilihan negara dan bahasa serta fail aplikasi dan data rujukan cache mungkin disimpan.</li>
 <li>Padam teks sensitif selepas setiap semakan. Papan klip, papan kekunci, sambungan pelayar dan sistem operasi mungkin menyimpan salinan di luar kawalan aplikasi.</li>
 <li>Apabila menggunakan perkhidmatan luar, dasar privasi perkhidmatan tersebut terpakai. Semak setiap maklumat yang dihantar dan jangan kongsi pautan peribadi atau kelayakan log masuk.</li>
-<li>Semakan setempat tidak dapat mengesahkan identiti pengirim, pemilikan nombor telefon, pautan tersembunyi, kandungan sebenar laman web, ubah hala atau reputasi masa nyata. Scam Shield ialah panduan, bukan jaminan keselamatan atau pengganti bantuan rasmi.</li>
+<li>Semakan setempat tidak dapat mengesahkan identiti pengirim, pemilikan nombor telefon, pautan tersembunyi, kandungan sebenar laman web, ubah hala atau reputasi masa nyata. ScamPARE ialah panduan, bukan jaminan keselamatan atau pengganti bantuan rasmi.</li>
 </ol>
 <div><a class="back" href="#ms-contents">Kembali ke kandungan ↑</a></div></section>
 </article>
 </main>
-<footer>SCAM SHIELD · <span id="footerTag">STOP · THINK · VERIFY</span> · v1.1.0</footer>
+<footer>ScamPARE · <span id="footerTag">STOP · THINK · VERIFY<bdi class="motto-zh">停一停 · 想一想 · 查一查</bdi></span> · v1.1.1</footer>
 <script>
 (() => {
   "use strict";
   const select = document.getElementById("guideLanguage");
   const sections = Array.from(document.querySelectorAll("[data-guide-lang]"));
   const meta = Object.freeze({
-    en:["User guide","Home","Language","STOP · THINK · VERIFY"],
-    "zh-Hant":["使用指南","首頁","語言","停一停 · 想一想 · 再核實"],
-    "zh-Hans":["使用指南","首页","语言","停一停 · 想一想 · 再核实"],
-    ms:["Panduan pengguna","Utama","Bahasa","BERHENTI · FIKIR · SAHKAN"]
+    en:["User guide","Home","Language"],
+    "zh-Hant":["使用指南","首頁","語言"],
+    "zh-Hans":["使用指南","首页","语言"],
+    ms:["Panduan pengguna","Utama","Bahasa"]
   });
   const key = "scamShieldLanguage";
   const valid = value => typeof value === "string" &&
       Object.prototype.hasOwnProperty.call(meta, value);
   function setLanguage(value, persist) {
     const lang = valid(value) ? value : "en";
-    const [title,home,label,tag] = meta[lang];
+    const [title,home,label] = meta[lang];
     document.documentElement.lang = lang;
-    document.title = title + " — Scam Shield";
+    document.title = title + " — ScamPARE";
     document.getElementById("guideHome").textContent = home;
     document.getElementById("languageLabel").textContent = label;
-    document.getElementById("guideTag").textContent = tag;
-    document.getElementById("footerTag").textContent = tag;
     sections.forEach(section => {
       section.hidden = section.dataset.guideLang !== lang;
     });

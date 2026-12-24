@@ -1,9 +1,9 @@
 
 {
   "id": "./",
-  "name": "Scam Shield — Stop · Think · Verify",
-  "short_name": "Scam Shield",
-  "description": "Multilingual scam prevention and investigation for Australia and Malaysia.",
+  "name": "ScamPARE",
+  "short_name": "ScamPARE",
+  "description": "Scam Prevention, Avoidance, Response & Education. Multilingual scam prevention and investigation for Australia and Malaysia.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",

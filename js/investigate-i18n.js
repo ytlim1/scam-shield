@@ -1,5 +1,5 @@
 /* ==========================================
-   SCAM SHIELD
+   ScamPARE
    Investigation Interface Translations
    Version: 1.0.0-dev.6
 
@@ -51,7 +51,6 @@
             externalInstruction: "Open a service below and submit only information you have reviewed.",
 
 
-            tagline: "STOP · THINK · VERIFY",
             home: "Home",
             language: "Language",
 
@@ -67,7 +66,7 @@
                 "Copy and paste it below.",
 
             developmentNotice:
-                "Scam Shield detects common warning signs but cannot confirm that a message or website is safe.",
+                "ScamPARE detects common warning signs but cannot confirm that a message or website is safe.",
 
             inputLabel:
                 "Message or website link",
@@ -89,7 +88,7 @@
                 "Ready to check.",
 
             privacyNotice:
-                "🔒 Scam Shield performs local analysis without sending your message to an external service.",
+                "🔒 ScamPARE performs local analysis without sending your message to an external service.",
 
             pasteSuccess:
                 "Content pasted successfully.",
@@ -351,7 +350,6 @@
             externalInstruction: "開啟下方服務，只提交您已檢閱的資料。",
 
 
-            tagline: "停一停 · 想一想 · 查一查",
             home: "首頁",
             language: "語言",
 
@@ -367,7 +365,7 @@
                 "請複製並貼到下方。",
 
             developmentNotice:
-                "Scam Shield 可偵測常見的詐騙警訊，但無法確認訊息或網站是否安全。",
+                "ScamPARE 可偵測常見的詐騙警訊，但無法確認訊息或網站是否安全。",
 
             inputLabel:
                 "訊息或網站連結",
@@ -389,7 +387,7 @@
                 "已準備就緒。",
 
             privacyNotice:
-                "🔒 Scam Shield 在您的裝置上進行分析，不會將您的訊息傳送至外部服務。",
+                "🔒 ScamPARE 在您的裝置上進行分析，不會將您的訊息傳送至外部服務。",
 
             pasteSuccess:
                 "已成功貼上內容。",
@@ -651,7 +649,6 @@
             externalInstruction: "打开下方服务，只提交您已检查的信息。",
 
 
-            tagline: "停一停 · 想一想 · 查一查",
             home: "首页",
             language: "语言",
 
@@ -667,7 +664,7 @@
                 "请复制并粘贴到下方。",
 
             developmentNotice:
-                "Scam Shield 可以检测常见的诈骗警示，但无法确认消息或网站是否安全。",
+                "ScamPARE 可以检测常见的诈骗警示，但无法确认消息或网站是否安全。",
 
             inputLabel:
                 "消息或网站链接",
@@ -689,7 +686,7 @@
                 "已准备就绪。",
 
             privacyNotice:
-                "🔒 Scam Shield 在您的设备上进行分析，不会将您的消息发送至外部服务。",
+                "🔒 ScamPARE 在您的设备上进行分析，不会将您的消息发送至外部服务。",
 
             pasteSuccess:
                 "已成功粘贴内容。",
@@ -951,7 +948,6 @@
             externalInstruction: "Buka perkhidmatan di bawah dan hantar hanya maklumat yang telah anda semak.",
 
 
-            tagline: "BERHENTI · FIKIR · SEMAK",
             home: "Utama",
             language: "Bahasa",
 
@@ -967,7 +963,7 @@
                 "Salin dan tampalkannya di bawah.",
 
             developmentNotice:
-                "Scam Shield mengesan tanda amaran penipuan yang lazim tetapi tidak dapat mengesahkan bahawa mesej atau laman web itu selamat.",
+                "ScamPARE mengesan tanda amaran penipuan yang lazim tetapi tidak dapat mengesahkan bahawa mesej atau laman web itu selamat.",
 
             inputLabel:
                 "Mesej atau pautan laman web",
@@ -989,7 +985,7 @@
                 "Sedia untuk semakan.",
 
             privacyNotice:
-                "🔒 Scam Shield menjalankan analisis pada peranti anda tanpa menghantar mesej anda kepada perkhidmatan luar.",
+                "🔒 ScamPARE menjalankan analisis pada peranti anda tanpa menghantar mesej anda kepada perkhidmatan luar.",
 
             pasteSuccess:
                 "Kandungan berjaya ditampal.",
@@ -1396,7 +1392,7 @@
         document.title =
             translate("pageTitle", lang)
                 .replace(/^🔍\s*/, "") +
-            " — Scam Shield";
+            " — ScamPARE";
 
         return lang;
 

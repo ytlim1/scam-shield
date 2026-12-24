@@ -1,27 +1,29 @@
-# Scam Shield
+# ScamPARE
+
+Scam Prevention, Avoidance, Response & Education
 
 **STOP · THINK · VERIFY**
 
-A free, multilingual scam prevention and investigation web app for Australia and Malaysia. Scam Shield helps you recognise common scam warning signs, find official contacts and decide what to do when you suspect a scam.
+A free, multilingual scam prevention and investigation web app for Australia and Malaysia. ScamPARE helps you recognise common scam warning signs, find official contacts and decide what to do when you suspect a scam.
 
-**[Open Scam Shield](https://ytlim1.github.io/scam-shield/)**
+**[Open ScamPARE](https://ytlim1.github.io/scam-shield/)**
 
-**Release status:** `v1.0.0` — first stable release. See [GitHub Releases](https://github.com/ytlim1/scam-shield/releases) for published versions.
+**Application version:** `v1.1.1`. See [GitHub Releases](https://github.com/ytlim1/scam-shield/releases) for published versions.
 
 > [!IMPORTANT]
-> No investigation result can prove that a message, caller or website is safe. Scam Shield supports your judgement; it does not replace independent verification, your bank, the police or professional assistance.
+> No investigation result can prove that a message, caller or website is safe. ScamPARE supports your judgement; it does not replace independent verification, your bank, the police or professional assistance.
 
 ## If you think you have been scammed
 
 - Stop communicating with the suspected scammer. Do not send more money or share additional information.
-- If money or banking details are involved, contact your bank or payment provider immediately through its official app or an independently verified contact. Do not wait for a Scam Shield analysis.
+- If money or banking details are involved, contact your bank or payment provider immediately through its official app or an independently verified contact. Do not wait for a ScamPARE analysis.
 - In Malaysia, for an online financial scam, also contact the **National Scam Response Centre (NSRC) on 997** promptly.
 - For immediate physical danger, contact the local emergency services directly.
 - Open [I've Been Scammed](https://ytlim1.github.io/scam-shield/emergency.html) for situation-specific guidance. Preserve relevant evidence when safe and report through official channels.
 
 Official guidance: [Australia — Scamwatch](https://www.scamwatch.gov.au/stop-check-protect/what-to-do-if-youve-been-scammed) · [Malaysia — NSRC](https://www.malaysia.gov.my/en/topics/hotline-nsrc-997).
 
-## What Scam Shield does
+## What ScamPARE does
 
 | Feature | What it provides |
 | --- | --- |
@@ -32,7 +34,7 @@ Official guidance: [Australia — Scamwatch](https://www.scamwatch.gov.au/stop-c
 | [I've Been Scammed](https://ytlim1.github.io/scam-shield/emergency.html) | Country-specific guidance for seven situations, such as clicking a suspicious link, sharing credentials, losing money or allowing remote access to a device. |
 | [Official Contacts](https://ytlim1.github.io/scam-shield/directory.html) | A searchable directory of banks, government agencies and other organisations, with verification details, official websites and available telephone actions. |
 
-No account or subscription is required to use Scam Shield itself. External services may have separate access requirements.
+No account or subscription is required to use ScamPARE itself. External services may have separate access requirements.
 
 ### Countries and languages
 
@@ -45,7 +47,7 @@ The app remembers your country and language in the browser when storage is avail
 
 ## Getting started
 
-1. Open [Scam Shield](https://ytlim1.github.io/scam-shield/) in your browser.
+1. Open [ScamPARE](https://ytlim1.github.io/scam-shield/) in your browser.
 2. Choose Australia or Malaysia and your preferred language.
 3. Select **Is This a Scam?**, **I've Been Scammed** or **Official Contacts**.
 4. To investigate a suspicious message or link, paste it as text without opening the link. Remove any sensitive information first, then select the check button.
@@ -53,7 +55,7 @@ The app remembers your country and language in the browser when storage is avail
 
 ### Install on your device
 
-Scam Shield is a Progressive Web App (PWA). You can use it directly in a browser or install it when your browser supports web apps.
+ScamPARE is a Progressive Web App (PWA). You can use it directly in a browser or install it when your browser supports web apps.
 
 - **iPhone/iPad:** Open the app in Safari, use the Share menu, choose *Add to Home Screen*, enable *Open as Web App* if offered, and add it.
 - **Android:** Open the app in Chrome and choose the available *Install app* or *Add to Home screen* option.
@@ -65,25 +67,25 @@ Installation reference: [Apple Support](https://support.apple.com/en-au/guide/ip
 
 ### Offline use and updates
 
-Open Scam Shield online first and allow the application files and contact data to be cached. Reopen it and test the essential features offline before relying on them.
+Open ScamPARE online first and allow the application files and contact data to be cached. Reopen it and test the essential features offline before relying on them.
 
 After the offline cache is ready, local message and URL analysis, saved directory information, emergency instructions and the user guide can work without internet access. External websites, reputation checks, AI services and online reporting still need an internet connection. Calls also require a suitable telephone service.
 
 Offline contact data may be outdated. Check verification information and independently confirm important contact details when possible. Browser storage can be cleared or evicted, and offline access is not guaranteed on every device.
 
-When an in-app update is offered, finish any investigation or urgent task first. Close all Scam Shield tabs and installed-app windows, then reopen while online to allow the update to take effect.
+When an in-app update is offered, finish any investigation or urgent task first. Close all ScamPARE tabs and installed-app windows, then reopen while online to allow the update to take effect.
 
 ## Privacy and limitations
 
 Optional Home page usage statistics are disabled by default. Enable or disable them using the Home page checkbox. GoatCounter receives a fixed page identifier and routine connection information, including IP address and browser information; investigation content, query parameters and referrers are not sent by the analytics module. The preference is stored locally. Analytics respects DNT and GPC, skips offline visits and does not queue or retry them. See [GoatCounter privacy information](https://www.goatcounter.com/help/privacy).
 
-**Local analysis is the default.** Scam Shield does not automatically send your investigation text or submitted URL to an external analysis service, and does not automatically open suspicious links.
+**Local analysis is the default.** ScamPARE does not automatically send your investigation text or submitted URL to an external analysis service, and does not automatically open suspicious links.
 
 - Investigation content is not intentionally saved in browser storage. Country and language preferences, and offline application files and reference data, may be stored locally.
 - Do not enter passwords, PINs, one-time codes (OTP/TAC), bank account details, identity documents or private links. Clear investigation inputs after use. Browser and operating-system clipboard history may retain copied text.
 - Online tools open external websites separately. Only manually submit information you have checked and are comfortable sharing. VirusTotal submissions may be shared with others.
 - AI prompt masking is best-effort, not guaranteed anonymisation. Review and edit the evidence, then inspect the generated prompt before copying. AI services can process and retain submitted information under their own policies and may give incorrect answers.
-- Normal website access may expose routine connection information to the hosting provider. Device keyboards, browser extensions, clipboard managers and external services are outside Scam Shield's control.
+- Normal website access may expose routine connection information to the hosting provider. Device keyboards, browser extensions, clipboard managers and external services are outside ScamPARE's control.
 
 Local checks cannot establish sender identity, caller authenticity, actual website ownership or page content, redirects, hidden hyperlink targets, or live reputation. The app does not perform automatic phone-number ownership lookups, intercept calls or messages, scan files, block transactions, file reports on your behalf or recover money.
 
@@ -112,7 +114,7 @@ PDF downloads require internet access. Save them to your device for offline read
 
 ## Development and maintenance
 
-Scam Shield is a static HTML, CSS and JavaScript PWA hosted on GitHub Pages. Core investigation runs in the browser; no custom backend or AI API key is needed.
+ScamPARE is a static HTML, CSS and JavaScript PWA hosted on GitHub Pages. Core investigation runs in the browser; no custom backend or AI API key is needed.
 
 ### Repository structure
 
@@ -151,6 +153,6 @@ Report bugs, inaccurate contacts or suggestions via [GitHub Issues](https://gith
 
 ---
 
-Scam Shield is an independent project, not an official government, banking, law-enforcement or emergency service.
+ScamPARE is an independent project, not an official government, banking, law-enforcement or emergency service.
 
 **STOP · THINK · VERIFY** — pause before you act, and verify independently.

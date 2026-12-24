@@ -1,5 +1,5 @@
 /* ==========================================
-   SCAM SHIELD
+   ScamPARE
    Unified Investigation Interface Controller
    Version: 1.0.0-dev.2
 
@@ -1286,7 +1286,7 @@
 
         console.info(
 
-            "Scam Shield investigation controller",
+            "ScamPARE investigation controller",
 
             VERSION
 
