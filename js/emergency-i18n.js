@@ -4,7 +4,7 @@
 /* ==========================================
    ScamPARE
    Emergency Assistance Translation System
-   Application version: v1.1.1
+   Application version: v1.1.2
    ========================================== */
 
 const emergencyTranslations = {

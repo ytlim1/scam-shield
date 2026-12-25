@@ -1,3 +1,23 @@
+header.topbar .home-link {
+  white-space: nowrap;
+}
+
+header .brand-description {
+  white-space: normal;
+  letter-spacing: normal;
+  text-wrap: balance;
+  line-height: 1.45;
+}
+
+.brand-description bdi {
+  display: none;
+}
+
+html:lang(zh-Hant) .brand-description [lang="zh-Hant"],
+html:lang(zh-Hans) .brand-description [lang="zh-Hans"] {
+  display: block;
+}
+
 .motto-zh {
   display: none;
 }

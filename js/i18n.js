@@ -2,7 +2,7 @@
 /* ==========================================
    ScamPARE
    Home Translation System
-   Application version: v1.1.1
+   Application version: v1.1.2
    ========================================== */
 
 const translations = {
@@ -38,7 +38,7 @@ const translations = {
 
     footerText: "Knowledge is your first line of defence.",
 
-    devNoticeTitle: "⚠️ Important safety notice — v1.1.1",
+    devNoticeTitle: "⚠️ Important safety notice — v1.1.2",
 
     devNoticeText: "No check proves safety. Verify official contact details independently. ScamPARE is not a substitute for emergency services, your bank or the relevant authorities.",
     featureUnavailable: "This feature is under development.",
@@ -86,7 +86,7 @@ const translations = {
 
     footerText: "知識是防範詐騙的第一道防線。",
 
-    devNoticeTitle: "⚠️ 重要安全提示 — v1.1.1",
+    devNoticeTitle: "⚠️ 重要安全提示 — v1.1.2",
 
     devNoticeText: "任何檢查均不能證明安全。請自行核實官方聯絡資訊。ScamPARE 不能取代緊急服務、銀行或相關機構。",
     featureUnavailable: "此功能仍在開發中。",
@@ -134,7 +134,7 @@ const translations = {
 
     footerText: "知识是防范诈骗的第一道防线。",
 
-    devNoticeTitle: "⚠️ 重要安全提示 — v1.1.1",
+    devNoticeTitle: "⚠️ 重要安全提示 — v1.1.2",
 
     devNoticeText: "任何检查都不能证明安全。请自行核实官方联系方式。ScamPARE 不能替代紧急服务、银行或相关机构。",
     featureUnavailable: "此功能仍在开发中。",
@@ -182,7 +182,7 @@ const translations = {
 
     footerText: "Pengetahuan ialah benteng pertama anda daripada penipuan.",
 
-    devNoticeTitle: "⚠️ Notis keselamatan penting — v1.1.1",
+    devNoticeTitle: "⚠️ Notis keselamatan penting — v1.1.2",
 
     devNoticeText: "Tiada semakan yang membuktikan keselamatan. Sahkan sendiri maklumat hubungan rasmi. ScamPARE bukan pengganti perkhidmatan kecemasan, bank atau pihak berkuasa berkaitan.",
     featureUnavailable: "Fungsi ini masih dalam pembangunan.",

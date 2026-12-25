@@ -8,7 +8,7 @@ A free, multilingual scam prevention and investigation web app for Australia and
 
 **[Open ScamPARE](https://ytlim1.github.io/scam-shield/)**
 
-**Application version:** `v1.1.1`. See [GitHub Releases](https://github.com/ytlim1/scam-shield/releases) for published versions.
+**Application version:** `v1.1.2`. See [GitHub Releases](https://github.com/ytlim1/scam-shield/releases) for published versions.
 
 > [!IMPORTANT]
 > No investigation result can prove that a message, caller or website is safe. ScamPARE supports your judgement; it does not replace independent verification, your bank, the police or professional assistance.
