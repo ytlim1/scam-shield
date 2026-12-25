@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102a43">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-7I+F2lSkIIkbpmI8v8q8I04nV0bFMgzYvG1ImN4AaIs='; script-src 'sha256-lX9o6aAVRzoh+L+92awKYVqbqlXWxV2/VTdPxC2CTPQ='; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; img-src 'none';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-1TVS6n49i1Ecz7DE+rkSYJ4fbLzluBOeUfsPp+vR14s='; script-src 'sha256-lX9o6aAVRzoh+L+92awKYVqbqlXWxV2/VTdPxC2CTPQ='; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; img-src 'none';">
 <title>User guide — ScamPARE</title>
 <style>
 :root { color-scheme: light; --navy:#102a43; --ink:#18334b; --muted:#486277; --teal:#145c61; --paper:#fff; --bg:#f3f7f8; --line:#cbdce0; --alert:#8d242c; --alert-bg:#fff5f3; font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-size:17px; }
@@ -44,6 +44,23 @@ nav.contents a { display:inline-block; min-height:32px; padding:.15rem 0; font-w
 footer { max-width:880px; margin:0 auto; padding:1rem 1rem 2rem; color:var(--muted); text-align:center; font-size:.92rem; }
 @media (max-width:560px) { main { padding:1rem .8rem 1.5rem; } section,nav.contents { padding:1rem; } nav.contents ul { columns:1; } .language { justify-content:flex-start; } .action { display:flex; justify-content:center; margin:.6rem 0; } }
 @media print { body { background:white; } header { background:white; color:var(--navy); } .brand span { color:var(--muted); } .home,.language,.back,.action { display:none; } main { max-width:none; } section,nav.contents { break-inside:avoid-page; } }
+header .brand-description {
+  display: block;
+  white-space: normal;
+  letter-spacing: normal;
+  text-wrap: balance;
+  line-height: 1.45;
+}
+
+.brand-description bdi {
+  display: none;
+}
+
+html:lang(zh-Hant) .brand-description [lang="zh-Hant"],
+html:lang(zh-Hans) .brand-description [lang="zh-Hans"] {
+  display: block;
+}
+
 .motto-zh {
   display: none;
 }
@@ -55,7 +72,7 @@ html:lang(zh) .motto-zh {
 </head>
 <body>
 <header id="top">
-<div class="header-inner"><div class="brand"><strong>ScamPARE</strong><span id="guideTag">STOP · THINK · VERIFY<bdi class="motto-zh">停一停 · 想一想 · 查一查</bdi></span></div><a class="home" id="guideHome" href="./">Home</a></div>
+<div class="header-inner"><div class="brand"><strong>ScamPARE</strong><span id="guideTag" class="brand-description">Scam Prevention, Avoidance, Response &amp; Education<bdi lang="zh-Hant">詐騙預防、避險、應對與教育</bdi><bdi lang="zh-Hans">诈骗预防、避险、应对与教育</bdi></span></div><a class="home" id="guideHome" href="./">Home</a></div>
 </header>
 <main>
 <div class="language"><label id="languageLabel" for="guideLanguage">Language</label>
@@ -398,7 +415,7 @@ html:lang(zh) .motto-zh {
 <div><a class="back" href="#ms-contents">Kembali ke kandungan ↑</a></div></section>
 </article>
 </main>
-<footer>ScamPARE · <span id="footerTag">STOP · THINK · VERIFY<bdi class="motto-zh">停一停 · 想一想 · 查一查</bdi></span> · v1.1.1</footer>
+<footer><span id="footerTag">STOP · THINK · VERIFY<bdi class="motto-zh">停一停 · 想一想 · 查一查</bdi></span><br>v1.1.2</footer>
 <script>
 (() => {
   "use strict";

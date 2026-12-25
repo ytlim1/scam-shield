@@ -4,7 +4,7 @@
 /* ==========================================
    ScamPARE
    Home application controller
-   Application version: v1.1.1
+   Application version: v1.1.2
    ========================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -69,7 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   console.log(
-    "ScamPARE v1.1.1 — Home navigation initialised."
+    "ScamPARE v1.1.2 — Home navigation initialised."
   );
 
 
